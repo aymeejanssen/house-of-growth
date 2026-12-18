@@ -246,7 +246,7 @@
 .intro-skip{color:var(--sand)}
 .word-ribbon{justify-content:center;text-align:center;padding-top:30px;padding-bottom:34px;font-size:clamp(2rem,4.7vw,5.4rem);line-height:1.12;letter-spacing:-.03em}
 .word-ribbon span:first-child{color:var(--wine)}
-.approach-section{background:var(--red);color:var(--sand)}
+.approach-section{background:var(--wine);color:var(--sand)}
 .approach-copy h2{color:var(--cream)}
 .approach-copy .eyebrow{color:var(--sand)}
 .approach-section .arch{border:3px solid var(--olive)}
@@ -289,3 +289,44 @@
 .contact-page-copy .contact-page-note{font-size:1rem;color:var(--red);max-width:400px}
 @media(max-width:1000px){.home-services{gap:5vw;padding-left:6vw;padding-right:6vw}.team-shared-intro{gap:5vw}.contact-page-section{padding-left:6vw;padding-right:6vw;gap:5vw}}
 @media(max-width:760px){.word-ribbon{font-size:clamp(1.5rem,6.2vw,2.7rem);padding-top:25px;padding-bottom:28px}.home-services{grid-template-columns:1fr;padding:65px 24px;gap:36px}.home-services-intro h2{font-size:clamp(2.6rem,10vw,3.8rem)}.home-service-links a{font-size:1.5rem;padding:17px 0}.home-service-links{gap:0 20px}.team-shared-intro{grid-template-columns:1fr;gap:28px;margin-bottom:45px;padding-bottom:35px}.team-shared-intro h2{font-size:2.7rem}.team-role{min-height:0}.contact-page-section{grid-template-columns:1fr;padding:145px 24px 65px;gap:30px}.contact-page-heading h1{font-size:clamp(2.8rem,11vw,4rem)}.contact-page-copy{padding-top:0}.contact-page-copy>p{font-size:1rem}}
+
+/* Shared service sentence, team introduction and standalone studio pages. */
+.word-ribbon em,.hero-eyebrow em{font-style:italic;font-weight:inherit;color:inherit}
+.brand-italic{font-style:italic;font-weight:inherit;color:inherit}
+.home-services-sentence{padding-top:100px;padding-bottom:100px}
+.home-services-sentence .services-sentence{font-size:clamp(2.25rem,4.3vw,5.15rem)}
+.team-booking{display:flex;align-items:center;justify-content:space-between;gap:35px;margin:0 0 75px;padding:38px 42px;background:var(--wine);color:var(--sand)}
+.team-booking h2{font:400 clamp(2rem,3vw,3rem)/1.12 var(--serif);color:var(--cream);margin:0 0 14px;letter-spacing:-.025em}
+.team-booking p{max-width:560px;margin:0;font-size:1rem;line-height:1.7}
+.team-booking .button{flex-shrink:0;text-align:center}
+.approach-page-hero{padding-top:185px}
+.approach-page-hero .approach-copy h1{font:400 clamp(3rem,4.5vw,5.2rem)/1.02 var(--serif);letter-spacing:-.035em;color:var(--cream);margin:0 0 45px}
+.approach-process{padding:90px 9vw 100px;max-width:1500px;margin:auto}
+.approach-process-heading{display:grid;grid-template-columns:1fr 1fr;gap:7vw;margin-bottom:65px}
+.approach-process-heading h2{font-size:clamp(2.7rem,4.3vw,4.7rem);line-height:1.08;color:var(--red)}
+.approach-process-heading p{font-size:1.0625rem;line-height:1.75;margin:0;padding-top:5px}
+.approach-process ol{list-style:none;padding:0 0 0 30px;margin:0;border-left:1px solid var(--sand)}
+.approach-step{position:relative;display:grid;grid-template-columns:.9fr 1.1fr;gap:7vw;padding:0 0 48px}
+.approach-step:last-child{padding-bottom:0}
+.approach-step:before{content:'';position:absolute;left:-36px;top:11px;width:11px;height:11px;background:var(--olive);border-radius:50%;box-shadow:0 0 0 6px var(--paper)}
+.approach-step h3{font:400 clamp(1.9rem,2.6vw,2.9rem)/1.12 var(--serif);color:var(--red);letter-spacing:-.02em;margin:0}
+.approach-step p{font-size:1.0625rem;line-height:1.75;margin:0}
+.approach-partnership{padding:75px 9vw 85px;background:var(--olive);color:var(--wine);text-align:center}
+.approach-partnership h2{font-size:clamp(2.8rem,5vw,5.5rem);line-height:1.08;max-width:1000px;margin:0 auto 30px}
+.approach-partnership p{font-size:1.0625rem;line-height:1.75;max-width:750px;margin:0 auto 30px}
+.approach-partnership .button{background:var(--wine);color:var(--cream)}
+.approach-partnership .button:hover{background:var(--sand);color:var(--wine)}
+.cases-section{padding:185px 9vw 100px;max-width:1550px;margin:auto;min-height:70svh}
+.cases-heading{max-width:1000px;margin:0 0 60px}
+.cases-heading h1{font:400 clamp(3.2rem,7vw,7.5rem)/1.02 var(--serif);color:var(--wine);letter-spacing:-.045em;margin:18px 0 25px}
+.cases-heading>p:last-child{font-size:1.125rem;line-height:1.7;max-width:650px}
+.cases-coming-soon{padding:55px 0 15px;border-top:1px solid var(--sand);max-width:850px}
+.cases-coming-soon h2{font:400 clamp(2.4rem,3.8vw,4.3rem)/1.08 var(--serif);color:var(--red);margin:0 0 22px}
+.cases-coming-soon p{font-size:1.0625rem;line-height:1.75;max-width:600px;margin:0}
+.cases-growth-mark{display:none}
+.client-cases-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:65px 40px}
+.client-case img{aspect-ratio:4/3;object-fit:cover;border-radius:14px;margin-bottom:25px}
+.client-case h2{font-size:clamp(2rem,3vw,3.4rem);line-height:1.12;margin:0 0 18px}
+.client-case>p:last-child{font-size:1rem;line-height:1.7}
+@media(min-width:761px) and (max-width:1100px){.header{padding-left:24px;padding-right:24px}.brand{width:140px}.desktop-nav{gap:15px}.desktop-nav a{font-size:.8125rem}.nav-services-top{gap:3px}}
+@media(max-width:760px){.home-services-sentence{padding:65px 24px 70px}.team-booking{align-items:flex-start;flex-direction:column;margin-bottom:50px;padding:30px 24px;gap:25px}.team-booking h2{font-size:2.2rem}.team-booking .button{width:100%}.approach-page-hero{padding-top:145px}.approach-page-hero .approach-copy h1{font-size:clamp(3.25rem,11.5vw,5rem);margin-bottom:32px}.approach-process{padding:65px 24px 70px}.approach-process-heading{grid-template-columns:1fr;gap:25px;margin-bottom:45px}.approach-process-heading h2{font-size:2.7rem}.approach-process ol{padding-left:25px}.approach-step{grid-template-columns:1fr;gap:15px;padding-bottom:40px}.approach-step:before{left:-31px}.approach-step h3{font-size:2.1rem}.approach-step p,.approach-process-heading p{font-size:1rem}.approach-partnership{padding:60px 24px 65px;text-align:left}.approach-partnership h2{font-size:3rem}.approach-partnership p{font-size:1rem}.cases-section{padding:145px 24px 65px}.cases-heading{margin-bottom:40px}.cases-heading h1{font-size:clamp(3.3rem,13vw,5rem)}.cases-coming-soon{padding-top:35px}.cases-coming-soon h2{font-size:2.5rem}.client-cases-grid{grid-template-columns:1fr}}

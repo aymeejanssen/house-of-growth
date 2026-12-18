@@ -4,6 +4,7 @@ from html import escape
 import hashlib
 import json
 import re
+from urllib.parse import quote
 from service_visuals import sea_visual, web_projects, funnel_timeline, funnel_tree, branding_columns, web_timeline
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -18,6 +19,12 @@ visuals_css_version = hashlib.sha256((DIST / "service-visuals.css").read_bytes()
 visuals_js_version = hashlib.sha256((DIST / "service-interactions.js").read_bytes()).hexdigest()[:12]
 CONTACT_EMAIL = re.search(r'contactEmail:\s*"([^"]*)"', (DIST / "site-config.js").read_text()).group(1)
 CONTACT_HREF = "mailto:" + CONTACT_EMAIL if CONTACT_EMAIL else "/contact/"
+BOOKING = json.loads((ROOT / "content/booking.json").read_text())
+BOOKING_URL = BOOKING.get('url')
+if BOOKING_URL and not BOOKING_URL.startswith('https://'):
+    raise ValueError('The confirmed booking URL must use HTTPS.')
+BOOKING_HREF = BOOKING_URL or 'mailto:' + BOOKING['email'] + '?subject=' + quote(BOOKING['fallback_subject'])
+BOOKING_LABEL = BOOKING['label'] if BOOKING_URL else BOOKING['fallback_label']
 
 
 def sentence(current=None):
@@ -45,12 +52,20 @@ if '<!-- services-nav:' in home:
 else:
     home = home.replace('<a href="/services/">Diensten</a>', services_navigation('desktop'), 1)
     home = home.replace('<a href="/services/">Diensten</a>', services_navigation('mobile'), 1)
+home = home.replace('href="#approach"', 'href="/onze-aanpak/"').replace('href="/#approach"', 'href="/onze-aanpak/"')
+def update_navigation(match):
+    nav = match.group(0)
+    if 'href="/klantcases/"' not in nav:
+        nav = nav.replace('<a href="/contact/">Contact</a>', '<a href="/klantcases/">Klantcases</a>\n      <a href="/contact/">Contact</a>')
+    return nav
+home = re.sub(r'<nav[^>]*>.*?</nav>', update_navigation, home, flags=re.S)
+home = re.sub(r'<div class="word-ribbon">.*?</div>', '<div class="word-ribbon"><span>Your co-founder in <em>growth</em>.</span></div>', home, count=1, flags=re.S)
+home = re.sub(r'(<p class="eyebrow hero-eyebrow">).*?(</p>)', r'\1YOUR CO-FOUNDER IN <em>GROWTH</em>.\2', home, count=1, flags=re.S)
 home = re.sub(r'href="styles\.css[^\"]*"', f'href="styles.css?v={css_version}"', home)
 home = re.sub(r'src="app\.js[^\"]*"', f'src="app.js?v={js_version}"', home)
 home = re.sub(r'src="site-config\.js[^\"]*"', f'src="site-config.js?v={config_version}"', home)
 home_copy = json.loads((ROOT / "content/homepage-copy.json").read_text())
-home_links = ''.join(f'<li><a href="/services/{service["slug"]}/">{escape(service["title"])}</a></li>' for service in SERVICES)
-home_services = f'''<!-- home-services --><section class="home-services" aria-labelledby="home-services-title"><div class="home-services-intro"><p class="eyebrow">Onze diensten</p><h2 id="home-services-title">{escape(home_copy['home_services']['title'])}</h2><p>{escape(home_copy['home_services']['intro'])}</p><a class="button button-green" href="/services/">{escape(home_copy['home_services']['cta'])}</a></div><ul class="home-service-links">{home_links}</ul></section><!-- /home-services -->'''
+home_services = f'''<!-- home-services --><section class="home-services-sentence services-section" aria-labelledby="home-services-title"><h2 id="home-services-title" class="sr-only">Onze diensten</h2>{sentence()}</section><!-- /home-services -->'''
 home = re.sub(r'<!-- home-services -->.*?<!-- /home-services -->',home_services,home,flags=re.S)
 home_path.write_text(home)
 
@@ -62,7 +77,7 @@ header = header.replace('src="/assets/logo-cream.png" width="2354"', 'src="/asse
 
 
 def shell(title, description, main, page_class):
-    active_path = "/contact/" if page_class == "contact-page" else "/team/" if page_class == "team-page" else "/services/"
+    active_path = {'contact-page': '/contact/', 'team-page': '/team/', 'approach-page': '/onze-aanpak/', 'cases-page': '/klantcases/'}.get(page_class, '/services/')
     if page_class.startswith("service-page service-"):
         active_path = "/services/" + page_class.removeprefix("service-page service-") + "/"
     page_header = header.replace(f'href="{active_path}"', f'href="{active_path}" aria-current="location"')
@@ -199,9 +214,29 @@ for member in team_copy['members']:
     bio = ''.join('<p>'+escape(paragraph)+'</p>' for paragraph in member['paragraphs'])
     team_members.append(f'''<article class="team-member" aria-labelledby="{member['key']}-name"><img class="team-portrait" src="/assets/{member['portrait']}" width="1024" height="1536" alt="{escape(member['alt'],quote=True)}" loading="lazy"><h2 id="{member['key']}-name">{escape(member['name'])}</h2><p class="team-role">{escape(member['role'])}</p><div class="team-bio"><p class="team-bio-lead">{escape(member['lead'])}</p>{bio}</div></article>''')
 team_intro = ''.join('<p>'+escape(paragraph)+'</p>' for paragraph in team_copy['paragraphs'])
-team = f'''<section class="team-section" aria-labelledby="team-title"><div class="team-title-block"><p class="eyebrow">{escape(team_copy['eyebrow'])}</p><h1 id="team-title">{escape(team_copy['title'])}</h1></div><div class="team-shared-intro"><h2>{escape(team_copy['intro_title'])}</h2><div>{team_intro}</div></div><div class="team-grid">{''.join(team_members)}</div></section>'''
+team_booking = f'''<section class="team-booking" aria-labelledby="team-booking-title"><div><h2 id="team-booking-title">Eerst even kennismaken?</h2><p>Een goed gesprek begint met een online koffie. Vertel Esmée over je bedrijf en waar je naartoe wilt.</p></div><a class="button button-green" href="{escape(BOOKING_HREF,quote=True)}">{escape(BOOKING_LABEL)}</a></section>'''
+team = f'''<section class="team-section" aria-labelledby="team-title"><div class="team-title-block"><p class="eyebrow">{escape(team_copy['eyebrow'])}</p><h1 id="team-title">{escape(team_copy['title'])}</h1></div><div class="team-shared-intro"><h2><em class="brand-italic">{escape(team_copy['intro_title'])}</em></h2><div>{team_intro}</div></div>{team_booking}<div class="team-grid">{''.join(team_members)}</div></section>'''
 (DIST / "team").mkdir(exist_ok=True)
-(DIST / "team/index.html").write_text(shell("Team", "Maak kennis met het team van House of Growth: Esmée Makker, Founder & Creative Growth Partner; Aymee Janssen en Semitha de Lange.", team, "team-page"))
+(DIST / "team/index.html").write_text(shell("Team", "Maak kennis met het team van House of Growth: Esmée Makker, Founder & Creative Growth Partner; Aymee Janssen en Semita de Lang.", team, "team-page"))
+
+approach_copy = json.loads((ROOT / 'content/approach.json').read_text())
+approach_hero = re.search(r'<section class="approach-section".*?</section>', home, re.S).group(0)
+approach_hero = approach_hero.replace('class="approach-section"', 'class="approach-section approach-page-hero"').replace('src="assets/', 'src="/assets/')
+approach_hero = re.sub(r'<p class="eyebrow">.*?</p>', '<p class="eyebrow">Onze aanpak</p>', approach_hero, count=1, flags=re.S)
+approach_hero = approach_hero.replace('<h2 class="reveal" id="approach-title">', '<h1 class="reveal" id="approach-title">').replace('Bloedgezellig eerlijk.</h2>', 'Bloedgezellig eerlijk.</h1>')
+approach_steps = ''.join(f'''<li class="approach-step reveal"><h3>{escape(step['title'])}</h3><p>{escape(step['text'])}</p></li>''' for step in approach_copy['steps'])
+approach_main = approach_hero + f'''<section class="approach-process" aria-labelledby="approach-process-title"><div class="approach-process-heading"><h2 id="approach-process-title">{escape(approach_copy['intro_title'])}</h2><p>{escape(approach_copy['intro'])}</p></div><ol>{approach_steps}</ol></section><section class="approach-partnership" aria-labelledby="approach-partnership-title"><h2 id="approach-partnership-title">{escape(approach_copy['closing_title'])}</h2><p>{escape(approach_copy['closing'])}</p><a class="button button-green" href="/team/">Maak kennis met het team</a></section>'''
+(DIST / 'onze-aanpak').mkdir(exist_ok=True)
+(DIST / 'onze-aanpak/index.html').write_text(shell('Onze aanpak', 'Persoonlijk samenwerken aan groei. Ontdek hoe House of Growth strategie, creativiteit en commercie verbindt, van kennismaking tot doorontwikkeling.', approach_main, 'approach-page'))
+
+cases_copy = json.loads((ROOT / 'content/cases.json').read_text())
+case_cards = []
+for case in cases_copy['cases']:
+    case_cards.append(f'''<article class="client-case"><img src="/assets/{escape(case['image'],quote=True)}" alt="{escape(case['alt'],quote=True)}" loading="lazy"><p class="eyebrow">{escape(case['client'])}</p><h2>{escape(case['title'])}</h2><p>{escape(case['description'])}</p></article>''')
+cases_body = '<div class="client-cases-grid">' + ''.join(case_cards) + '</div>' if case_cards else f'''<div class="cases-coming-soon"><h2>{escape(cases_copy['empty_title'])}</h2><p>{escape(cases_copy['empty_text'])}</p></div>'''
+cases_main = f'''<section class="cases-section" aria-labelledby="cases-title"><div class="cases-heading"><p class="eyebrow">Samen gemaakt</p><h1 id="cases-title">{escape(cases_copy['title'])}</h1><p>{escape(cases_copy['intro'])}</p></div>{cases_body}</section>'''
+(DIST / 'klantcases').mkdir(exist_ok=True)
+(DIST / 'klantcases/index.html').write_text(shell('Klantcases', 'Ontdek het werk en de samenwerkingen van House of Growth. Binnenkort delen we hier onze klantcases.', cases_main, 'cases-page'))
 
 contact_intro = ''.join('<p>'+escape(paragraph)+'</p>' for paragraph in home_copy['contact']['paragraphs'])
 contact = f'''<section class="contact-page-section" aria-labelledby="contact-page-title"><div class="contact-page-heading"><p class="eyebrow">De deur staat open</p><h1 id="contact-page-title">Zullen we ons eens met jouw bedrijf bemoeien?</h1></div><div class="contact-page-copy">{contact_intro}<a class="button button-green" href="{escape(CONTACT_HREF,quote=True)}">Laten we kennismaken</a><a class="contact-page-email" href="{escape(CONTACT_HREF,quote=True)}">{escape(CONTACT_EMAIL)}</a><p class="contact-page-note">Vertel ons over je bedrijf, je plannen en waar je hulp bij kunt gebruiken.</p></div></section>'''
@@ -215,4 +250,4 @@ for old_slug, destination, title in (("seo", "sea", "SEA/SEO"), ("geo", "seo-geo
     folder.mkdir(exist_ok=True)
     (folder / "index.html").write_text(f'''<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta http-equiv="refresh" content="0;url=/services/{destination}/"><title>{escape(title)} | House of Growth</title></head><body><p><a href="/services/{destination}/">{escape(title)}</a></p><script>window.location.replace('/services/{destination}/' + window.location.hash);</script></body></html>''')
 
-print(f"Generated Dutch services overview, {len(SERVICES)} service pages, Team, Contact and legacy redirects.")
+print(f"Generated Dutch services overview, {len(SERVICES)} service pages, Team, Contact, Onze aanpak, Klantcases and legacy redirects.")

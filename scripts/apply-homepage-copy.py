@@ -8,7 +8,7 @@ p=ROOT/'dist/index.html';s=p.read_text()
 s=re.sub(r'<title>.*?</title>', '<title>'+escape(c['title'])+'</title>',s,count=1)
 s=re.sub(r'<meta name="description" content="[^"]*">','<meta name="description" content="'+escape(c['description'],quote=True)+'">',s,count=1)
 hero=f'''<div class="hero-content">
-        <p class="eyebrow hero-eyebrow">{escape(c['hero']['eyebrow'])}</p>
+        <p class="eyebrow hero-eyebrow">{escape(c['hero']['eyebrow']).replace('GROWTH', '<em>GROWTH</em>')}</p>
         <h1 id="hero-title">Jouw bedrijf.<br>Ook een beetje ons bedrijf.</h1>
         <p class="hero-script">{escape(c['hero']['subtitle'])}</p>
         <div class="hero-actions"><a class="button button-cream" href="/services/">Ontdek wat we doen</a><a class="button button-outline" href="/contact/">Let’s talk growth</a></div>

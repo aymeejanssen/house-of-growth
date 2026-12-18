@@ -1,51 +1,30 @@
 # House of Growth
 
-Complete, self-contained export of the Dutch House of Growth website: HTML, CSS, JavaScript, content sources, generation scripts, photographs, fonts, mockups and showreels.
+Statische Nederlandstalige website op de bestaande publieke ChatGPT Site.
 
-## Run locally
+## Teksten en routes
+- `content/homepage-copy.json`: goedgekeurde homepage- en contactteksten.
+- `content/team.json`: gezamenlijk teamverhaal en drie profielen.
+- `services.json`: tien diensten in de afgesproken volgorde. Marketingstrategie, consultancy, Meta Ads en contentcreatie zijn bijgewerkt met de tekstfeedback van 18 december.
+- `python3 scripts/apply-homepage-copy.py` past de homepagekopij toe.
+- `python3 scripts/build-services.py` genereert diensten, Team, Contact, navigatie en versiehashes van assets.
 
-Python 3 is sufficient. There are no package dependencies.
+## Feedback 17 december
+Rode intro met olijfgroen woordmerk. De groene strook bevat Your co-founder in growth. De aanpaksectie gebruikt bordeaux, beige en olijf. Het founderblok op de homepage is vervangen door diensten en een CTA. De knop Diensten linkt rechtstreeks naar het overzicht; de aparte pijl opent het submenu. Dienstnamen wisselen beige en olijfgroen af. Kennismakingsknoppen zijn groen. Team heeft een gezamenlijk verhaal en ongeveer even lange profielen. Esmée heet Founder & Creative Growth Partner. Contact staat op /contact/.
 
-```sh
-python3 -m http.server 8766 --directory dist
-```
+## Video, nog af te stemmen
+De videostreams in showreel-desktop-v2.mp4 en showreel-mobile-v2.mp4 zijn technisch identiek aan de aangeleverde Showreel final_1.mp4 en Showreel 9x16.mp4. Er zijn geen extra shots toegevoegd. De opdrachtgever moet nog aangeven welke shots uit deze aangeleverde montage verwijderd moeten worden, of een nieuwe montage sturen. De video-inspectie via de connector liep vast; de vergelijking van videostreams is lokaal uitgevoerd met SHA-256.
 
-Open http://localhost:8766/. Run a local server instead of opening the HTML directly, because the website uses root-relative paths.
+## Publicatie
+Behoud project appgprj_6b1aa57162208191844df5c4ecf6e8e5 en de bestaande publieke URL. De preview houdt noindex, nofollow tot de definitieve lancering. De site blijft voorlopig via ChatGPT gehost.
 
-## Edit and regenerate
+## Pagina’s en boekingen, 18 december
+- `content/approach.json`: het stappenplan op `/onze-aanpak/`.
+- `content/cases.json`: toekomstige echte klantcases op `/klantcases/`; lege lijst toont een korte aankondiging.
+- `content/booking.json`: bevestigde Microsoft Bookings-link van Esmée. Zonder link opent de team-CTA een e-mail; er is dan geen automatische beschikbaarheidscontrole.
+- `docs/outlook-booking-setup.md`: stappen voor Outlook, Teams en het koppelen van de boekingslink.
 
-- `content/homepage-copy.json`: homepage and contact copy.
-- `content/team.json`: team profiles.
-- `services.json`: service copy, strategy disclosure topics and content showreels.
-- `scripts/apply-homepage-copy.py`: applies the homepage content.
-- `scripts/build-services.py`: generates service pages, Team, Contact, navigation and asset version hashes.
-- `dist/styles.css`, `dist/app.js`, `dist/service-visuals.css`, `dist/service-interactions.js`: presentation and interactions.
-- `dist/assets/`: included photographs, fonts, generated artwork and supplied videos.
+De homepage toont nu dezelfde dienstwoorden als de dienstenpagina op donker bordeaux. De aanpaksectie is ook donker bordeaux. Growth en de teamintroductiekop zijn cursief. De correcte teamnaam is Semita de Lang.
 
-```sh
-python3 scripts/apply-homepage-copy.py
-python3 scripts/build-services.py
-```
-
-## Export status, 18 December 2026
-
-The export includes the published version 40 plus the latest local client text feedback:
-
-- Full marketing strategy copy with 12 native expandable topics.
-- Revised marketing consultancy copy.
-- Five Meta advertising campaign capabilities.
-- Revised content creation copy, seven capabilities and two supplied showreels.
-- Dark bordeaux loading background (#39131B).
-- Updated Gemini, Google, ChatGPT and Claude device artwork.
-
-The text-feedback changes were checked locally and were not yet published on ChatGPT Sites when exported. `PENDING-CHANGES.md` records remaining content questions, including the three real brandbooks and requested video edits. Generated creative references are documented in `branding-asset-sources.md`.
-
-## Hosting elsewhere
-
-Serve `dist/` as the website root on any static host. The generated HTML and assets are included, so no build service is required. Keep directory routes (for example `/services/branding/`) working. No GitHub Pages deployment or automatic publication is enabled by this export.
-
-`.openai/hosting.json` preserves the original Sites project reference for continuity. It is not a credential and is not required by other hosts. The current public preview is https://house-of-growth-studio.visiblyahead.chatgpt.site/.
-
-The pages intentionally retain `noindex, nofollow` until the final launch. Remove that only when the website is ready to be indexed.
-
-All GitHub authentication must be provided outside this repository. No credentials or local Git configuration are included.
+## Standalone gebruik en GitHub
+Deze complete bronkopie bevat HTML, CSS, JavaScript, content, lettertypen, beelden en video’s. Start lokaal met `python3 -m http.server 8766 --directory dist`. Publiceer de map `dist/` als website-root op een statische host. De GitHub-repository is privé: https://github.com/aymeejanssen/house-of-growth. De wijzigingen zijn op 18 december 2026 gepubliceerd als Sites-versie 41. Noindex blijft actief tot de definitieve lancering.

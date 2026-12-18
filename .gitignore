@@ -1,7 +1,6 @@
-.DS_Store
+/*.zip
+/*-preview.jpg
+/aymee-janssen-burgundy.png
+/portrait-*-suit.png
+/output/imagegen/
 __pycache__/
-*.pyc
-.env
-.env.*
-node_modules/
-*.zip

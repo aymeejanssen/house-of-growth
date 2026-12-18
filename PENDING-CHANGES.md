@@ -1,13 +1,18 @@
 # Nog te ontvangen
 - Selectie van de videoshots die uit de reeds aangeleverde showreels moeten.
-- Definitieve dienstteksten van de opdrachtgever.
-- Eventuele nieuwe aanpaktekst en tekst onder de aanpakfoto.
+- Aanvullende definitieve dienstteksten van de opdrachtgever.
+- Drie echte brandbooks of klantnamen en bijbehorende bestanden voor Branding.
+- Inhoud voor de nieuwe pagina Klantcases, via content/cases.json.
+- Persoonlijke Microsoft Bookings-link van esmee@houseofgrowth.amsterdam, via content/booking.json. Tot de link is ingevuld opent de team-CTA een e-mail, zonder live agenda of Teams-boeking.
 
-De overige feedback van 17 december is verwerkt. Geen Skalet-dienst of -claim toegevoegd.
+## Verwerkt op 18 december
+- Gemini AI-overzicht op de MacBook van AI vindbaarheid en donker bordeaux laadscherm #39131B.
+- Marketingstrategie met volledige tekst en 12 uitklapbare onderwerpen.
+- Nieuwe consultancytekst, 5 Meta Ads-onderdelen en nieuwe contentcreatietekst met 7 onderdelen en 2 aangeleverde showreels.
+- Growth cursief in de hero en groene strook. Donker bordeaux aanpakblok.
+- Homepage-diensten als doorlopende aanklikbare woordenlijst, gelijk aan de dienstenpagina.
+- Teamnaam Semita de Lang, cursieve introductiekop en kennismakings-CTA boven het team.
+- Aparte pagina Onze aanpak met de bestaande opmaak en een uitgebreider stappenplan.
+- Lege invulbare pagina Klantcases. Beide pagina’s staan in de desktop- en mobiele navigatie.
 
-## Update 18 december
-Gemini AI-overzicht toegevoegd bovenaan het MacBook-scherm van AI vindbaarheid. Intro teruggezet naar donker bordeaux #39131B met het olijfgroene logo.
-
-
-## Tekstfeedback 18 december, nog niet gepubliceerd
-Marketingstrategie volledig vervangen met 12 uitklapbare onderwerpen. Consultancytekst vervangen. Meta Ads uitgebreid met 5 campagneonderdelen. Contentcreatie vervangen, 7 onderdelen en de 2 aangeleverde showreels toegevoegd. Drie branding-brandbooks wachten op de juiste klantbestanden. Publicatie geblokkeerd: actieve Sites-koppeling heeft geen rol op dit project; credential geeft project_not_found.
+Geen Skalet-dienst of -claim toegevoegd. Kalenderbeschikbaarheid en Teams-automatisering zijn nog niet verbonden.
