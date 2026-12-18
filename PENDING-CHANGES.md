@@ -1,5 +1,4 @@
 # Nog te ontvangen
-- Selectie van de videoshots die uit de reeds aangeleverde showreels moeten.
 - Aanvullende definitieve dienstteksten van de opdrachtgever.
 - Drie echte brandbooks of klantnamen en bijbehorende bestanden voor Branding.
 - Inhoud voor de nieuwe pagina Klantcases, via content/cases.json.
@@ -16,3 +15,6 @@
 - Lege invulbare pagina Klantcases. Beide pagina’s staan in de desktop- en mobiele navigatie.
 
 Geen Skalet-dienst of -claim toegevoegd. Kalenderbeschikbaarheid en Teams-automatisering zijn nog niet verbonden.
+
+## Definitieve showreels, 18 december
+De opnieuw aangeleverde Showreel final.mp4 en Showreel 9x16.mp4 vervangen beide eerdere video’s. De bestanden zijn ongewijzigd overgenomen en met SHA-256 vergeleken. Homepage en Contentcreatie verwijzen naar de v3-bestanden en nieuwe posterbeelden.

@@ -348,14 +348,14 @@
     },
     "showreels": [
       {
-        "src": "showreel-desktop-v2.mp4",
-        "poster": "showreel-poster-desktop-v2.jpg",
+        "src": "showreel-desktop-v3.mp4",
+        "poster": "showreel-poster-desktop-v3.jpg",
         "label": "Bekijk onze showreel in breedbeeld",
         "orientation": "landscape"
       },
       {
-        "src": "showreel-mobile-v2.mp4",
-        "poster": "showreel-poster-mobile-v2.jpg",
+        "src": "showreel-mobile-v3.mp4",
+        "poster": "showreel-poster-mobile-v3.jpg",
         "label": "Bekijk onze verticale showreel",
         "orientation": "portrait"
       }

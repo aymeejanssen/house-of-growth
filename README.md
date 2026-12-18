@@ -12,8 +12,8 @@ Statische Nederlandstalige website op de bestaande publieke ChatGPT Site.
 ## Feedback 17 december
 Rode intro met olijfgroen woordmerk. De groene strook bevat Your co-founder in growth. De aanpaksectie gebruikt bordeaux, beige en olijf. Het founderblok op de homepage is vervangen door diensten en een CTA. De knop Diensten linkt rechtstreeks naar het overzicht; de aparte pijl opent het submenu. Dienstnamen wisselen beige en olijfgroen af. Kennismakingsknoppen zijn groen. Team heeft een gezamenlijk verhaal en ongeveer even lange profielen. Esmée heet Founder & Creative Growth Partner. Contact staat op /contact/.
 
-## Video, nog af te stemmen
-De videostreams in showreel-desktop-v2.mp4 en showreel-mobile-v2.mp4 zijn technisch identiek aan de aangeleverde Showreel final_1.mp4 en Showreel 9x16.mp4. Er zijn geen extra shots toegevoegd. De opdrachtgever moet nog aangeven welke shots uit deze aangeleverde montage verwijderd moeten worden, of een nieuwe montage sturen. De video-inspectie via de connector liep vast; de vergelijking van videostreams is lokaal uitgevoerd met SHA-256.
+## Definitieve video’s
+De op 18 december opnieuw aangeleverde `Showreel final.mp4` (desktop) en `Showreel 9x16.mp4` (mobiel) zijn ongewijzigd opgenomen als `showreel-desktop-v3.mp4` en `showreel-mobile-v3.mp4`. Beide duren 8,72 seconden. Homepage en Contentcreatie gebruiken deze versies.
 
 ## Publicatie
 Behoud project appgprj_6b1aa57162208191844df5c4ecf6e8e5 en de bestaande publieke URL. De preview houdt noindex, nofollow tot de definitieve lancering. De site blijft voorlopig via ChatGPT gehost.
