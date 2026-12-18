@@ -1,0 +1,152 @@
+(() => {
+  'use strict';
+  const config = window.HOUSE_OF_GROWTH || {};
+  const root = document.documentElement;
+  const intro = document.querySelector('#intro');
+  const film = document.querySelector('#brand-film');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const mobileFilm = window.matchMedia('(max-width: 760px)');
+  const hasFilm = Boolean(film && (config.videoDesktopUrl || config.videoMobileUrl));
+  let introComplete = false;
+  let introTimer;
+  function playFilm() {
+    if (hasFilm && introComplete && !reducedMotion) film.play().catch(() => {});
+  }
+  function finishIntro() {
+    clearTimeout(introTimer);
+    root.classList.remove('is-loading');
+    intro.classList.add('is-finished');
+    window.setTimeout(() => { intro.hidden = true; }, reducedMotion ? 0 : 1000);
+    introComplete = true;
+    playFilm();
+  }
+  document.querySelector('.intro-skip')?.addEventListener('click', finishIntro);
+  document.querySelector('.replay-intro')?.addEventListener('click', () => {
+    window.scrollTo({top: 0, behavior: 'instant'});
+    intro.hidden = false;
+    intro.classList.remove('is-finished');
+    root.classList.add('is-loading');
+    introComplete = false;
+    film?.pause();
+    introTimer = window.setTimeout(finishIntro, reducedMotion ? 100 : (config.introDuration || 2200));
+  });
+  if (intro) {
+    introTimer = window.setTimeout(finishIntro, reducedMotion ? 100 : (config.introDuration || 2200));
+    if (window.location.hash && window.location.hash !== '#home') finishIntro();
+  }
+
+  const header = document.querySelector('#header');
+  const brandLogo = header.querySelector('.brand img');
+  const mobileMenu = document.querySelector('#mobile-menu');
+  const menuToggle = document.querySelector('.menu-toggle');
+  let menuOpen = false;
+  const serviceMenus = [...document.querySelectorAll('.nav-services')];
+  function setServiceMenu(menu, open) {
+    menu.querySelector('.services-toggle').setAttribute('aria-expanded', String(open));
+    menu.querySelector('.services-dropdown').hidden = !open;
+    menu.classList.toggle('is-open', open);
+  }
+  function closeServiceMenus() { serviceMenus.forEach(menu => setServiceMenu(menu, false)); }
+  serviceMenus.forEach(menu => {
+    const toggle = menu.querySelector('.services-toggle');
+    toggle.addEventListener('click', () => {
+      const opening = toggle.getAttribute('aria-expanded') !== 'true';
+      closeServiceMenus();
+      setServiceMenu(menu, opening);
+    });
+    menu.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        event.preventDefault();
+        event.stopPropagation();
+        setServiceMenu(menu, false);
+        toggle.focus();
+      }
+    });
+    menu.addEventListener('focusout', event => {
+      if (!menu.contains(event.relatedTarget) && menu.classList.contains('nav-services-desktop')) setServiceMenu(menu, false);
+    });
+  });
+  document.addEventListener('click', event => {
+    serviceMenus.forEach(menu => { if (!menu.contains(event.target)) setServiceMenu(menu, false); });
+  });
+  function mobileFocusables() {
+    return [...mobileMenu.querySelectorAll('a,button,summary')].filter(element =>
+      !element.closest('[hidden]')
+    );
+  }
+  function updateHeader() {
+    const solid = !film || window.scrollY > window.innerHeight - 100;
+    header.classList.toggle('is-solid', solid);
+    const logoPath = solid && !menuOpen ? '/assets/logo-burgundy.png' : '/assets/logo-cream.png';
+    if (brandLogo.getAttribute('src') !== logoPath) brandLogo.src = logoPath;
+  }
+  function setMenu(open) {
+    if (!open) closeServiceMenus();
+    menuOpen = open;
+    menuToggle.setAttribute('aria-expanded', String(open));
+    menuToggle.querySelector('.menu-label').textContent = open ? 'Sluiten' : 'Menu';
+    mobileMenu.hidden = !open;
+    mobileMenu.inert = !open;
+    root.classList.toggle('menu-open', open);
+    updateHeader();
+    if (open) mobileFocusables()[0]?.focus();
+  }
+  menuToggle.addEventListener('click', () => setMenu(!menuOpen));
+  mobileMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menuOpen) { setMenu(false); menuToggle.focus(); }
+    if (event.key === 'Tab' && menuOpen) {
+      const links = mobileFocusables();
+      const last = links[links.length - 1];
+      if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); menuToggle.focus(); }
+      else if (event.shiftKey && document.activeElement === menuToggle) { event.preventDefault(); last.focus(); }
+    }
+  });
+  window.addEventListener('scroll', updateHeader, {passive: true});
+  window.addEventListener('resize', () => { if (window.innerWidth > 760 && menuOpen) setMenu(false); updateHeader(); });
+  updateHeader();
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); }
+      });
+    }, {threshold: 0.1});
+    document.querySelectorAll('.reveal').forEach(element => observer.observe(element));
+  } else document.querySelectorAll('.reveal').forEach(element => element.classList.add('is-visible'));
+
+  document.querySelectorAll('.accordion details').forEach(detail => {
+    detail.addEventListener('toggle', () => {
+      if (detail.open) document.querySelectorAll('.accordion details').forEach(other => { if (other !== detail) other.open = false; });
+    });
+  });
+
+  if (hasFilm) {
+    function selectFilm() {
+      film.hidden = true;
+      film.muted = true;
+      film.poster = mobileFilm.matches ? config.posterMobileUrl : config.posterDesktopUrl;
+      film.src = mobileFilm.matches
+        ? (config.videoMobileUrl || config.videoDesktopUrl)
+        : (config.videoDesktopUrl || config.videoMobileUrl);
+      film.load();
+      playFilm();
+    }
+    film.addEventListener('playing', () => {
+      film.hidden = false;
+    });
+    film.addEventListener('error', () => {
+      film.hidden = true;
+    });
+    mobileFilm.addEventListener('change', selectFilm);
+    selectFilm();
+  }
+  if (config.contactEmail && document.querySelector('#contact-details')) {
+    const contact = document.querySelector('#contact-details');
+    const address = document.createElement('a');
+    address.href = `mailto:${config.contactEmail}`;
+    address.textContent = config.contactEmail;
+    contact.replaceChildren(address);
+  }
+  document.querySelector('#year').textContent = new Date().getFullYear();
+})();

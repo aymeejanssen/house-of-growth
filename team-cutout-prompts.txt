@@ -1,0 +1,7 @@
+Built-in image editing tool prompts.
+
+Semitha de Lange
+Use case: background-extraction. Edit target: the supplied portrait of Semitha de Lange, smiling with crossed arms, wearing the olive green #8F7E2F suit. Remove ONLY the beige studio wall and its cast wall shadow to make all areas outside her silhouette truly transparent alpha. Keep the woman and olive suit exactly unchanged: face, identity, smile, skin, hair and fine strands, jewellery, hands, nails, crossed-arm pose, tailoring, fabric texture, folds and colour. Preserve vertical framing and all original edges. No halo, no glow, no shadow and no coloured haze outside her silhouette, only clean natural antialiased edges and hair details. Do not retouch or add objects or text. The website will add its own soft shadow.
+
+Esmée Makker
+Use case: background-extraction. Edit target: supplied portrait of Esmée Makker in the beige suit #D0C6B4, long wavy blonde hair, smiling, hands in trouser pockets. Remove ONLY the beige wall backdrop and ALL its cast shadows, making all areas outside her silhouette fully transparent with alpha zero. Also make gaps between arms and torso transparent. Preserve the woman exactly: face, identity, smile, teeth, eyes, hair including fine strands, skin, jewellery, suit colour, buttons, folds, seams, texture, pose and original vertical framing. No glow or coloured haze outside her edges, no wall shadow. Natural clean antialiased edge and fine hair details only. Do not retouch or add text or objects. Website will apply its own subtle shadow.

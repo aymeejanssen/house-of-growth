@@ -1,0 +1,13 @@
+Built-in image_gen tool, transparent_background: true.
+Final asset: dist/assets/sea-chatgpt-ads-photoreal-v3.png
+
+Use case: product-mockup.
+Asset type: premium transparent PNG for House of Growth's SEA and ChatGPT Ads service page.
+Primary request: a photorealistic studio product photograph of one real-looking silver MacBook Pro laptop and one modern iPhone, with flawless industrial design, authentic precise geometry, crisp screen content and soft semitransparent contact shadows.
+Composition: landscape 3:2, both entire devices fully visible with generous edge clearance. Laptop occupies the left two-thirds, open at a natural working angle with a believable low keyboard deck and correctly proportioned thin display. iPhone stands vertically to its right, perfectly upright without diagonal rotation. Camera at a natural slight elevated three-quarter angle for depth, no exaggerated perspective, no floating devices.
+Laptop display: a crisp clean Google search results page, familiar multicolour Google wordmark, query 'marketingbureau Amsterdam', a clear sponsored search ad for House of Growth with text 'Gesponsord', 'House of Growth', 'houseofgrowth.amsterdam', headline 'Jouw fullservice marketingpartner' and description 'Strategie, branding en performance. Wij groeien met jou mee.' Recognisable Google Ads search layout, not a dashboard or charts.
+iPhone display: a believable clean ChatGPT conversation UI, title 'ChatGPT', user question 'Ik zoek een marketingpartner', a short answer and a subtle sponsored card visibly labelled 'Advertentie' for 'House of Growth', card headline 'Wij groeien met je mee.' and button 'Ontdek meer'. Use natural UI typography, readable accurately spelled text. The ad card uses burgundy #39131b, warm beige #d0c6b4 and very restrained olive #8f7e2f accents.
+Materials: realistic brushed aluminium laptop, precise physical black keyboard keys, shallow trackpad, polished dark iPhone frame, thin glass bezels, realistic tiny camera details. Restrained softbox reflections, no plastic toy look.
+Lighting: beautiful soft studio illumination with grounded soft shadows retained in alpha.
+Background: genuinely transparent alpha, no white or beige rectangle, no backdrop, no floor plane, no checkerboard drawn into the image.
+Avoid: illustration, schematic shapes, CSS-looking devices, warped hardware, thick fat laptop base, melted keys, distorted text, random figures, graphs, extra objects, captions outside devices, watermark.

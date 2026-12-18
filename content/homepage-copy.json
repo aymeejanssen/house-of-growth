@@ -1,0 +1,59 @@
+{
+  "title": "House of Growth | Boutique marketingbureau voor ondernemers",
+  "description": "House of Growth is jouw boutique marketingbureau voor marketingstrategie, branding, content en performance marketing. Persoonlijk en ondernemend.",
+  "hero": {
+    "eyebrow": "YOUR CO-FOUNDER IN GROWTH.",
+    "subtitle": "Zo serieus nemen we het dus."
+  },
+  "intro": {
+    "title": "Goed werk begint met goede energie.",
+    "paragraphs": [
+      "House of Growth is een boutique marketingbureau dat zich het liefst midden in jouw bedrijf nestelt. Van marketingstrategie en branding tot creatieve campagnes en performance marketing. We denken mee, bemoeien ons ermee en pakken ownership.",
+      "Of je nu een product verkoopt of een dienst aanbiedt waar we ons eerst drie dagen in moeten verdiepen: voor ons begint het bij de mensen achter het bedrijf. Is er een klik? Geloven we samen in de potentie van jouw merk? Dan zijn we vertrokken."
+    ]
+  },
+  "approach": {
+    "eyebrow": "ZO WERKEN WIJ SAMEN",
+    "title": "Bloedgezellig eerlijk.",
+    "photo_text": "Goed werk begint met goede energie.",
+    "items": [
+      {
+        "title": "Aan ideeën zal het niet liggen.",
+        "body": "We worden enthousiast van jouw wilde plannen, komen zelf met ideeën en trekken je met alle liefde een stukje uit je comfortzone. We kijken verder dan de briefing en denken mee over waar jouw bedrijf naartoe kan."
+      },
+      {
+        "title": "Leuk die campagne. Maar klopt de rest ook?",
+        "body": "Een fantastische advertentie, een prachtige website of een Instagram-feed waar je u tegen zegt. Als het niet op elkaar aansluit, laten we kansen liggen. Daarom kijken we naar je hele marketingfunnel: hoe strategie, branding, content en performance elkaar versterken."
+      },
+      {
+        "title": "Samen bouwen. Stap voor stap.",
+        "body": "We bepalen samen waar de grootste kansen liggen en wat prioriteit heeft. We vieren successen, houden je scherp en zetten af en toe een spiegel voor je neus. Juist omdat we geloven in wat er in jouw bedrijf zit. En ondertussen moet het natuurlijk ook gewoon een beetje gezellig zijn."
+      }
+    ]
+  },
+  "founder": {
+    "title": "Hi, ik ben Esmée!",
+    "lead": "En ik heb een lichte obsessie met de potentie van bedrijven.",
+    "paragraphs": [
+      "Geef mij een enthousiaste ondernemer, een goed gesprek en een notitieboekje en de kans is groot dat ik naar huis ga met meer ideeën dan waarmee ik binnenkwam.",
+      "Na het opbouwen van een fullservice marketingbureau was het voor mij tijd voor een nieuw ondernemershoofdstuk: House of Growth.",
+      "Samen met een klein team kies ik heel bewust voor persoonlijke samenwerkingen. Waarin we niet alleen verantwoordelijk zijn voor een stukje marketing, maar ook echt mogen meebouwen aan de toekomst van een bedrijf.",
+      "Ik wil weten wat er speelt, meedenken over de volgende grote stap en samen iets neerzetten waarvan we over een paar jaar denken: weet je nog waar we begonnen?",
+      "Daar doe ik het voor."
+    ],
+    "show_on_homepage": false
+  },
+  "contact": {
+    "title": "Zullen we ons eens met jouw bedrijf bemoeien?",
+    "paragraphs": [
+      "Vertel ons waar je mee bezig bent, waar je naartoe wilt en waar je denkt dat er nog veel meer uit te halen valt. Wij zorgen voor de koffie, de vragen en waarschijnlijk alweer veel te veel ideeën.",
+      "Kijken we gewoon of de energie klopt."
+    ]
+  },
+  "footer": "Jouw bedrijf. Ook een beetje ons bedrijf.",
+  "home_services": {
+    "title": "Wat kunnen we voor je doen?",
+    "intro": "Van strategie en merkidentiteit tot zichtbaarheid en resultaat. We bouwen mee waar jouw bedrijf het nodig heeft.",
+    "cta": "Ontdek onze diensten"
+  }
+}
