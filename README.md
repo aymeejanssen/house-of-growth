@@ -28,3 +28,10 @@ De homepage toont nu dezelfde dienstwoorden als de dienstenpagina op donker bord
 
 ## Standalone gebruik en GitHub
 Deze complete bronkopie bevat HTML, CSS, JavaScript, content, lettertypen, beelden en video’s. Start lokaal met `python3 -m http.server 8766 --directory dist`. Publiceer de map `dist/` als website-root op een statische host. De GitHub-repository is privé: https://github.com/aymeejanssen/house-of-growth. De wijzigingen zijn op 18 december 2026 gepubliceerd als Sites-versie 41. Noindex blijft actief tot de definitieve lancering.
+
+## GitHub Pages
+The public website is deployed from `main` by `.github/workflows/pages.yml`. Each push regenerates the website, validates internal links and uploads only the static website output. The Pages project path is `/house-of-growth/`.
+
+Public URL: https://aymeejanssen.github.io/house-of-growth/
+
+Local Pages build: `python3 scripts/build-services.py` followed by `python3 scripts/prepare-pages.py --base-path /house-of-growth`. The `_site/` output is ignored by Git. Original `dist/` stays usable at a domain root, including the previous ChatGPT preview. Changes to GitHub do not update that old ChatGPT URL.

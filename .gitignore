@@ -4,3 +4,5 @@
 /portrait-*-suit.png
 /output/imagegen/
 __pycache__/
+
+_site/
