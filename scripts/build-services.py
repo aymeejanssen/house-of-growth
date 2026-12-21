@@ -161,14 +161,17 @@ for index, service in enumerate(SERVICES):
       {sentence(service["slug"])}
       <a class="next-service" href="/services/{following["slug"]}/"><span class="eyebrow">Ontdek ook</span><span>{escape(following["title"])}</span></a>
     </section>'''
-    if service["slug"] in {"marketing-strategy-and-consulting", "content-creation"}:
+    if service["slug"] == "marketing-strategy-and-consulting":
+        # Reuse the consultancy title, photo and copy layout, with topics below.
+        topics = ''.join(f'''<details class="strategy-topic"><summary>{escape(topic['title'])}<span aria-hidden="true"></span></summary><div class="strategy-topic-copy"><p>{escape(topic['text'])}</p></div></details>''' for topic in service['topics'])
+        supporting = f'''<section class="strategy-topics" aria-labelledby="strategy-topics-title"><h2 id="strategy-topics-title">Jouw marketinglandschap</h2><div class="strategy-topic-list">{topics}</div></section>'''
+        focus_block = f'''<div class="service-focus"><h3 class="eyebrow">Waar we aan werken</h3><ul>{focus}</ul></div>'''
+        content = content.replace(focus_block, '')
+        content = content.replace('    </section>\n    <section class="services-related', f'      {supporting}\n    </section>\n    <section class="services-related', 1)
+    if service["slug"] == "content-creation":
         related = content[content.index('    <section class="services-related'):]
-        if service.get('topics'):
-            topics = ''.join(f'''<details class="strategy-topic"><summary>{escape(topic['title'])}<span aria-hidden="true"></span></summary><div class="strategy-topic-copy"><p>{escape(topic['text'])}</p></div></details>''' for topic in service['topics'])
-            supporting = f'''<section class="strategy-topics" aria-labelledby="strategy-topics-title"><h2 id="strategy-topics-title">Jouw marketinglandschap</h2><div class="strategy-topic-list">{topics}</div></section>'''
-        else:
-            reels = ''.join(f'''<figure class="content-reel content-reel-{reel['orientation']}"><video controls playsinline preload="none" poster="/assets/{escape(reel['poster'],quote=True)}" aria-label="{escape(reel['label'],quote=True)}"><source src="/assets/{escape(reel['src'],quote=True)}" type="video/mp4"><a href="/assets/{escape(reel['src'],quote=True)}">{escape(reel['label'])}</a></video></figure>''' for reel in service['showreels'])
-            supporting = f'''<section class="content-capabilities" aria-labelledby="content-capabilities-title"><h2 id="content-capabilities-title">Van idee tot laatste edit</h2><ul>{focus}</ul></section><section class="content-examples" aria-labelledby="content-examples-title"><h2 id="content-examples-title">Ons werk in beweging</h2><div class="content-reels">{reels}</div></section>'''
+        reels = ''.join(f'''<figure class="content-reel content-reel-{reel['orientation']}"><video controls playsinline preload="none" poster="/assets/{escape(reel['poster'],quote=True)}" aria-label="{escape(reel['label'],quote=True)}"><source src="/assets/{escape(reel['src'],quote=True)}" type="video/mp4"><a href="/assets/{escape(reel['src'],quote=True)}">{escape(reel['label'])}</a></video></figure>''' for reel in service['showreels'])
+        supporting = f'''<section class="content-capabilities" aria-labelledby="content-capabilities-title"><h2 id="content-capabilities-title">Van idee tot laatste edit</h2><ul>{focus}</ul></section><section class="content-examples" aria-labelledby="content-examples-title"><h2 id="content-examples-title">Ons werk in beweging</h2><div class="content-reels">{reels}</div></section>'''
         content = f'''    <section class="service-detail service-editorial-detail" aria-labelledby="service-title">
       <div class="service-editorial-hero"><div class="service-title-block"><a class="service-back-link" href="/services/">Alle diensten</a><h1 id="service-title">{escape(service['title'])}</h1><h2>{escape(service['lead'])}</h2></div>{visual}</div>
       <div class="service-editorial-copy service-description">{paragraphs}</div>

@@ -212,6 +212,7 @@
 .service-editorial-hero .service-photo img{aspect-ratio:4/4.5}
 .service-editorial-copy{max-width:800px;margin:0 auto 65px}
 .strategy-topics,.content-capabilities,.content-examples{max-width:1150px;margin:0 auto 65px}
+.service-marketing-strategy-and-consulting .service-story{margin-bottom:65px}
 .strategy-topics>h2,.content-capabilities>h2,.content-examples>h2{font:400 clamp(2.2rem,3.8vw,4rem)/1.1 var(--serif);letter-spacing:-.03em;color:var(--red);margin:0 0 32px}
 .strategy-topic{border-bottom:1px solid rgba(57,19,27,.2)}
 .strategy-topic:first-child{border-top:1px solid rgba(57,19,27,.2)}
