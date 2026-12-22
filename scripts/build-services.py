@@ -26,6 +26,9 @@ if BOOKING_URL and not BOOKING_URL.startswith('https://'):
 BOOKING_HREF = BOOKING_URL or 'mailto:' + BOOKING['email'] + '?subject=' + quote(BOOKING['fallback_subject'])
 BOOKING_LABEL = BOOKING['label'] if BOOKING_URL else BOOKING['fallback_label']
 
+INSTAGRAM_LINK = '<!-- footer-instagram --><a class="footer-instagram" href="https://www.instagram.com/houseofgrowth.amsterdam/" target="_blank" rel="noopener noreferrer" aria-label="Volg House of Growth op Instagram, opent in een nieuw tabblad">Instagram <span>@houseofgrowth.amsterdam</span></a><!-- /footer-instagram -->'
+
+
 
 def sentence(current=None):
     pieces = []
@@ -65,8 +68,11 @@ home = re.sub(r'href="styles\.css[^\"]*"', f'href="styles.css?v={css_version}"',
 home = re.sub(r'src="app\.js[^\"]*"', f'src="app.js?v={js_version}"', home)
 home = re.sub(r'src="site-config\.js[^\"]*"', f'src="site-config.js?v={config_version}"', home)
 home_copy = json.loads((ROOT / "content/homepage-copy.json").read_text())
-home_services = f'''<!-- home-services --><section class="home-services-sentence services-section" aria-labelledby="home-services-title"><h2 id="home-services-title" class="sr-only">Onze diensten</h2>{sentence()}</section><!-- /home-services -->'''
-home = re.sub(r'<!-- home-services -->.*?<!-- /home-services -->',home_services,home,flags=re.S)
+home_services = f'''<!-- home-services --><section class="home-services-sentence services-section" aria-labelledby="home-services-title"><h2 id="home-services-title" class="home-services-title">Diensten</h2>{sentence()}</section><!-- /home-services -->'''
+home = re.sub(r'\s*<!-- home-services -->.*?<!-- /home-services -->\s*', '\n\n', home, flags=re.S)
+home = home.replace('<section class="approach-section"', home_services + '\n\n    <section class="approach-section"', 1)
+home = re.sub(r'<!-- footer-instagram -->.*?<!-- /footer-instagram -->', '', home, flags=re.S)
+home = home.replace('<small>©', INSTAGRAM_LINK + '<small>©', 1)
 home_path.write_text(home)
 
 header = re.search(r'  <header.*?</header>\s*<div class="mobile-menu".*?</nav>\s*<img[^>]*>\s*</div>', home, re.S).group(0)
@@ -109,7 +115,7 @@ def shell(title, description, main, page_class):
       <div class="service-contact-actions"><a class="button button-green" href="/contact/">Laten we kennismaken</a><a class="service-email" href="{escape(CONTACT_HREF, quote=True)}">{escape(CONTACT_EMAIL)}</a><a href="/services/" class="service-back-link">Alle diensten</a></div>
     </section>
   </main>
-  <footer class="service-footer"><a href="/" class="footer-brand"><img src="/assets/logo-cream.png" width="2354" height="850" alt="House of Growth, startpagina"></a><span>Jouw bedrijf. Ook een beetje ons bedrijf.</span><a href="/">Terug naar de startpagina</a><small>© <span id="year">2026</span> House of Growth</small></footer>
+  <footer class="service-footer"><a href="/" class="footer-brand"><img src="/assets/logo-cream.png" width="2354" height="850" alt="House of Growth, startpagina"></a><span>Jouw bedrijf. Ook een beetje ons bedrijf.</span><a href="/">Terug naar de startpagina</a>{INSTAGRAM_LINK}<small>© <span id="year">2026</span> House of Growth</small></footer>
   <noscript><style>.reveal{{opacity:1!important;transform:none!important}}</style></noscript>
 </body>
 </html>
