@@ -3,5 +3,39 @@
   "intro": "De merken, ideeën en samenwerkingen waar we aan meebouwen.",
   "empty_title": "Hier groeit iets moois.",
   "empty_text": "Binnenkort delen we hier een kijkje in ons werk en de verhalen achter de groei.",
-  "cases": []
+  "cases": [
+    {
+      "key": "colmar",
+      "client": "Colmar International",
+      "category": "Webdevelopment",
+      "description": "Een internationale website waarin merken, assortiment en wereldwijde handel samenkomen.",
+      "preview": "colmar",
+      "url": "https://colmarinternational.com/"
+    },
+    {
+      "key": "the-core",
+      "client": "The Core We Care",
+      "category": "Webdevelopment & e-commerce",
+      "description": "Een webshop waarin het merkverhaal en dagelijkse verzorgingsrituelen samenkomen.",
+      "image": "case-the-core.jpg",
+      "alt": "Bestaand websitebeeld van The Core We Care: een vrouw gebruikt een vitaminespray",
+      "url": "https://thecorewecare.com/"
+    },
+    {
+      "key": "beyond",
+      "client": "We Are Beyond",
+      "category": "Webdevelopment",
+      "description": "Een uitgesproken website voor training en coaching, van het aanbod tot de eerste intake.",
+      "preview": "beyond",
+      "url": "https://wearebeyond.nl/"
+    },
+    {
+      "key": "hoeksche-chips",
+      "client": "Hoeksche Chips",
+      "category": "Branding & beursdesign",
+      "description": "Een herkenbare beursstand met een bedrukte achterwand en ruimte om het merk te proeven.",
+      "image": "hoeksche-chips-beursstand-wide.png",
+      "alt": "Hoeksche Chips beursstand met een bedrukte achterwand, verpakkingen en proefbalie"
+    }
+  ]
 }

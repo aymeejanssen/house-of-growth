@@ -5,7 +5,7 @@ import hashlib
 import json
 import re
 from urllib.parse import quote
-from service_visuals import sea_visual, web_projects, funnel_timeline, funnel_tree, branding_columns, web_timeline
+from service_visuals import sea_visual, web_projects, funnel_timeline, funnel_tree, branding_columns, web_timeline, PROJECTS, portal_screen
 
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
@@ -87,7 +87,7 @@ def shell(title, description, main, page_class):
     if page_class.startswith("service-page service-"):
         active_path = "/services/" + page_class.removeprefix("service-page service-") + "/"
     page_header = header.replace(f'href="{active_path}"', f'href="{active_path}" aria-current="location"')
-    enhanced_assets = f'<link rel="stylesheet" href="/service-visuals.css?v={visuals_css_version}">\n  <script src="/service-interactions.js?v={visuals_js_version}" defer></script>' if page_class in {"service-page service-sea", "service-page service-web-development", "service-page service-sales-funnel"} else ""
+    enhanced_assets = f'<link rel="stylesheet" href="/service-visuals.css?v={visuals_css_version}">\n  <script src="/service-interactions.js?v={visuals_js_version}" defer></script>' if page_class in {"service-page service-sea", "service-page service-web-development", "service-page service-sales-funnel", "cases-page"} else ""
     return f'''<!doctype html>
 <html lang="nl">
 <head>
@@ -246,11 +246,18 @@ approach_main = approach_hero + f'''<section class="approach-process" aria-label
 cases_copy = json.loads((ROOT / 'content/cases.json').read_text())
 case_cards = []
 for case in cases_copy['cases']:
-    case_cards.append(f'''<article class="client-case"><img src="/assets/{escape(case['image'],quote=True)}" alt="{escape(case['alt'],quote=True)}" loading="lazy"><p class="eyebrow">{escape(case['client'])}</p><h2>{escape(case['title'])}</h2><p>{escape(case['description'])}</p></article>''')
+    if case.get("preview"):
+        project = next(project for project in PROJECTS if project["key"] == case["preview"])
+        visual = '<div class="case-website-preview">' + portal_screen(project) + '</div>'
+    else:
+        visual = f'<img class="case-image" src="/assets/{escape(case["image"],quote=True)}" alt="{escape(case["alt"],quote=True)}" loading="lazy">'
+    link = f'<a class="case-link" href="{escape(case["url"],quote=True)}" target="_blank" rel="noopener noreferrer">Bekijk de website <span aria-hidden="true">↗</span><span class="visually-hidden"> van {escape(case["client"])}, opent in een nieuw tabblad</span></a>' if case.get("url") else '<a class="case-link" href="/services/branding/">Meer over branding <span aria-hidden="true">↗</span></a>'
+    case_cards.append(f'<article class="client-case client-case-{escape(case["key"],quote=True)}" aria-labelledby="case-{escape(case["key"],quote=True)}">{visual}<p class="eyebrow">{escape(case["category"])}</p><h2 id="case-{escape(case["key"],quote=True)}">{escape(case["client"])}</h2><p class="case-description">{escape(case["description"])}</p>{link}</article>')
+
 cases_body = '<div class="client-cases-grid">' + ''.join(case_cards) + '</div>' if case_cards else f'''<div class="cases-coming-soon"><h2>{escape(cases_copy['empty_title'])}</h2><p>{escape(cases_copy['empty_text'])}</p></div>'''
 cases_main = f'''<section class="cases-section" aria-labelledby="cases-title"><div class="cases-heading"><p class="eyebrow">Samen gemaakt</p><h1 id="cases-title">{escape(cases_copy['title'])}</h1><p>{escape(cases_copy['intro'])}</p></div>{cases_body}</section>'''
 (DIST / 'klantcases').mkdir(exist_ok=True)
-(DIST / 'klantcases/index.html').write_text(shell('Klantcases', 'Ontdek het werk en de samenwerkingen van House of Growth. Binnenkort delen we hier onze klantcases.', cases_main, 'cases-page'))
+(DIST / 'klantcases/index.html').write_text(shell('Klantcases', 'Bekijk het werk van House of Growth voor Colmar International, The Core We Care, We Are Beyond en Hoeksche Chips.', cases_main, 'cases-page'))
 
 contact_intro = ''.join('<p>'+escape(paragraph)+'</p>' for paragraph in home_copy['contact']['paragraphs'])
 contact = f'''<section class="contact-page-section" aria-labelledby="contact-page-title"><div class="contact-page-heading"><p class="eyebrow">De deur staat open</p><h1 id="contact-page-title">Zullen we ons eens met jouw bedrijf bemoeien?</h1></div><div class="contact-page-copy">{contact_intro}<a class="button button-green" href="{escape(CONTACT_HREF,quote=True)}">Laten we kennismaken</a><a class="contact-page-email" href="{escape(CONTACT_HREF,quote=True)}">{escape(CONTACT_EMAIL)}</a><p class="contact-page-note">Vertel ons over je bedrijf, je plannen en waar je hulp bij kunt gebruiken.</p></div></section>'''
