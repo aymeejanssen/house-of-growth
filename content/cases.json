@@ -10,7 +10,45 @@
       "category": "LinkedIn · SEO & GEO · Webdevelopment",
       "description": "Voor Colmar International combineren we LinkedIn-management met SEO en GEO en de ontwikkeling van de website. Zo sluiten de online uitstraling, het merkverhaal en de vindbaarheid op elkaar aan.",
       "preview": "colmar",
-      "url": "https://colmarinternational.com/"
+      "url": "https://colmarinternational.com/",
+      "slug": "colmar-international",
+      "lead": "Van internationale handel naar online zichtbaarheid.",
+      "paragraphs": [
+        "Voor Colmar International brengen we websiteontwikkeling, LinkedIn-management en SEO en GEO samen. De website geeft het bedrijf een eigen plek om het verhaal, de dienstverlening en het assortiment te laten zien. LinkedIn en online vindbaarheid sluiten daarop aan.",
+        "In deze samenwerking kijken we naar de verbinding tussen de kanalen. Wat iemand op LinkedIn tegenkomt, moet passen bij wat diegene op de website leest. En de informatie op de website moet duidelijk maken wat Colmar doet en voor wie."
+      ],
+      "work": [
+        {
+          "title": "Websiteontwikkeling",
+          "body": "We ontwikkelen de website als centrale plek voor het merkverhaal, de dienstverlening en het assortiment. Een heldere structuur helpt bezoekers de informatie te vinden die bij hun vraag past."
+        },
+        {
+          "title": "LinkedIn-management",
+          "body": "We vertalen het bedrijf en zijn activiteiten naar content voor LinkedIn. Met aandacht voor een herkenbare uitstraling, relevante onderwerpen en de aansluiting op de zakelijke doelgroep."
+        },
+        {
+          "title": "SEO & GEO",
+          "body": "We werken aan de vindbaarheid in zoekmachines en AI-zoekomgevingen. Daarbij verbinden we de inhoud en structuur van de website met de vragen die potentiële klanten stellen."
+        }
+      ],
+      "faq": [
+        {
+          "question": "Wat doet House of Growth voor Colmar International?",
+          "answer": "Onze werkzaamheden voor Colmar bestaan uit websiteontwikkeling, LinkedIn-management en SEO en GEO. We stemmen de kanalen op elkaar af, zodat het bedrijf online een samenhangend verhaal vertelt."
+        },
+        {
+          "question": "Waarom combineren jullie LinkedIn met de website?",
+          "answer": "LinkedIn brengt het bedrijf onder de aandacht bij een zakelijke doelgroep. De website biedt vervolgens ruimte voor verdieping in de dienstverlening en het assortiment. Door die twee te verbinden, sluit de eerste kennismaking aan op de volgende stap."
+        },
+        {
+          "question": "Wat voegen SEO en GEO toe aan deze samenwerking?",
+          "answer": "SEO richt zich op vindbaarheid in zoekmachines. GEO gaat over zichtbaarheid in antwoorden van AI-zoekomgevingen. Voor Colmar nemen we beide mee in de manier waarop informatie wordt opgebouwd en aangeboden."
+        },
+        {
+          "question": "Kan ik de website van Colmar bekijken?",
+          "answer": "Ja. Via de link bovenaan deze pagina open je de website van Colmar International. Het websitevoorbeeld op deze pagina kun je ook zelf bekijken en doorscrollen."
+        }
+      ]
     },
     {
       "key": "the-core",
@@ -19,7 +57,45 @@
       "description": "Voor The Core We Care ontwikkelen we de marketingstrategie en vertalen die naar contentcreatie en Meta Ads. Van de creatieve richting tot campagnes die aansluiten op het merk en de doelgroep.",
       "image": "case-the-core.jpg",
       "alt": "Bestaand websitebeeld van The Core We Care: een vrouw gebruikt een vitaminespray",
-      "url": "https://thecorewecare.com/"
+      "url": "https://thecorewecare.com/",
+      "slug": "the-core-we-care",
+      "lead": "Een merkverhaal dat je overal terugziet.",
+      "paragraphs": [
+        "Voor The Core We Care werken we aan de ontwikkeling van de marketingstrategie, contentcreatie en Meta Ads. De strategie vormt de basis: wat willen we vertellen, aan wie en met welk doel? Vanuit die richting vertalen we het merk naar content en campagnes.",
+        "Creativiteit en marketing horen daarbij bij elkaar. De beelden en boodschappen moeten passen bij het merk én bij de mensen die we willen bereiken. Zo houden we samenhang tussen de creatieve richting en de uitvoering van de campagnes."
+      ],
+      "work": [
+        {
+          "title": "Ontwikkeling van de marketingstrategie",
+          "body": "We helpen de richting en prioriteiten van de marketing te bepalen. Het merkverhaal, de doelgroep en de commerciële ambities vormen het vertrekpunt voor keuzes in content en campagnes."
+        },
+        {
+          "title": "Contentcreatie",
+          "body": "We vertalen de gekozen richting naar content die bij het merk past. Met aandacht voor beeld, boodschap en de manier waarop producten en het verhaal erachter worden gepresenteerd."
+        },
+        {
+          "title": "Meta Ads",
+          "body": "We verbinden de strategie en content met advertenties op Meta. De creatieve invalshoek en de boodschap sluiten aan op de doelgroep en het doel van de campagne."
+        }
+      ],
+      "faq": [
+        {
+          "question": "Welke werkzaamheden doen jullie voor The Core We Care?",
+          "answer": "Voor The Core We Care richten we ons op de ontwikkeling van de marketingstrategie, contentcreatie en Meta Ads. Die onderdelen vormen samen de basis van onze samenwerking."
+        },
+        {
+          "question": "Hoe vertalen jullie de marketingstrategie naar content?",
+          "answer": "We beginnen bij het merkverhaal en de mensen die het merk wil bereiken. Daarna bepalen we welke onderwerpen, beelden en boodschappen daarbij passen. Dat geeft de content een duidelijke richting."
+        },
+        {
+          "question": "Hoe hangen contentcreatie en Meta Ads samen?",
+          "answer": "De content geeft de advertenties hun beeld en verhaal. Door beide vanuit dezelfde strategie te ontwikkelen, sluiten de creatieve uitingen aan op de campagne en de doelgroep."
+        },
+        {
+          "question": "Waar kan ik The Core We Care bekijken?",
+          "answer": "Via de link bovenaan deze pagina open je de webshop van The Core We Care. Daar zie je het merk en de producten waar onze marketingstrategie, content en campagnes op aansluiten."
+        }
+      ]
     },
     {
       "key": "beyond",
@@ -27,7 +103,49 @@
       "category": "Marketingpartner · Social media · Meta Ads",
       "description": "Als marketingpartner van We Are Beyond verbinden we Meta Ads, contentcreatie en socialmediamanagement. Zo zorgen we voor één herkenbare lijn in beeld, boodschap en uitvoering.",
       "preview": "beyond",
-      "url": "https://wearebeyond.nl/"
+      "url": "https://wearebeyond.nl/",
+      "slug": "we-are-beyond",
+      "lead": "Van eerste indruk naar een persoonlijke kennismaking.",
+      "paragraphs": [
+        "Als marketingpartner van We Are Beyond verbinden we Meta Ads, contentcreatie en socialmediamanagement. We denken mee over de marketing en vertalen die richting naar beelden, berichten en campagnes. Het merk vormt daarin steeds de rode draad.",
+        "De verschillende kanalen hebben ieder hun eigen rol. Social media biedt ruimte om het verhaal en de sfeer van Beyond te laten zien. Advertenties brengen een gerichte boodschap onder de aandacht. Met contentcreatie zorgen we dat beide herkenbaar bij hetzelfde merk horen."
+      ],
+      "work": [
+        {
+          "title": "Marketingpartner",
+          "body": "We denken mee over de marketingrichting en de samenhang tussen de kanalen. Van een idee of commerciële vraag naar een aanpak die past bij het merk en de doelgroep."
+        },
+        {
+          "title": "Meta Ads",
+          "body": "We zetten de boodschap van Beyond om naar campagnes op Meta. Daarbij verbinden we de creatieve uiting met de doelgroep en de stap die we iemand willen laten zetten."
+        },
+        {
+          "title": "Contentcreatie",
+          "body": "We maken content die de persoonlijkheid en sfeer van het merk overbrengt. Die content vormt de verbinding tussen de dagelijkse socialmediakanalen en de advertentiecampagnes."
+        },
+        {
+          "title": "Socialmediamanagement",
+          "body": "We verzorgen de vertaling van het merk naar de socialmediakanalen. Met aandacht voor samenhang in onderwerpen, beeld en boodschap, zodat de uitingen herkenbaar blijven."
+        }
+      ],
+      "faq": [
+        {
+          "question": "Wat houdt jullie rol als marketingpartner van Beyond in?",
+          "answer": "We denken mee over de marketing en verbinden die met de uitvoering. Binnen deze samenwerking komen Meta Ads, contentcreatie en socialmediamanagement samen."
+        },
+        {
+          "question": "Maken jullie ook de content voor Beyond?",
+          "answer": "Ja. Contentcreatie is onderdeel van de samenwerking. We vertalen het merk naar content die aansluit op de socialmediakanalen en de advertentiecampagnes."
+        },
+        {
+          "question": "Wat is het verschil tussen socialmediamanagement en Meta Ads?",
+          "answer": "Socialmediamanagement richt zich op de inhoud en uitstraling van de eigen kanalen. Meta Ads gebruikt betaalde campagnes om een gekozen boodschap onder de aandacht van een doelgroep te brengen. Voor Beyond verbinden we die twee."
+        },
+        {
+          "question": "Waarom stemmen jullie content en advertenties op elkaar af?",
+          "answer": "Iemand kan Beyond via meerdere kanalen tegenkomen. Als beeld en boodschap bij elkaar passen, ontstaat een herkenbare lijn van de eerste advertentie naar de socialmediakanalen en de website."
+        }
+      ]
     },
     {
       "key": "hoeksche-chips",
@@ -35,7 +153,49 @@
       "category": "Beursbranding · Websitebeheer · Social media",
       "description": "Voor Hoeksche Chips verzorgen we branding voor beurzen, websitebeheer, contentcreatie en socialmediamanagement. Van een herkenbare beursstand tot de dagelijkse online zichtbaarheid: het merk vormt overal de rode draad.",
       "image": "hoeksche-chips-beursstand-wide.png",
-      "alt": "Hoeksche Chips beursstand met een bedrukte achterwand, verpakkingen en proefbalie"
+      "alt": "Hoeksche Chips beursstand met een bedrukte achterwand, verpakkingen en proefbalie",
+      "slug": "hoeksche-chips",
+      "lead": "Een merk dat opvalt, op de beurs én online.",
+      "paragraphs": [
+        "Voor Hoeksche Chips werken we aan beursbranding, websitebeheer, contentcreatie en socialmediamanagement. De samenwerking brengt fysieke merkuitingen en online communicatie bij elkaar. Van de uitstraling op een beurs tot de manier waarop het merk zich op social media presenteert.",
+        "De beursstand laat zien hoe een merkverhaal een plek krijgt in een fysieke omgeving. Online bouwen we verder aan die herkenbaarheid met content en het beheer van de website en socialmediakanalen. Zo blijft het merk het vertrekpunt, ongeacht waar iemand het tegenkomt."
+      ],
+      "work": [
+        {
+          "title": "Branding voor beurzen",
+          "body": "We vertalen het merk naar de uitstraling van de beursstand. Met aandacht voor de achterwand, signing en de samenhang tussen het verhaal en de presentatie van de producten."
+        },
+        {
+          "title": "Websitebeheer",
+          "body": "We verzorgen het beheer van de website en werken aan de inhoud en presentatie. Zo sluit de online omgeving aan op de communicatie en activiteiten van het merk."
+        },
+        {
+          "title": "Contentcreatie",
+          "body": "We maken content waarmee het merk en de producten een herkenbaar gezicht krijgen. Beeld en boodschap sluiten aan op de uitstraling die ook op de beurs terugkomt."
+        },
+        {
+          "title": "Socialmediamanagement",
+          "body": "We vertalen het merkverhaal naar de socialmediakanalen. Met samenhang tussen onderwerpen, beelden en berichten bouwen we voort op dezelfde herkenbare uitstraling."
+        }
+      ],
+      "faq": [
+        {
+          "question": "Wat verzorgen jullie voor Hoeksche Chips?",
+          "answer": "Voor Hoeksche Chips bestaan onze werkzaamheden uit branding voor beurzen, websitebeheer, contentcreatie en socialmediamanagement."
+        },
+        {
+          "question": "Wat laat het beeld van de beursstand zien?",
+          "answer": "Het voorbeeld toont hoe het merk is vertaald naar een fysieke beursomgeving, met een bedrukte achterwand, productpresentatie en proefbalie. De merkuitstraling en producten staan daarin centraal."
+        },
+        {
+          "question": "Hoe verbinden jullie de beurs met de online communicatie?",
+          "answer": "Hetzelfde merkverhaal vormt de basis voor de beursuitingen, de website en social media. Door de visuele richting en boodschap op elkaar af te stemmen, blijft het merk herkenbaar in verschillende omgevingen."
+        },
+        {
+          "question": "Gaat de samenwerking ook na de beurs door?",
+          "answer": "De werkzaamheden in deze case gaan verder dan beursbranding. Websitebeheer, contentcreatie en socialmediamanagement zijn eveneens onderdeel van de samenwerking."
+        }
+      ]
     }
   ]
 }

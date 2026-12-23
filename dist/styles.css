@@ -337,3 +337,22 @@
 .footer-instagram span{font-size:.875rem}
 .footer-instagram:hover,.footer-instagram:focus-visible{color:var(--olive);text-decoration-color:currentColor}
 @media(max-width:760px){.home-services-title{margin-bottom:30px}.footer-instagram{grid-column:1/-1;grid-row:3;justify-self:start}.footer-instagram span{font-size:.8125rem}footer small{grid-column:2;grid-row:2}}
+
+/* Individual client cases. */
+.client-case h2 a:hover{color:var(--olive)}
+.case-detail{max-width:1550px;margin:auto;padding:165px 9vw 95px}
+.case-back{display:inline-block;font-size:.9375rem;line-height:1.6;color:var(--wine)}.case-back:hover{color:var(--olive)}
+.case-detail-heading{margin-bottom:65px}.case-detail-heading .case-back{margin-bottom:45px}.case-detail-heading .eyebrow{margin-bottom:18px;max-width:850px}
+.case-detail-heading h1{font:400 clamp(3.2rem,7vw,7.5rem)/1.04 var(--serif);letter-spacing:-.04em;margin:0 0 28px;color:var(--wine);overflow-wrap:break-word}
+.case-detail-description{max-width:860px;font-size:1.125rem;line-height:1.75;margin:0}
+.case-detail-intro{display:grid;grid-template-columns:1.05fr 1fr;gap:6vw;align-items:start;margin-bottom:85px}.case-detail-intro>*{min-width:0}
+.case-detail-visual .case-image{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px}.case-detail-visual .case-website-preview{margin:0}
+.case-detail-copy h2{font:400 clamp(2.4rem,3.8vw,4.2rem)/1.08 var(--serif);letter-spacing:-.03em;margin:0 0 28px}
+.case-detail-copy>p{font-size:1rem;line-height:1.8;margin:0 0 22px}.case-detail-copy .case-link{margin-top:5px}
+.case-detail-work{border-top:1px solid var(--sand);padding-top:55px;margin-bottom:85px}.case-detail-work>h2{font-size:clamp(2.6rem,4vw,4.6rem);line-height:1.08;margin-bottom:40px}
+.case-detail-work>ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 6vw}
+.case-detail-work li{padding-left:22px;position:relative}.case-detail-work li:before{content:"";position:absolute;left:0;top:13px;width:7px;height:7px;border-radius:50%;background:var(--olive)}
+.case-detail-work h3{font:400 clamp(1.7rem,2.4vw,2.5rem)/1.2 var(--serif);margin:0 0 14px;letter-spacing:-.02em}.case-detail-work li p{font-size:1rem;line-height:1.8;margin:0}
+.case-detail-faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:6vw;align-items:start;border-top:1px solid var(--sand);padding-top:55px;margin-bottom:60px}.case-detail-faq>*{min-width:0}
+.case-detail-faq .eyebrow{margin-bottom:18px}.case-detail-faq h2{font-size:clamp(2.6rem,4vw,4.6rem);line-height:1.08}.case-detail-faq .accordion{border-color:var(--sand)}.case-detail-faq .accordion details{border-color:var(--sand)}.case-detail-faq .accordion summary{font-size:1.0625rem;line-height:1.5}.case-detail-faq .accordion p{font-size:1rem;line-height:1.8;color:var(--wine)}.case-detail-faq .accordion summary span{flex-shrink:0;color:var(--olive)}
+@media(max-width:760px){.case-detail{padding:130px 24px 65px}.case-detail-heading{margin-bottom:40px}.case-detail-heading .case-back{margin-bottom:30px}.case-detail-heading h1{font-size:clamp(2.8rem,11vw,4.5rem)}.case-detail-description{font-size:1rem}.case-detail-intro{grid-template-columns:1fr;gap:32px;margin-bottom:55px}.case-detail-copy h2{font-size:2.6rem}.case-detail-work{padding-top:35px;margin-bottom:55px}.case-detail-work>ul{grid-template-columns:1fr;gap:30px}.case-detail-work>h2{margin-bottom:30px}.case-detail-work h3{font-size:2rem}.case-detail-faq{grid-template-columns:1fr;gap:30px;padding-top:35px;margin-bottom:40px}}

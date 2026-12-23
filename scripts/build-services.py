@@ -5,6 +5,7 @@ import hashlib
 import json
 import re
 from urllib.parse import quote
+from client_cases import case_card, case_detail
 from service_visuals import sea_visual, web_projects, funnel_timeline, funnel_tree, branding_columns, web_timeline, PROJECTS, portal_screen
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -86,8 +87,10 @@ def shell(title, description, main, page_class):
     active_path = {'contact-page': '/contact/', 'team-page': '/team/', 'approach-page': '/onze-aanpak/', 'cases-page': '/klantcases/'}.get(page_class, '/services/')
     if page_class.startswith("service-page service-"):
         active_path = "/services/" + page_class.removeprefix("service-page service-") + "/"
+    if page_class.startswith("case-detail-page"):
+        active_path = "/klantcases/"
     page_header = header.replace(f'href="{active_path}"', f'href="{active_path}" aria-current="location"')
-    enhanced_assets = f'<link rel="stylesheet" href="/service-visuals.css?v={visuals_css_version}">\n  <script src="/service-interactions.js?v={visuals_js_version}" defer></script>' if page_class in {"service-page service-sea", "service-page service-web-development", "service-page service-sales-funnel", "cases-page"} else ""
+    enhanced_assets = f'<link rel="stylesheet" href="/service-visuals.css?v={visuals_css_version}">\n  <script src="/service-interactions.js?v={visuals_js_version}" defer></script>' if page_class in {"service-page service-sea", "service-page service-web-development", "service-page service-sales-funnel", "cases-page"} or page_class.startswith("case-detail-page") else ""
     return f'''<!doctype html>
 <html lang="nl">
 <head>
@@ -245,14 +248,11 @@ approach_main = approach_hero + f'''<section class="approach-process" aria-label
 
 cases_copy = json.loads((ROOT / 'content/cases.json').read_text())
 case_cards = []
-for case in cases_copy['cases']:
-    if case.get("preview"):
-        project = next(project for project in PROJECTS if project["key"] == case["preview"])
-        visual = '<div class="case-website-preview">' + portal_screen(project) + '</div>'
-    else:
-        visual = f'<img class="case-image" src="/assets/{escape(case["image"],quote=True)}" alt="{escape(case["alt"],quote=True)}" loading="lazy">'
-    link = f'<a class="case-link" href="{escape(case["url"],quote=True)}" target="_blank" rel="noopener noreferrer">Bekijk de website <span aria-hidden="true">↗</span><span class="visually-hidden"> van {escape(case["client"])}, opent in een nieuw tabblad</span></a>' if case.get("url") else '<a class="case-link" href="/services/branding/">Meer over branding <span aria-hidden="true">↗</span></a>'
-    case_cards.append(f'<article class="client-case client-case-{escape(case["key"],quote=True)}" aria-labelledby="case-{escape(case["key"],quote=True)}">{visual}<p class="eyebrow">{escape(case["category"])}</p><h2 id="case-{escape(case["key"],quote=True)}">{escape(case["client"])}</h2><p class="case-description">{escape(case["description"])}</p>{link}</article>')
+for case in cases_copy["cases"]:
+    case_cards.append(case_card(case))
+    folder = DIST / "klantcases" / case["slug"]
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / "index.html").write_text(shell(case["client"], case["description"], case_detail(case), "case-detail-page case-detail-" + case["key"]))
 
 cases_body = '<div class="client-cases-grid">' + ''.join(case_cards) + '</div>' if case_cards else f'''<div class="cases-coming-soon"><h2>{escape(cases_copy['empty_title'])}</h2><p>{escape(cases_copy['empty_text'])}</p></div>'''
 cases_main = f'''<section class="cases-section" aria-labelledby="cases-title"><div class="cases-heading"><p class="eyebrow">Samen gemaakt</p><h1 id="cases-title">{escape(cases_copy['title'])}</h1><p>{escape(cases_copy['intro'])}</p></div>{cases_body}</section>'''
@@ -271,4 +271,4 @@ for old_slug, destination, title in (("seo", "sea", "SEA/SEO"), ("geo", "seo-geo
     folder.mkdir(exist_ok=True)
     (folder / "index.html").write_text(f'''<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta http-equiv="refresh" content="0;url=/services/{destination}/"><title>{escape(title)} | House of Growth</title></head><body><p><a href="/services/{destination}/">{escape(title)}</a></p><script>window.location.replace('/services/{destination}/' + window.location.hash);</script></body></html>''')
 
-print(f"Generated Dutch services overview, {len(SERVICES)} service pages, Team, Contact, Onze aanpak, Klantcases and legacy redirects.")
+print(f"Generated Dutch services overview, {len(SERVICES)} service pages, Team, Contact, Onze aanpak, Klantcases, client case detail pages and legacy redirects.")
