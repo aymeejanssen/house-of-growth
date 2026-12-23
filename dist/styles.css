@@ -52,7 +52,7 @@
 .service-back-link{font:400 .875rem/1.5 var(--sans);letter-spacing:.015em;text-decoration:underline;text-underline-offset:5px;text-decoration-color:rgba(57,19,27,.4);padding:8px 0;display:inline-block}
 .service-back-link:hover{color:var(--red);text-decoration-color:currentColor}
 .service-title-block h1{font:400 clamp(3.2rem,7vw,7.5rem)/1.02 var(--serif);letter-spacing:-.045em;margin:26px 0 0;text-wrap:balance;overflow-wrap:break-word}
-.service-story{display:grid;grid-template-columns:1fr 1fr;gap:8vw;align-items:center}
+.service-story{display:grid;grid-template-columns:1fr 1fr;gap:8vw;align-items:start}
 .service-photo{margin:0;max-width:580px;width:100%;background:var(--sand)}
 .service-photo-cutout{background:transparent}
 .service-photo-cutout img{object-fit:contain!important}
