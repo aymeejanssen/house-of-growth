@@ -28,7 +28,7 @@ s=s[:start]+approach+s[end:]
 s=re.sub(r'\s*<section class="founder-section".*?</section>\s*','\n',s,flags=re.S)
 # The homepage now introduces the full team through its services, rather than a founder profile.
 s=re.sub(r'\s*<!-- home-services -->.*?<!-- /home-services -->\s*','\n',s,flags=re.S)
-s=s.replace('<section class="approach-section"','<!-- home-services --><!-- /home-services -->\n\n    <section class="approach-section"',1)
+s=s.replace('<section class="client-introduction"','<!-- home-services --><!-- /home-services -->\n\n    <section class="client-introduction"',1)
 s=re.sub(r'<h2 class="reveal" id="connect-title">.*?</h2>','<h2 class="reveal" id="connect-title">'+escape(c['contact']['title'])+'</h2>',s,count=1,flags=re.S)
 s=re.sub(r'<p class="connect-intro reveal">.*?</p>','<div class="connect-intro reveal">'+''.join('<p>'+escape(t)+'</p>' for t in c['contact']['paragraphs'])+'</div>',s,count=1,flags=re.S)
 s=re.sub(r'<a id="contact-link"[^>]*>.*?</a>','<a id="contact-link" class="button button-green reveal" href="/contact/">Laten we kennismaken</a>',s,count=1,flags=re.S)

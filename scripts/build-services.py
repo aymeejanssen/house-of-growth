@@ -70,7 +70,7 @@ home = re.sub(r'src="site-config\.js[^\"]*"', f'src="site-config.js?v={config_ve
 home_copy = json.loads((ROOT / "content/homepage-copy.json").read_text())
 home_services = f'''<!-- home-services --><section class="home-services-sentence services-section" aria-labelledby="home-services-title"><h2 id="home-services-title" class="home-services-title">Diensten</h2>{sentence()}</section><!-- /home-services -->'''
 home = re.sub(r'\s*<!-- home-services -->.*?<!-- /home-services -->\s*', '\n\n', home, flags=re.S)
-home = home.replace('<section class="approach-section"', home_services + '\n\n    <section class="approach-section"', 1)
+home = home.replace('<section class="client-introduction"', home_services + '\n\n    <section class="client-introduction"', 1)
 home = re.sub(r'<!-- footer-instagram -->.*?<!-- /footer-instagram -->', '', home, flags=re.S)
 home = home.replace('<small>©', INSTAGRAM_LINK + '<small>©', 1)
 home_path.write_text(home)
