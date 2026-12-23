@@ -36,4 +36,4 @@ Public URL: https://aymeejanssen.github.io/house-of-growth/
 
 Local Pages build: `python3 scripts/build-services.py` followed by `python3 scripts/prepare-pages.py --base-path /house-of-growth`. The `_site/` output is ignored by Git. Original `dist/` stays usable at a domain root, including the previous ChatGPT preview. Changes to GitHub do not update that old ChatGPT URL.
 
-De homepage gebruikt de opnieuw aangeleverde `Showreel final_6.mp4` (desktop) en `Showreel 9x16_5.mp4` (mobiel), ongewijzigd opgeslagen als `showreel-desktop-v4.mp4` en `showreel-mobile-v4.mp4`. Beide duren 8,64 seconden. De bijbehorende posters zijn uit deze video’s gehaald.
+De homepage gebruikt de opnieuw aangeleverde `Showreel final_6.mp4` (desktop) en `Showreel 9x16_5.mp4` (mobiel), ongewijzigd opgeslagen als `showreel-desktop-v5.mp4` en `showreel-mobile-v5.mp4`. Beide duren 8,64 seconden. De bijbehorende posters zijn uit deze video’s gehaald.
