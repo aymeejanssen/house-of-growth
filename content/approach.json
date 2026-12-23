@@ -25,5 +25,11 @@
     }
   ],
   "closing_title": "Jouw bedrijf. Ook een beetje ons bedrijf.",
-  "closing": "Je hoeft ons niet voor elk idee een briefing te sturen. We denken mee, stellen de vraag die nog niet op tafel lag en blijven betrokken bij het grotere geheel. Persoonlijk samenwerken, eerlijk tegen elkaar zijn en samen iets bouwen waar we achter staan: daar doen we het voor."
+  "closing": "Je hoeft ons niet voor elk idee een briefing te sturen. We denken mee, stellen de vraag die nog niet op tafel lag en blijven betrokken bij het grotere geheel. Persoonlijk samenwerken, eerlijk tegen elkaar zijn en samen iets bouwen waar we achter staan: daar doen we het voor.",
+  "image": {
+    "src": "house-client-partnership.jpg",
+    "alt": "Twee mensen samen in een magazijn met producten",
+    "width": 1067,
+    "height": 1600
+  }
 }

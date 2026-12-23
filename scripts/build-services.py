@@ -231,6 +231,11 @@ team = f'''<section class="team-section" aria-labelledby="team-title"><div class
 approach_copy = json.loads((ROOT / 'content/approach.json').read_text())
 approach_hero = re.search(r'<section class="approach-section".*?</section>', home, re.S).group(0)
 approach_hero = approach_hero.replace('class="approach-section"', 'class="approach-section approach-page-hero"').replace('src="assets/', 'src="/assets/')
+if approach_copy.get('image'):
+    image = approach_copy['image']
+    approach_image = f'<img src="/assets/{escape(image["src"],quote=True)}" loading="lazy" width="{image["width"]}" height="{image["height"]}" alt="{escape(image["alt"],quote=True)}">'
+    approach_hero = re.sub(r'<img\b[^>]*>', lambda match: approach_image, approach_hero, count=1)
+
 approach_hero = re.sub(r'<p class="eyebrow">.*?</p>', '<p class="eyebrow">Onze aanpak</p>', approach_hero, count=1, flags=re.S)
 approach_hero = approach_hero.replace('<h2 class="reveal" id="approach-title">', '<h1 class="reveal" id="approach-title">').replace('Bloedgezellig eerlijk.</h2>', 'Bloedgezellig eerlijk.</h1>')
 approach_steps = ''.join(f'''<li class="approach-step reveal"><h3>{escape(step['title'])}</h3><p>{escape(step['text'])}</p></li>''' for step in approach_copy['steps'])
