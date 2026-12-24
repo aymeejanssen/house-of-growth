@@ -18,7 +18,7 @@
       "Advies, meting en vervolgstappen"
     ],
     "image": {
-      "src": "house-collaboration.jpg",
+      "src": "/assets/house-collaboration.jpg",
       "alt": "Twee vrouwen werken samen op een laptop",
       "width": 1200,
       "height": 1800,
@@ -91,7 +91,7 @@
       "Een praktisch plan en gerichte vervolgstappen"
     ],
     "image": {
-      "src": "consultancy-conversation.jpg",
+      "src": "/assets/consultancy-conversation.jpg",
       "alt": "Drie vrouwen in gesprek tijdens een zakelijke bijeenkomst",
       "width": 1200,
       "height": 1800,
@@ -113,7 +113,7 @@
       "Campagnes, beurscommunicatie en merktoepassing"
     ],
     "image": {
-      "src": "boerderij-hangdisplay-wide.png",
+      "src": "/assets/boerderij-hangdisplay-wide.png",
       "alt": "Boerderij Chips winkelcampagne met gele hangdisplay en verpakkingen",
       "width": 1536,
       "height": 1024,
@@ -123,28 +123,28 @@
     },
     "gallery": [
       {
-        "src": "boerderij-hangdisplay-wide.png",
+        "src": "/assets/boerderij-hangdisplay-wide.png",
         "alt": "Boerderij Chips winkelcampagne met gele hangdisplay en verpakkingen",
         "width": 1536,
         "height": 1024,
         "wide": true
       },
       {
-        "src": "boerderij-schapwobbler-wide.png",
+        "src": "/assets/boerderij-schapwobbler-wide.png",
         "alt": "Boerderij Chips schapwobbler en blauwe verpakkingen in de winkel",
         "width": 1536,
         "height": 1024,
         "wide": true
       },
       {
-        "src": "hoeksche-chips-beursstand-wide.png",
+        "src": "/assets/hoeksche-chips-beursstand-wide.png",
         "alt": "Hoeksche Chips beursstand met bedrukte achterwand, verpakkingen en proefbalie",
         "width": 1536,
         "height": 1024,
         "wide": true
       },
       {
-        "src": "branding-collage-04.png",
+        "src": "/assets/branding-collage-04.png",
         "alt": "Wit-navy merkcollage met logo op visitekaartje, tas en handdoek, oceaanfoto en kleurstalen",
         "width": 1086,
         "height": 1448
@@ -216,7 +216,7 @@
       "Resultaten bekijken en de aanpak verbeteren"
     ],
     "image": {
-      "src": "socialmediabeheer-instagram-transparent.png",
+      "src": "/assets/socialmediabeheer-instagram-transparent.png",
       "alt": "iPhone-mockup met een Instagramfeed in bordeauxrood, olijfgroen en beige",
       "width": 1086,
       "height": 1448,
@@ -241,7 +241,7 @@
       "Maandelijkse rapportage met KPI’s en verbeterpunten"
     ],
     "image": {
-      "src": "meta-tiktok-ads-devices-v1.png",
+      "src": "/assets/meta-tiktok-ads-devices-v1.png",
       "alt": "MacBook met Meta Ads Manager naast een iPhone met TikTok Ads, een illustratieve dashboardweergave",
       "width": 1754,
       "height": 896,
@@ -264,7 +264,7 @@
       "Landingspagina’s, meting en optimalisatie"
     ],
     "image": {
-      "src": "sea-chatgpt-ads-photoreal-v3.png",
+      "src": "/assets/sea-chatgpt-ads-photoreal-v3.png",
       "alt": "Fotorealistische MacBook met Google Ads naast een iPhone met ChatGPT Ads",
       "width": 1536,
       "height": 1024,
@@ -287,7 +287,7 @@
       "Zichtbaarheid in ChatGPT, Claude en Google"
     ],
     "image": {
-      "src": "google-gemini-chatgpt-claude-devices-v2.png",
+      "src": "/assets/google-gemini-chatgpt-claude-devices-v2.png",
       "alt": "MacBook met een Gemini AI-overzicht boven Google-zoekresultaten, naast iPhones met ChatGPT en Claude; illustratieve interfaces",
       "width": 1756,
       "height": 895,
@@ -310,7 +310,7 @@
       "Persoonlijke HTML-e-mails en slimme opvolgflows"
     ],
     "image": {
-      "src": "house-discussion.jpg",
+      "src": "/assets/house-discussion.jpg",
       "alt": "Twee vrouwen luisteren tijdens een gesprek aan tafel",
       "width": 480,
       "height": 600,
@@ -340,7 +340,7 @@
       "Content voor websites, social media en advertising"
     ],
     "image": {
-      "src": "house-content-production.jpg",
+      "src": "/assets/house-content-production.jpg",
       "alt": "Twee mensen bekijken een cameramonitor tijdens filmopnames buiten",
       "width": 1067,
       "height": 1600,
@@ -348,14 +348,14 @@
     },
     "showreels": [
       {
-        "src": "showreel-desktop-v3.mp4",
-        "poster": "showreel-poster-desktop-v3.jpg",
+        "src": "/assets/showreel-desktop-v3.mp4",
+        "poster": "/assets/showreel-poster-desktop-v3.jpg",
         "label": "Bekijk onze showreel in breedbeeld",
         "orientation": "landscape"
       },
       {
-        "src": "showreel-mobile-v3.mp4",
-        "poster": "showreel-poster-mobile-v3.jpg",
+        "src": "/assets/showreel-mobile-v3.mp4",
+        "poster": "/assets/showreel-poster-mobile-v3.jpg",
         "label": "Bekijk onze verticale showreel",
         "orientation": "portrait"
       }
@@ -376,7 +376,7 @@
       "Snelheid, toegankelijkheid en controle voor lancering"
     ],
     "image": {
-      "src": "house-collaboration.jpg",
+      "src": "/assets/house-collaboration.jpg",
       "alt": "Twee vrouwen werken samen op een laptop",
       "width": 1200,
       "height": 1800,

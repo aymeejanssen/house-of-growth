@@ -12,7 +12,7 @@
       "name": "Esmée Makker",
       "key": "esmee",
       "role": "Founder & Creative Growth Partner",
-      "portrait": "esmee-makker-cutout.png",
+      "portrait": "/assets/esmee-makker-cutout.png",
       "alt": "Esmée Makker in een beige pak",
       "lead": "Het liefst zit ik aan de ondernemerstafel.",
       "paragraphs": [
@@ -28,7 +28,7 @@
       "name": "Aymee Janssen",
       "key": "aymee",
       "role": "Head of Performance & Visibility",
-      "portrait": "aymee-janssen-cutout-v2.png",
+      "portrait": "/assets/aymee-janssen-cutout-v2.png",
       "alt": "Aymee Janssen in een bordeauxrood pak",
       "lead": "Ik verbind zichtbaarheid met groei.",
       "paragraphs": [
@@ -42,7 +42,7 @@
       "name": "Semita de Lang",
       "key": "semitha",
       "role": "Head of Design & Creatives",
-      "portrait": "semitha-de-lange-cutout.png",
+      "portrait": "/assets/semitha-de-lange-cutout.png",
       "alt": "Semita de Lang in een olijfgroen pak",
       "lead": "Ik geef ideeën een herkenbaar gezicht.",
       "paragraphs": [
