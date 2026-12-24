@@ -135,6 +135,20 @@
         "width": 1536,
         "height": 1024,
         "wide": true
+      },
+      {
+        "src": "/assets/remag-brandbook-pages-v1.png",
+        "alt": "Remag Medical Solutions logo, kleurenpalet en typografie op drie losse brandbookpagina’s",
+        "width": 1536,
+        "height": 1024,
+        "wide": true
+      },
+      {
+        "src": "/assets/rowei-branding-transparent-v1.png",
+        "alt": "Rowei Specerijen merkidentiteit met logo, kruidenverpakking, gevelbord, beeldmerk en kleurenpalet",
+        "width": 1254,
+        "height": 1254,
+        "wide": true
       }
     ],
     "categories": [
