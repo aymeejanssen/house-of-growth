@@ -6,11 +6,17 @@ import json
 import re
 from urllib.parse import quote
 from client_cases import case_card, case_detail
+from cms_content import load_content, apply_home_content
 from service_visuals import sea_visual, web_projects, funnel_timeline, funnel_tree, branding_columns, web_timeline, PROJECTS, portal_screen
 
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
-SERVICES = json.loads((ROOT / "services.json").read_text())
+SERVICES = load_content("services.json")
+BOOKING = load_content("content/booking.json")
+SITE = load_content("content/site.json")
+CONFIG = {key + "Url": "assets/" + SITE[key] for key in ["videoDesktop", "videoMobile", "posterDesktop", "posterMobile"]}
+CONFIG.update(contactEmail=BOOKING["email"], introDuration=SITE["introDuration"])
+(DIST / "site-config.js").write_text("window.HOUSE_OF_GROWTH = " + json.dumps(CONFIG, ensure_ascii=False, indent=2) + ";\n")
 home_path = DIST / "index.html"
 home = home_path.read_text()
 css_version = hashlib.sha256((DIST / "styles.css").read_bytes()).hexdigest()[:12]
@@ -18,9 +24,8 @@ js_version = hashlib.sha256((DIST / "app.js").read_bytes()).hexdigest()[:12]
 config_version = hashlib.sha256((DIST / "site-config.js").read_bytes()).hexdigest()[:12]
 visuals_css_version = hashlib.sha256((DIST / "service-visuals.css").read_bytes()).hexdigest()[:12]
 visuals_js_version = hashlib.sha256((DIST / "service-interactions.js").read_bytes()).hexdigest()[:12]
-CONTACT_EMAIL = re.search(r'contactEmail:\s*"([^"]*)"', (DIST / "site-config.js").read_text()).group(1)
+CONTACT_EMAIL = BOOKING["email"]
 CONTACT_HREF = "mailto:" + CONTACT_EMAIL if CONTACT_EMAIL else "/contact/"
-BOOKING = json.loads((ROOT / "content/booking.json").read_text())
 BOOKING_URL = BOOKING.get('url')
 if BOOKING_URL and not BOOKING_URL.startswith('https://'):
     raise ValueError('The confirmed booking URL must use HTTPS.')
@@ -68,8 +73,13 @@ home = re.sub(r'(<p class="eyebrow hero-eyebrow">).*?(</p>)', r'\1YOUR CO-FOUNDE
 home = re.sub(r'href="styles\.css[^\"]*"', f'href="styles.css?v={css_version}"', home)
 home = re.sub(r'src="app\.js[^\"]*"', f'src="app.js?v={js_version}"', home)
 home = re.sub(r'src="site-config\.js[^\"]*"', f'src="site-config.js?v={config_version}"', home)
-home_copy = json.loads((ROOT / "content/homepage-copy.json").read_text())
-home_services = f'''<!-- home-services --><section class="home-services-sentence services-section" aria-labelledby="home-services-title"><h2 id="home-services-title" class="home-services-title">Diensten</h2>{sentence()}</section><!-- /home-services -->'''
+home_copy = load_content("content/homepage-copy.json")
+home = apply_home_content(home, home_copy)
+home = re.sub(r'(<source media="\(max-width: 760px\)" srcset=")[^"]*', lambda m: m.group(1) + "assets/" + escape(SITE["posterMobile"], quote=True), home, count=1)
+home = re.sub(r'(<img class="hero-poster" src=")[^"]*', lambda m: m.group(1) + "assets/" + escape(SITE["posterDesktop"], quote=True), home, count=1)
+home = re.sub(r'(<video id="brand-film"[^>]*poster=")[^"]*', lambda m: m.group(1) + "assets/" + escape(SITE["posterDesktop"], quote=True), home, count=1)
+home = re.sub(r'(<p class="contact-details" id="contact-details">).*?(</p>)', lambda m: m.group(1) + '<a href="mailto:' + escape(CONTACT_EMAIL, quote=True) + '">' + escape(CONTACT_EMAIL) + "</a>" + m.group(2), home, count=1, flags=re.S)
+home_services = f'''<!-- home-services --><section class="home-services-sentence services-section" aria-labelledby="home-services-title"><h2 id="home-services-title" class="home-services-title">{escape(home_copy["home_services"]["title"])}</h2>{sentence()}</section><!-- /home-services -->'''
 home = re.sub(r'\s*<!-- home-services -->.*?<!-- /home-services -->\s*', '\n\n', home, flags=re.S)
 home = home.replace('<section class="client-introduction"', home_services + '\n\n    <section class="client-introduction"', 1)
 home = re.sub(r'<!-- footer-instagram -->.*?<!-- /footer-instagram -->', '', home, flags=re.S)
@@ -118,7 +128,7 @@ def shell(title, description, main, page_class):
       <div class="service-contact-actions"><a class="button button-green" href="/contact/">Laten we kennismaken</a><a class="service-email" href="{escape(CONTACT_HREF, quote=True)}">{escape(CONTACT_EMAIL)}</a><a href="/services/" class="service-back-link">Alle diensten</a></div>
     </section>
   </main>
-  <footer class="service-footer"><a href="/" class="footer-brand"><img src="/assets/logo-cream.png" width="2354" height="850" alt="House of Growth, startpagina"></a><span>Jouw bedrijf. Ook een beetje ons bedrijf.</span><a href="/">Terug naar de startpagina</a>{INSTAGRAM_LINK}<small>© <span id="year">2026</span> House of Growth</small></footer>
+  <footer class="service-footer"><a href="/" class="footer-brand"><img src="/assets/logo-cream.png" width="2354" height="850" alt="House of Growth, startpagina"></a><span>{escape(home_copy["footer"])}</span><a href="/">Terug naar de startpagina</a>{INSTAGRAM_LINK}<small>© <span id="year">2026</span> House of Growth</small></footer>
   <noscript><style>.reveal{{opacity:1!important;transform:none!important}}</style></noscript>
 </body>
 </html>
@@ -137,7 +147,7 @@ for index, service in enumerate(SERVICES):
     if service["slug"] == "branding":
         visual = ""
     elif service["slug"] == "sea":
-        visual = sea_visual()
+        visual = sea_visual(image)
     elif service["slug"] == "sales-funnel":
         visual = ""
     elif service["slug"] == "web-development":
@@ -220,7 +230,7 @@ for index, service in enumerate(SERVICES):
     folder.mkdir(exist_ok=True)
     (folder / "index.html").write_text(shell(service["title"], service["description"], content, "service-page service-" + service["slug"]).replace("\n        \n", "\n"))
 
-team_copy = json.loads((ROOT / "content/team.json").read_text())
+team_copy = load_content("content/team.json")
 team_members = []
 for member in team_copy['members']:
     bio = ''.join('<p>'+escape(paragraph)+'</p>' for paragraph in member['paragraphs'])
@@ -231,7 +241,7 @@ team = f'''<section class="team-section" aria-labelledby="team-title"><div class
 (DIST / "team").mkdir(exist_ok=True)
 (DIST / "team/index.html").write_text(shell("Team", "Maak kennis met het team van House of Growth: Esmée Makker, Founder & Creative Growth Partner; Aymee Janssen en Semita de Lang.", team, "team-page"))
 
-approach_copy = json.loads((ROOT / 'content/approach.json').read_text())
+approach_copy = load_content("content/approach.json")
 approach_hero = re.search(r'<section class="approach-section".*?</section>', home, re.S).group(0)
 approach_hero = approach_hero.replace('class="approach-section"', 'class="approach-section approach-page-hero"').replace('src="assets/', 'src="/assets/')
 if approach_copy.get('image'):
@@ -240,15 +250,18 @@ if approach_copy.get('image'):
     approach_hero = re.sub(r'<img\b[^>]*>', lambda match: approach_image, approach_hero, count=1)
 
 approach_hero = re.sub(r'<p class="eyebrow">.*?</p>', '<p class="eyebrow">Onze aanpak</p>', approach_hero, count=1, flags=re.S)
-approach_hero = approach_hero.replace('<h2 class="reveal" id="approach-title">', '<h1 class="reveal" id="approach-title">').replace('Bloedgezellig eerlijk.</h2>', 'Bloedgezellig eerlijk.</h1>')
+approach_hero = re.sub(r'<h2 class="reveal" id="approach-title">(.*?)</h2>', lambda m: '<h1 class="reveal" id="approach-title">' + m.group(1) + "</h1>", approach_hero, count=1, flags=re.S)
 approach_steps = ''.join(f'''<li class="approach-step reveal"><h3>{escape(step['title'])}</h3><p>{escape(step['text'])}</p></li>''' for step in approach_copy['steps'])
 approach_main = approach_hero + f'''<section class="approach-process" aria-labelledby="approach-process-title"><div class="approach-process-heading"><h2 id="approach-process-title">{escape(approach_copy['intro_title'])}</h2><p>{escape(approach_copy['intro'])}</p></div><ol>{approach_steps}</ol></section><section class="approach-partnership" aria-labelledby="approach-partnership-title"><h2 id="approach-partnership-title">{escape(approach_copy['closing_title'])}</h2><p>{escape(approach_copy['closing'])}</p><a class="button button-green" href="/team/">Maak kennis met het team</a></section>'''
 (DIST / 'onze-aanpak').mkdir(exist_ok=True)
 (DIST / 'onze-aanpak/index.html').write_text(shell('Onze aanpak', 'Persoonlijk samenwerken aan groei. Ontdek hoe House of Growth strategie, creativiteit en commercie verbindt, van kennismaking tot doorontwikkeling.', approach_main, 'approach-page'))
 
-cases_copy = json.loads((ROOT / 'content/cases.json').read_text())
+cases_copy = load_content("content/cases.json")
 case_cards = []
 for case in cases_copy["cases"]:
+    case["key"] = case.get("key") or case["slug"]
+    for list_key in ["paragraphs", "work", "faq"]:
+        case.setdefault(list_key, [])
     case_cards.append(case_card(case))
     folder = DIST / "klantcases" / case["slug"]
     folder.mkdir(parents=True, exist_ok=True)

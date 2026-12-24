@@ -10,8 +10,8 @@ def iphone(screen):
     return f'''<div class="device-iphone"><span class="phone-island" aria-hidden="true"></span>{screen}<span class="phone-home" aria-hidden="true"></span></div>'''
 
 
-def sea_visual():
-    return '''<figure class="sea-render"><img src="/assets/sea-chatgpt-ads-photoreal-v3.png" width="1536" height="1024" alt="Fotorealistische MacBook met een Google-advertentie naast een iPhone met ChatGPT Ads voor House of Growth" fetchpriority="high"></figure>'''
+def sea_visual(image):
+    return f'''<figure class="sea-render"><img src="/assets/{escape(image["src"], quote=True)}" width="{image["width"]}" height="{image["height"]}" alt="{escape(image["alt"], quote=True)}" fetchpriority="high"></figure>'''
 
 
 PROJECTS = [

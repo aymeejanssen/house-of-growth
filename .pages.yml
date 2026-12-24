@@ -1,0 +1,934 @@
+# Beheeromgeving voor House of Growth. JSON is geldige YAML.
+{
+  "media": {
+    "input": "dist/assets",
+    "output": "/assets",
+    "label": "Foto’s en video’s",
+    "categories": [
+      "image",
+      "video"
+    ],
+    "rename": "safe",
+    "maxsize": "20MB"
+  },
+  "content": [
+    {
+      "name": "homepage",
+      "label": "Homepage",
+      "type": "file",
+      "path": "content/homepage-copy.json",
+      "format": "json",
+      "operations": {
+        "create": false,
+        "delete": false
+      },
+      "fields": [
+        {
+          "name": "title",
+          "label": "Titel",
+          "type": "string"
+        },
+        {
+          "name": "description",
+          "label": "Omschrijving",
+          "type": "text"
+        },
+        {
+          "name": "hero",
+          "label": "Bovenkant homepage",
+          "type": "object",
+          "fields": [
+            {
+              "name": "eyebrow",
+              "label": "Kleine boventitel",
+              "type": "string"
+            },
+            {
+              "name": "subtitle",
+              "label": "Ondertitel",
+              "type": "string"
+            },
+            {
+              "name": "heading",
+              "label": "Hoofdtitel",
+              "type": "text"
+            },
+            {
+              "name": "ribbon",
+              "label": "Groene banner",
+              "type": "string"
+            }
+          ],
+          "collapsible": true
+        },
+        {
+          "name": "intro",
+          "label": "Introductie",
+          "type": "object",
+          "fields": [
+            {
+              "name": "title",
+              "label": "Titel",
+              "type": "string"
+            },
+            {
+              "name": "paragraphs",
+              "label": "Alinea’s",
+              "type": "text",
+              "list": true
+            }
+          ],
+          "collapsible": true
+        },
+        {
+          "name": "approach",
+          "label": "Zo werken wij samen",
+          "type": "object",
+          "fields": [
+            {
+              "name": "eyebrow",
+              "label": "Kleine boventitel",
+              "type": "string"
+            },
+            {
+              "name": "title",
+              "label": "Titel",
+              "type": "string"
+            },
+            {
+              "name": "photo_text",
+              "label": "Tekst onder de foto",
+              "type": "string"
+            },
+            {
+              "name": "items",
+              "label": "Onderdelen",
+              "type": "object",
+              "list": {
+                "collapsible": {
+                  "collapsed": true
+                }
+              },
+              "fields": [
+                {
+                  "name": "title",
+                  "label": "Titel",
+                  "type": "string"
+                },
+                {
+                  "name": "body",
+                  "label": "Tekst",
+                  "type": "text"
+                }
+              ]
+            },
+            {
+              "name": "image",
+              "label": "Afbeelding",
+              "type": "object",
+              "fields": [
+                {
+                  "name": "src",
+                  "label": "Bestand",
+                  "type": "image",
+                  "description": "Kies een foto uit de mediabibliotheek of upload een nieuwe foto."
+                },
+                {
+                  "name": "alt",
+                  "label": "Beschrijving van de afbeelding",
+                  "type": "string"
+                },
+                {
+                  "name": "width",
+                  "label": "Width",
+                  "type": "number",
+                  "readonly": true,
+                  "hidden": true
+                },
+                {
+                  "name": "height",
+                  "label": "Height",
+                  "type": "number",
+                  "readonly": true,
+                  "hidden": true
+                }
+              ],
+              "collapsible": true
+            }
+          ],
+          "collapsible": true
+        },
+        {
+          "name": "founder",
+          "label": "Founder",
+          "type": "object",
+          "fields": [
+            {
+              "name": "title",
+              "label": "Titel",
+              "type": "string"
+            },
+            {
+              "name": "lead",
+              "label": "Kop boven de tekst",
+              "type": "text"
+            },
+            {
+              "name": "paragraphs",
+              "label": "Alinea’s",
+              "type": "text",
+              "list": true
+            },
+            {
+              "name": "show_on_homepage",
+              "label": "Show on homepage",
+              "type": "boolean"
+            }
+          ],
+          "collapsible": true,
+          "hidden": true,
+          "readonly": true
+        },
+        {
+          "name": "contact",
+          "label": "Contactblok",
+          "type": "object",
+          "fields": [
+            {
+              "name": "title",
+              "label": "Titel",
+              "type": "string"
+            },
+            {
+              "name": "paragraphs",
+              "label": "Alinea’s",
+              "type": "text",
+              "list": true
+            }
+          ],
+          "collapsible": true
+        },
+        {
+          "name": "footer",
+          "label": "Tekst onderaan",
+          "type": "string"
+        },
+        {
+          "name": "home_services",
+          "label": "Diensten op de homepage",
+          "type": "object",
+          "fields": [
+            {
+              "name": "title",
+              "label": "Titel",
+              "type": "string"
+            },
+            {
+              "name": "intro",
+              "label": "Introductie",
+              "type": "text",
+              "hidden": true,
+              "readonly": true
+            },
+            {
+              "name": "cta",
+              "label": "Knoptekst",
+              "type": "string",
+              "hidden": true,
+              "readonly": true
+            }
+          ],
+          "collapsible": true
+        }
+      ]
+    },
+    {
+      "name": "diensten",
+      "label": "Diensten",
+      "type": "file",
+      "path": "services.json",
+      "format": "json",
+      "operations": {
+        "create": false,
+        "delete": false
+      },
+      "list": true,
+      "fields": [
+        {
+          "name": "slug",
+          "label": "Webadres",
+          "type": "string",
+          "required": true,
+          "pattern": {
+            "regex": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+            "message": "Gebruik kleine letters, cijfers en streepjes."
+          },
+          "description": "Dit is het webadres. Laat het bij bestaande pagina’s gelijk."
+        },
+        {
+          "name": "title",
+          "label": "Titel",
+          "type": "string"
+        },
+        {
+          "name": "lead",
+          "label": "Kop boven de tekst",
+          "type": "text"
+        },
+        {
+          "name": "description",
+          "label": "Omschrijving",
+          "type": "text"
+        },
+        {
+          "name": "paragraphs",
+          "label": "Alinea’s",
+          "type": "text",
+          "list": true
+        },
+        {
+          "name": "focus",
+          "label": "Waar we aan werken",
+          "type": "text",
+          "list": true
+        },
+        {
+          "name": "image",
+          "label": "Afbeelding",
+          "type": "object",
+          "fields": [
+            {
+              "name": "src",
+              "label": "Bestand",
+              "type": "image",
+              "description": "Kies een foto uit de mediabibliotheek of upload een nieuwe foto."
+            },
+            {
+              "name": "alt",
+              "label": "Beschrijving van de afbeelding",
+              "type": "string"
+            },
+            {
+              "name": "width",
+              "label": "Width",
+              "type": "number",
+              "readonly": true,
+              "hidden": true
+            },
+            {
+              "name": "height",
+              "label": "Height",
+              "type": "number",
+              "readonly": true,
+              "hidden": true
+            },
+            {
+              "name": "position",
+              "label": "Uitsnede / positie",
+              "type": "string",
+              "readonly": true,
+              "hidden": true
+            },
+            {
+              "name": "wide",
+              "label": "Wide",
+              "type": "boolean"
+            },
+            {
+              "name": "transparent",
+              "label": "Transparent",
+              "type": "boolean",
+              "readonly": true,
+              "hidden": true
+            }
+          ],
+          "collapsible": true
+        },
+        {
+          "name": "topics",
+          "label": "Uitklapbare onderwerpen",
+          "type": "object",
+          "list": {
+            "collapsible": {
+              "collapsed": true
+            }
+          },
+          "fields": [
+            {
+              "name": "title",
+              "label": "Titel",
+              "type": "string"
+            },
+            {
+              "name": "text",
+              "label": "Tekst",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "name": "gallery",
+          "label": "Afbeeldingen",
+          "type": "object",
+          "list": {
+            "collapsible": {
+              "collapsed": true
+            }
+          },
+          "fields": [
+            {
+              "name": "src",
+              "label": "Bestand",
+              "type": "image",
+              "description": "Kies een foto uit de mediabibliotheek of upload een nieuwe foto."
+            },
+            {
+              "name": "alt",
+              "label": "Beschrijving van de afbeelding",
+              "type": "string"
+            },
+            {
+              "name": "width",
+              "label": "Width",
+              "type": "number",
+              "readonly": true,
+              "hidden": true
+            },
+            {
+              "name": "height",
+              "label": "Height",
+              "type": "number",
+              "readonly": true,
+              "hidden": true
+            },
+            {
+              "name": "wide",
+              "label": "Wide",
+              "type": "boolean"
+            }
+          ]
+        },
+        {
+          "name": "categories",
+          "label": "Categorieën",
+          "type": "object",
+          "list": {
+            "collapsible": {
+              "collapsed": true
+            }
+          },
+          "fields": [
+            {
+              "name": "title",
+              "label": "Titel",
+              "type": "string"
+            },
+            {
+              "name": "items",
+              "label": "Onderdelen",
+              "type": "text",
+              "list": true
+            }
+          ]
+        },
+        {
+          "name": "showreels",
+          "label": "Showreels",
+          "type": "object",
+          "list": {
+            "collapsible": {
+              "collapsed": true
+            }
+          },
+          "fields": [
+            {
+              "name": "src",
+              "label": "Bestand",
+              "type": "file",
+              "options": {
+                "extensions": [
+                  "mp4"
+                ]
+              }
+            },
+            {
+              "name": "poster",
+              "label": "Laadbeeld van de video",
+              "type": "image",
+              "description": "Kies een foto uit de mediabibliotheek of upload een nieuwe foto."
+            },
+            {
+              "name": "label",
+              "label": "Knoptekst",
+              "type": "string"
+            },
+            {
+              "name": "orientation",
+              "label": "Formaat",
+              "type": "string",
+              "readonly": true,
+              "hidden": true
+            }
+          ]
+        },
+        {
+          "name": "timeline",
+          "label": "Tijdlijn",
+          "type": "object",
+          "list": {
+            "collapsible": {
+              "collapsed": true
+            }
+          },
+          "fields": [
+            {
+              "name": "title",
+              "label": "Titel",
+              "type": "string"
+            },
+            {
+              "name": "items",
+              "label": "Onderdelen",
+              "type": "text",
+              "list": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "team",
+      "label": "Team",
+      "type": "file",
+      "path": "content/team.json",
+      "format": "json",
+      "operations": {
+        "create": false,
+        "delete": false
+      },
+      "fields": [
+        {
+          "name": "eyebrow",
+          "label": "Kleine boventitel",
+          "type": "string"
+        },
+        {
+          "name": "title",
+          "label": "Titel",
+          "type": "string"
+        },
+        {
+          "name": "intro_title",
+          "label": "Introductietitel",
+          "type": "string"
+        },
+        {
+          "name": "paragraphs",
+          "label": "Alinea’s",
+          "type": "text",
+          "list": true
+        },
+        {
+          "name": "members",
+          "label": "Teamleden",
+          "type": "object",
+          "list": {
+            "collapsible": {
+              "collapsed": true
+            }
+          },
+          "fields": [
+            {
+              "name": "name",
+              "label": "Naam",
+              "type": "string"
+            },
+            {
+              "name": "key",
+              "label": "Interne naam",
+              "type": "string",
+              "readonly": true,
+              "hidden": true
+            },
+            {
+              "name": "role",
+              "label": "Functietitel",
+              "type": "string"
+            },
+            {
+              "name": "portrait",
+              "label": "Portretfoto",
+              "type": "image",
+              "description": "Kies een foto uit de mediabibliotheek of upload een nieuwe foto."
+            },
+            {
+              "name": "alt",
+              "label": "Beschrijving van de afbeelding",
+              "type": "string"
+            },
+            {
+              "name": "lead",
+              "label": "Kop boven de tekst",
+              "type": "text"
+            },
+            {
+              "name": "paragraphs",
+              "label": "Alinea’s",
+              "type": "text",
+              "list": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "cases",
+      "label": "Klantcases en FAQ’s",
+      "type": "file",
+      "path": "content/cases.json",
+      "format": "json",
+      "operations": {
+        "create": false,
+        "delete": false
+      },
+      "fields": [
+        {
+          "name": "title",
+          "label": "Titel",
+          "type": "string"
+        },
+        {
+          "name": "intro",
+          "label": "Introductie",
+          "type": "text"
+        },
+        {
+          "name": "empty_title",
+          "label": "Titel als er geen cases zijn",
+          "type": "string"
+        },
+        {
+          "name": "empty_text",
+          "label": "Tekst als er geen cases zijn",
+          "type": "text"
+        },
+        {
+          "name": "cases",
+          "label": "Klantcases",
+          "type": "object",
+          "list": {
+            "collapsible": {
+              "collapsed": true
+            }
+          },
+          "fields": [
+            {
+              "name": "key",
+              "label": "Interne naam",
+              "type": "string",
+              "readonly": true,
+              "hidden": true
+            },
+            {
+              "name": "client",
+              "label": "Klantnaam",
+              "type": "string"
+            },
+            {
+              "name": "category",
+              "label": "Werkzaamheden in het kort",
+              "type": "string"
+            },
+            {
+              "name": "description",
+              "label": "Omschrijving",
+              "type": "text"
+            },
+            {
+              "name": "preview",
+              "label": "Preview",
+              "type": "string",
+              "readonly": true,
+              "hidden": true
+            },
+            {
+              "name": "url",
+              "label": "Website / boekingslink",
+              "type": "string"
+            },
+            {
+              "name": "slug",
+              "label": "Webadres",
+              "type": "string",
+              "required": true,
+              "pattern": {
+                "regex": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+                "message": "Gebruik kleine letters, cijfers en streepjes."
+              },
+              "description": "Dit is het webadres. Laat het bij bestaande pagina’s gelijk."
+            },
+            {
+              "name": "lead",
+              "label": "Kop boven de tekst",
+              "type": "text"
+            },
+            {
+              "name": "paragraphs",
+              "label": "Alinea’s",
+              "type": "text",
+              "list": true
+            },
+            {
+              "name": "work",
+              "label": "Werkzaamheden",
+              "type": "object",
+              "list": {
+                "collapsible": {
+                  "collapsed": true
+                }
+              },
+              "fields": [
+                {
+                  "name": "title",
+                  "label": "Titel",
+                  "type": "string"
+                },
+                {
+                  "name": "body",
+                  "label": "Tekst",
+                  "type": "text"
+                }
+              ]
+            },
+            {
+              "name": "faq",
+              "label": "Veelgestelde vragen",
+              "type": "object",
+              "list": {
+                "collapsible": {
+                  "collapsed": true
+                }
+              },
+              "fields": [
+                {
+                  "name": "question",
+                  "label": "Vraag",
+                  "type": "string"
+                },
+                {
+                  "name": "answer",
+                  "label": "Antwoord",
+                  "type": "text"
+                }
+              ]
+            },
+            {
+              "name": "image",
+              "label": "Afbeelding",
+              "type": "image",
+              "description": "Kies een foto uit de mediabibliotheek of upload een nieuwe foto."
+            },
+            {
+              "name": "alt",
+              "label": "Beschrijving van de afbeelding",
+              "type": "string"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "approach",
+      "label": "Onze aanpak",
+      "type": "file",
+      "path": "content/approach.json",
+      "format": "json",
+      "operations": {
+        "create": false,
+        "delete": false
+      },
+      "fields": [
+        {
+          "name": "title",
+          "label": "Titel",
+          "type": "string"
+        },
+        {
+          "name": "intro_title",
+          "label": "Introductietitel",
+          "type": "string"
+        },
+        {
+          "name": "intro",
+          "label": "Introductie",
+          "type": "text"
+        },
+        {
+          "name": "steps",
+          "label": "Stappen",
+          "type": "object",
+          "list": {
+            "collapsible": {
+              "collapsed": true
+            }
+          },
+          "fields": [
+            {
+              "name": "title",
+              "label": "Titel",
+              "type": "string"
+            },
+            {
+              "name": "text",
+              "label": "Tekst",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "name": "closing_title",
+          "label": "Afsluitende titel",
+          "type": "string"
+        },
+        {
+          "name": "closing",
+          "label": "Afsluitende tekst",
+          "type": "text"
+        },
+        {
+          "name": "image",
+          "label": "Afbeelding",
+          "type": "object",
+          "fields": [
+            {
+              "name": "src",
+              "label": "Bestand",
+              "type": "image",
+              "description": "Kies een foto uit de mediabibliotheek of upload een nieuwe foto."
+            },
+            {
+              "name": "alt",
+              "label": "Beschrijving van de afbeelding",
+              "type": "string"
+            },
+            {
+              "name": "width",
+              "label": "Width",
+              "type": "number",
+              "readonly": true,
+              "hidden": true
+            },
+            {
+              "name": "height",
+              "label": "Height",
+              "type": "number",
+              "readonly": true,
+              "hidden": true
+            }
+          ],
+          "collapsible": true
+        }
+      ]
+    },
+    {
+      "name": "booking",
+      "label": "Contact en boekingslink",
+      "type": "file",
+      "path": "content/booking.json",
+      "format": "json",
+      "operations": {
+        "create": false,
+        "delete": false
+      },
+      "fields": [
+        {
+          "name": "email",
+          "label": "E-mailadres",
+          "type": "string"
+        },
+        {
+          "name": "url",
+          "label": "Website / boekingslink",
+          "type": "string"
+        },
+        {
+          "name": "label",
+          "label": "Knoptekst",
+          "type": "string"
+        },
+        {
+          "name": "fallback_label",
+          "label": "Knoptekst zonder boekingslink",
+          "type": "string"
+        },
+        {
+          "name": "fallback_subject",
+          "label": "Onderwerp van de e-mail",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "site",
+      "label": "Homepagevideo en laadbeelden",
+      "type": "file",
+      "path": "content/site.json",
+      "format": "json",
+      "operations": {
+        "create": false,
+        "delete": false
+      },
+      "fields": [
+        {
+          "name": "videoDesktop",
+          "label": "Homepagevideo desktop",
+          "type": "file",
+          "options": {
+            "extensions": [
+              "mp4"
+            ]
+          }
+        },
+        {
+          "name": "videoMobile",
+          "label": "Homepagevideo mobiel",
+          "type": "file",
+          "options": {
+            "extensions": [
+              "mp4"
+            ]
+          }
+        },
+        {
+          "name": "posterDesktop",
+          "label": "Laadbeeld desktop",
+          "type": "image",
+          "description": "Kies een foto uit de mediabibliotheek of upload een nieuwe foto."
+        },
+        {
+          "name": "posterMobile",
+          "label": "Laadbeeld mobiel",
+          "type": "image",
+          "description": "Kies een foto uit de mediabibliotheek of upload een nieuwe foto."
+        },
+        {
+          "name": "introDuration",
+          "label": "Duur van het laadscherm",
+          "type": "number",
+          "readonly": true,
+          "hidden": true
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "content": {
+      "merge": true
+    },
+    "commit": {
+      "templates": {
+        "update": "Inhoud bijgewerkt: {path} (Pages CMS)"
+      }
+    }
+  }
+}

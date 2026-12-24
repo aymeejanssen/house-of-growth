@@ -3,7 +3,9 @@
   "description": "House of Growth is jouw boutique marketingbureau voor marketingstrategie, branding, content en performance marketing. Persoonlijk en ondernemend.",
   "hero": {
     "eyebrow": "YOUR CO-FOUNDER IN GROWTH.",
-    "subtitle": "Zo serieus nemen we het dus."
+    "subtitle": "Zo serieus nemen we het dus.",
+    "heading": "Jouw bedrijf.\nOok een beetje ons bedrijf.",
+    "ribbon": "Your co-founder in growth."
   },
   "intro": {
     "title": "Goed werk begint met goede energie.",
@@ -29,7 +31,13 @@
         "title": "Samen bouwen. Stap voor stap.",
         "body": "We bepalen samen waar de grootste kansen liggen en wat prioriteit heeft. We vieren successen, houden je scherp en zetten af en toe een spiegel voor je neus. Juist omdat we geloven in wat er in jouw bedrijf zit. En ondertussen moet het natuurlijk ook gewoon een beetje gezellig zijn."
       }
-    ]
+    ],
+    "image": {
+      "src": "house-conversation.jpg",
+      "alt": "Twee vrouwen in gesprek in een warm interieur",
+      "width": 1800,
+      "height": 2400
+    }
   },
   "founder": {
     "title": "Hi, ik ben Esmée!",
@@ -52,7 +60,7 @@
   },
   "footer": "Jouw bedrijf. Ook een beetje ons bedrijf.",
   "home_services": {
-    "title": "Wat kunnen we voor je doen?",
+    "title": "Diensten",
     "intro": "Van strategie en merkidentiteit tot zichtbaarheid en resultaat. We bouwen mee waar jouw bedrijf het nodig heeft.",
     "cta": "Ontdek onze diensten"
   }
