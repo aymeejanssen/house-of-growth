@@ -8,11 +8,11 @@ De eigenaar logt in met GitHub, verbindt de Pages CMS-app met alleen `aymeejanss
 
 ## Bewerken
 
-- Homepage: koppen, teksten en de foto bij Zo werken wij samen.
+- Homepage: koppen, introductieteksten en het contactblok.
 - Diensten: teksten, foto’s en uitklapbare onderwerpen.
 - Team: namen, titels, biografieën en portretfoto’s.
 - Klantcases en FAQ’s: klantteksten, werkzaamheden, foto’s en vragen/antwoorden.
-- Onze aanpak: teksten, stappen en foto.
+- Onze aanpak: koppen, uitklapbare onderwerpen, teksten, stappen en foto.
 - Contact en boekingslink: e-mailadres en de bevestigde Microsoft Bookings-link.
 - Homepagevideo en laadbeelden: desktopvideo, mobiele video en bijbehorende afbeeldingen.
 

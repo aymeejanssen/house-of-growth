@@ -6,7 +6,7 @@ import json
 import re
 from urllib.parse import quote
 from client_cases import case_card, case_detail
-from cms_content import load_content, apply_home_content
+from cms_content import load_content, apply_home_content, render_approach
 from service_visuals import sea_visual, web_projects, funnel_timeline, funnel_tree, branding_columns, web_timeline, PROJECTS, portal_screen
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -242,7 +242,7 @@ team = f'''<section class="team-section" aria-labelledby="team-title"><div class
 (DIST / "team/index.html").write_text(shell("Team", "Maak kennis met het team van House of Growth: Esmée Makker, Founder & Creative Growth Partner; Aymee Janssen en Semita de Lang.", team, "team-page"))
 
 approach_copy = load_content("content/approach.json")
-approach_hero = re.search(r'<section class="approach-section".*?</section>', home, re.S).group(0)
+approach_hero = render_approach({**approach_copy["hero"], "image": approach_copy["image"]})
 approach_hero = approach_hero.replace('class="approach-section"', 'class="approach-section approach-page-hero"').replace('src="assets/', 'src="/assets/')
 if approach_copy.get('image'):
     image = approach_copy['image']

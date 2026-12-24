@@ -23,6 +23,17 @@ def load_content(path):
     return normalize(json.loads((ROOT / path).read_text()))
 
 
+def render_approach(approach):
+    image = approach["image"]
+    details = "".join('<details' + (" open" if i == 0 else "") + '><summary>' + escape(item["title"]) + '<span aria-hidden="true"></span></summary><p>' + escape(item["body"]) + "</p></details>" for i, item in enumerate(approach["items"]))
+    return f'''<section class="approach-section" id="approach" aria-labelledby="approach-title">
+      <div class="approach-visual reveal"><div class="arch"><img src="assets/{escape(image["src"],quote=True)}" loading="lazy" width="{image["width"]}" height="{image["height"]}" alt="{escape(image["alt"],quote=True)}"></div><span class="visual-script">{escape(approach["photo_text"])}</span></div>
+      <div class="approach-copy"><p class="eyebrow">{escape(approach["eyebrow"])}</p><h2 class="reveal" id="approach-title">{escape(approach["title"])}</h2>
+        <div class="accordion">{details}</div>
+      </div>
+    </section>'''
+
+
 def apply_home_content(home, copy):
     def replace(pattern, text, count=1):
         nonlocal home
@@ -43,16 +54,7 @@ def apply_home_content(home, copy):
     intro = copy["intro"]
     paragraphs = "".join("<p>" + escape(p) + "</p>" for p in intro["paragraphs"])
     replace(r'<section class="client-introduction".*?</section>', '<section class="client-introduction" id="introduction" aria-labelledby="introduction-title"><h2 class="reveal" id="introduction-title">' + escape(intro["title"]) + '</h2><div class="client-introduction-copy reveal">' + paragraphs + "</div></section>")
-    approach = copy["approach"]
-    block = re.search(r'<section class="approach-section".*?</section>', home, re.S).group(0)
-    updated = re.sub(r'<p class="eyebrow">.*?</p>', lambda m: '<p class="eyebrow">' + escape(approach["eyebrow"]) + "</p>", block, count=1, flags=re.S)
-    updated = re.sub(r'<h2 class="reveal" id="approach-title">.*?</h2>', lambda m: '<h2 class="reveal" id="approach-title">' + escape(approach["title"]) + "</h2>", updated, count=1, flags=re.S)
-    updated = re.sub(r'<span class="visual-script">.*?</span>', lambda m: '<span class="visual-script">' + escape(approach["photo_text"]) + "</span>", updated, count=1, flags=re.S)
-    image = approach["image"]
-    updated = re.sub(r'<img\b[^>]*>', lambda m: f'<img src="assets/{escape(image["src"],quote=True)}" loading="lazy" width="{image["width"]}" height="{image["height"]}" alt="{escape(image["alt"],quote=True)}">', updated, count=1)
-    details = "".join('<details' + (" open" if i == 0 else "") + '><summary>' + escape(item["title"]) + '<span aria-hidden="true"></span></summary><p>' + escape(item["body"]) + "</p></details>" for i, item in enumerate(approach["items"]))
-    updated = re.sub(r'<div class="accordion">.*?</div>', lambda m: '<div class="accordion">' + details + "</div>", updated, count=1, flags=re.S)
-    home = home.replace(block, updated, 1)
+    home = re.sub(r'\s*<section class="approach-section".*?</section>\s*', '\n\n    ', home, count=1, flags=re.S)
     contact = copy["contact"]
     replace(r'<h2 class="reveal" id="connect-title">.*?</h2>', '<h2 class="reveal" id="connect-title">' + escape(contact["title"]) + "</h2>")
     text = "".join("<p>" + escape(p) + "</p>" for p in contact["paragraphs"])

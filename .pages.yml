@@ -81,84 +81,6 @@
           "collapsible": true
         },
         {
-          "name": "approach",
-          "label": "Zo werken wij samen",
-          "type": "object",
-          "fields": [
-            {
-              "name": "eyebrow",
-              "label": "Kleine boventitel",
-              "type": "string"
-            },
-            {
-              "name": "title",
-              "label": "Titel",
-              "type": "string"
-            },
-            {
-              "name": "photo_text",
-              "label": "Tekst onder de foto",
-              "type": "string"
-            },
-            {
-              "name": "items",
-              "label": "Onderdelen",
-              "type": "object",
-              "list": {
-                "collapsible": {
-                  "collapsed": true
-                }
-              },
-              "fields": [
-                {
-                  "name": "title",
-                  "label": "Titel",
-                  "type": "string"
-                },
-                {
-                  "name": "body",
-                  "label": "Tekst",
-                  "type": "text"
-                }
-              ]
-            },
-            {
-              "name": "image",
-              "label": "Afbeelding",
-              "type": "object",
-              "fields": [
-                {
-                  "name": "src",
-                  "label": "Bestand",
-                  "type": "image",
-                  "description": "Kies een foto uit de mediabibliotheek of upload een nieuwe foto."
-                },
-                {
-                  "name": "alt",
-                  "label": "Beschrijving van de afbeelding",
-                  "type": "string"
-                },
-                {
-                  "name": "width",
-                  "label": "Width",
-                  "type": "number",
-                  "readonly": true,
-                  "hidden": true
-                },
-                {
-                  "name": "height",
-                  "label": "Height",
-                  "type": "number",
-                  "readonly": true,
-                  "hidden": true
-                }
-              ],
-              "collapsible": true
-            }
-          ],
-          "collapsible": true
-        },
-        {
           "name": "founder",
           "label": "Founder",
           "type": "object",
@@ -752,6 +674,51 @@
           "name": "title",
           "label": "Titel",
           "type": "string"
+        },
+        {
+          "name": "hero",
+          "label": "Bovenkant pagina",
+          "type": "object",
+          "fields": [
+            {
+              "name": "eyebrow",
+              "label": "Kleine boventitel",
+              "type": "string"
+            },
+            {
+              "name": "title",
+              "label": "Titel",
+              "type": "string"
+            },
+            {
+              "name": "photo_text",
+              "label": "Tekst onder de foto",
+              "type": "string"
+            },
+            {
+              "name": "items",
+              "label": "Onderdelen",
+              "type": "object",
+              "list": {
+                "collapsible": {
+                  "collapsed": true
+                }
+              },
+              "fields": [
+                {
+                  "name": "title",
+                  "label": "Titel",
+                  "type": "string"
+                },
+                {
+                  "name": "body",
+                  "label": "Tekst",
+                  "type": "text"
+                }
+              ]
+            }
+          ],
+          "collapsible": true
         },
         {
           "name": "intro_title",
