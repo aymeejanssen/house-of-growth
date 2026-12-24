@@ -123,31 +123,11 @@
     },
     "gallery": [
       {
-        "src": "/assets/boerderij-hangdisplay-wide.png",
-        "alt": "Boerderij Chips winkelcampagne met gele hangdisplay en verpakkingen",
-        "width": 1536,
-        "height": 1024,
+        "src": "/assets/to-go-cargo-brandbook-pages-v1.png",
+        "alt": "Logo, kleurenpalet en typografie van To Go Cargo op drie losse brandbookpagina’s",
+        "width": 1448,
+        "height": 1086,
         "wide": true
-      },
-      {
-        "src": "/assets/boerderij-schapwobbler-wide.png",
-        "alt": "Boerderij Chips schapwobbler en blauwe verpakkingen in de winkel",
-        "width": 1536,
-        "height": 1024,
-        "wide": true
-      },
-      {
-        "src": "/assets/hoeksche-chips-beursstand-wide.png",
-        "alt": "Hoeksche Chips beursstand met bedrukte achterwand, verpakkingen en proefbalie",
-        "width": 1536,
-        "height": 1024,
-        "wide": true
-      },
-      {
-        "src": "/assets/branding-collage-04.png",
-        "alt": "Wit-navy merkcollage met logo op visitekaartje, tas en handdoek, oceaanfoto en kleurstalen",
-        "width": 1086,
-        "height": 1448
       }
     ],
     "categories": [

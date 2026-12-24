@@ -220,10 +220,13 @@ for index, service in enumerate(SERVICES):
     </section>
 ''' + related
     if service["slug"] == "branding":
+        examples = ''.join(f'''<figure class="branding-example"><a href="/assets/{escape(item['src'], quote=True)}" target="_blank" rel="noopener" aria-label="Bekijk de brandbookpagina’s op volledig formaat"><img src="/assets/{escape(item['src'], quote=True)}" width="{item['width']}" height="{item['height']}" alt="{escape(item['alt'], quote=True)}" loading="lazy"></a></figure>''' for item in service.get('gallery', []))
+        examples = '<div class="branding-examples" aria-label="Voorbeelden van merkidentiteit">' + examples + '</div>' if examples else ''
         categories = ''.join(f'''<article class="branding-category"><h3>{escape(category['title'])}</h3><ul>{''.join(f"<li>{escape(item)}</li>" for item in category['items'])}</ul></article>''' for category in service['categories'])
         content = f'''    <section class="service-detail branding-detail" aria-labelledby="service-title">
       <div class="service-title-block"><a class="service-back-link" href="/services/">Alle diensten</a><h1 id="service-title">Branding</h1></div>
       <div class="branding-text-intro"><h2>{escape(service['lead'])}</h2><div class="service-description">{paragraphs}</div></div>
+      {examples}
       <section class="branding-capabilities" aria-labelledby="branding-capabilities-title"><h2 id="branding-capabilities-title">Wat we voor je ontwerpen</h2><div class="branding-category-grid">{categories}</div></section>
     </section>'''
     folder = DIST / "services" / service["slug"]
