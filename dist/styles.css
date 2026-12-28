@@ -414,6 +414,6 @@
 .case-detail .case-gallery-track::-webkit-scrollbar{display:none}
 .case-detail .case-gallery-slide{flex:0 0 calc((100% - 54px)/4)}
 .case-detail .case-gallery-slide:only-child{flex-basis:calc((100% - 54px)/4)}
-.case-detail .case-gallery-slide img,.case-detail .case-gallery-slide video{width:100%;height:auto;aspect-ratio:4/5;object-fit:contain}
+.case-detail .case-gallery-slide img,.case-detail .case-gallery-slide video{width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;object-position:center;background:transparent}
 @media(max-width:1000px){.case-detail .case-gallery-slide,.case-detail .case-gallery-slide:only-child{flex-basis:calc((100% - 36px)/3)}}
 @media(max-width:760px){.case-detail .case-gallery-track{gap:12px}.case-detail .case-gallery-slide,.case-detail .case-gallery-slide:only-child{flex-basis:calc((100% - 12px)/2)}}
