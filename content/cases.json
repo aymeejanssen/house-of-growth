@@ -100,98 +100,102 @@
     {
       "key": "beyond",
       "client": "We Are Beyond",
-      "category": "Marketingpartner · Meta Ads · Content creatie · Webdevelopment",
-      "description": "Als marketingpartner van We Are Beyond verbinden we Meta Ads, contentcreatie en socialmediamanagement. Zo zorgen we voor één herkenbare lijn in beeld, boodschap en uitvoering.",
+      "category": "Marketingpartner · Meta Ads · Webdevelopment · Contentcreatie",
+      "description": "Als marketingpartner van We Are Beyond verbinden we Meta Ads, webdevelopment en contentcreatie. Van de website tot de campagnes: beeld, boodschap en techniek werken samen aan een sterke eerste indruk en een logische volgende stap.",
       "preview": "beyond",
       "url": "https://wearebeyond.nl/",
       "slug": "we-are-beyond",
       "lead": "Van eerste indruk naar een persoonlijke kennismaking.",
       "paragraphs": [
-        "Als marketingpartner van We Are Beyond verbinden we Meta Ads, contentcreatie en socialmediamanagement. We denken mee over de marketing en vertalen die richting naar beelden, berichten en campagnes. Het merk vormt daarin steeds de rode draad.",
-        "De verschillende kanalen hebben ieder hun eigen rol. Social media biedt ruimte om het verhaal en de sfeer van Beyond te laten zien. Advertenties brengen een gerichte boodschap onder de aandacht. Met contentcreatie zorgen we dat beide herkenbaar bij hetzelfde merk horen."
+        "Als marketingpartner van We Are Beyond denken we mee over de marketingrichting en vertalen die naar Meta Ads, webdevelopment en contentcreatie. We zorgen dat de website, campagnes en content aansluiten op het merk en de mensen die Beyond wil bereiken.",
+        "De website geeft bezoekers een beeld van Beyond en helpt hen de stap naar een kennismaking te zetten. Met passende content en gerichte Meta-campagnes verbinden we die online ervaring met de eerste advertentie die iemand ziet."
       ],
       "work": [
         {
           "title": "Marketingpartner",
-          "body": "We denken mee over de marketingrichting en de samenhang tussen de kanalen. Van een idee of commerciële vraag naar een aanpak die past bij het merk en de doelgroep."
+          "body": "We denken mee over de marketingrichting, prioriteiten en samenhang tussen website, content en campagnes. Van een commerciële vraag naar een aanpak die past bij het merk en de doelgroep."
         },
         {
           "title": "Meta Ads",
-          "body": "We zetten de boodschap van Beyond om naar campagnes op Meta. Daarbij verbinden we de creatieve uiting met de doelgroep en de stap die we iemand willen laten zetten."
+          "body": "We vertalen de boodschap van Beyond naar campagnes op Meta. Daarbij verbinden we de creatieve uiting met de doelgroep en de stap die we iemand willen laten zetten."
+        },
+        {
+          "title": "Webdevelopment",
+          "body": "We bouwen aan de website als centrale plek voor het merk en de kennismaking met Beyond. Met aandacht voor een heldere structuur, gebruiksgemak en een logische route naar contact."
         },
         {
           "title": "Contentcreatie",
-          "body": "We maken content die de persoonlijkheid en sfeer van het merk overbrengt. Die content vormt de verbinding tussen de dagelijkse socialmediakanalen en de advertentiecampagnes."
-        },
-        {
-          "title": "Socialmediamanagement",
-          "body": "We verzorgen de vertaling van het merk naar de socialmediakanalen. Met aandacht voor samenhang in onderwerpen, beeld en boodschap, zodat de uitingen herkenbaar blijven."
+          "body": "We maken content die de persoonlijkheid en sfeer van Beyond laat zien. Die beelden en verhalen gebruiken we voor de website en de advertentiecampagnes, vanuit één herkenbare creatieve lijn."
         }
       ],
       "faq": [
         {
-          "question": "Wat houdt jullie rol als marketingpartner van Beyond in?",
-          "answer": "We denken mee over de marketing en verbinden die met de uitvoering. Binnen deze samenwerking komen Meta Ads, contentcreatie en socialmediamanagement samen."
+          "question": "Wat doet House of Growth voor We Are Beyond?",
+          "answer": "We zijn marketingpartner van We Are Beyond en verzorgen Meta Ads, webdevelopment en contentcreatie. We stemmen de marketingrichting en de uitvoering op elkaar af."
         },
         {
           "question": "Maken jullie ook de content voor Beyond?",
-          "answer": "Ja. Contentcreatie is onderdeel van de samenwerking. We vertalen het merk naar content die aansluit op de socialmediakanalen en de advertentiecampagnes."
+          "answer": "Ja. We maken content die de sfeer en persoonlijkheid van Beyond overbrengt en aansluit op de website en advertentiecampagnes."
         },
         {
-          "question": "Wat is het verschil tussen socialmediamanagement en Meta Ads?",
-          "answer": "Socialmediamanagement richt zich op de inhoud en uitstraling van de eigen kanalen. Meta Ads gebruikt betaalde campagnes om een gekozen boodschap onder de aandacht van een doelgroep te brengen. Voor Beyond verbinden we die twee."
+          "question": "Werken jullie ook aan de website van Beyond?",
+          "answer": "Ja. Webdevelopment is onderdeel van de samenwerking. We verbinden de uitstraling en inhoud van de website met gebruiksgemak en een duidelijke volgende stap voor bezoekers."
         },
         {
-          "question": "Waarom stemmen jullie content en advertenties op elkaar af?",
-          "answer": "Iemand kan Beyond via meerdere kanalen tegenkomen. Als beeld en boodschap bij elkaar passen, ontstaat een herkenbare lijn van de eerste advertentie naar de socialmediakanalen en de website."
+          "question": "Hoe sluiten de website en Meta Ads op elkaar aan?",
+          "answer": "De campagne wekt interesse en de website helpt bezoekers verder. Door beeld, boodschap en de vervolgstap op elkaar af te stemmen, ontstaat een samenhangende ervaring van advertentie tot kennismaking."
         }
       ]
     },
     {
       "key": "hoeksche-chips",
       "client": "Hoeksche Chips",
-      "category": "Marketing partner · Websitebeheer · Social media · Webdevelopment · Content creatie ",
-      "description": "Voor Hoeksche Chips verzorgen we branding voor beurzen, websitebeheer, contentcreatie en socialmediamanagement. Van een herkenbare beursstand tot de dagelijkse online zichtbaarheid: het merk vormt overal de rode draad.",
+      "category": "Marketingpartner · Contentcreatie · Webdevelopment · Websitebeheer · Social media",
+      "description": "Voor Hoeksche Chips ligt de nadruk op contentcreatie en de online presentatie van het merk. We hebben de website gemaakt en verzorgen ook websitebeheer en socialmediamanagement. Daarnaast ontwikkelden we eenmalig de branding voor een beursstand.",
       "slug": "hoeksche-chips",
-      "lead": "Een merk dat opvalt, op de beurs én online.",
+      "lead": "Het verhaal achter de chips, in beeld en online.",
       "paragraphs": [
-        "Voor Hoeksche Chips werken we aan beursbranding, websitebeheer, contentcreatie en socialmediamanagement. De samenwerking brengt fysieke merkuitingen en online communicatie bij elkaar. Van de uitstraling op een beurs tot de manier waarop het merk zich op social media presenteert.",
-        "De beursstand laat zien hoe een merkverhaal een plek krijgt in een fysieke omgeving. Online bouwen we verder aan die herkenbaarheid met content en het beheer van de website en socialmediakanalen. Zo blijft het merk het vertrekpunt, ongeacht waar iemand het tegenkomt."
+        "Voor Hoeksche Chips maken we veel content die het merk, de producten en de mensen erachter laat zien. Van fotografie tot video: we vertalen het verhaal van het merk naar beelden voor de website en social media.",
+        "We hebben ook de website gemaakt en verzorgen het websitebeheer en socialmediamanagement. Als marketingpartner bewaken we de samenhang in de online presentatie. De branding voor een beursstand was daarnaast een eenmalig project binnen de bredere samenwerking."
       ],
       "work": [
         {
-          "title": "Branding voor beurzen",
-          "body": "We vertalen het merk naar de uitstraling van de beursstand. Met aandacht voor de achterwand, signing en de samenhang tussen het verhaal en de presentatie van de producten."
+          "title": "Contentcreatie",
+          "body": "We maken fotografie en video waarin het merk, de producten en de mensen achter Hoeksche Chips centraal staan. Contentcreatie vormt een belangrijk en terugkerend onderdeel van de samenwerking."
+        },
+        {
+          "title": "Websiteontwikkeling",
+          "body": "We hebben de website van Hoeksche Chips gemaakt. Een eigen online plek waar bezoekers het merk, de producten en het verhaal achter de chips kunnen ontdekken."
         },
         {
           "title": "Websitebeheer",
-          "body": "We verzorgen het beheer van de website en werken aan de inhoud en presentatie. Zo sluit de online omgeving aan op de communicatie en activiteiten van het merk."
-        },
-        {
-          "title": "Contentcreatie",
-          "body": "We maken content waarmee het merk en de producten een herkenbaar gezicht krijgen. Beeld en boodschap sluiten aan op de uitstraling die ook op de beurs terugkomt."
+          "body": "We verzorgen het beheer van de website en werken de inhoud en presentatie bij, zodat die aansluiten op de activiteiten en communicatie van het merk."
         },
         {
           "title": "Socialmediamanagement",
-          "body": "We vertalen het merkverhaal naar de socialmediakanalen. Met samenhang tussen onderwerpen, beelden en berichten bouwen we voort op dezelfde herkenbare uitstraling."
+          "body": "We vertalen het merkverhaal naar de socialmediakanalen. Met samenhang tussen onderwerpen, beelden en berichten zorgen we voor een herkenbare uitstraling."
+        },
+        {
+          "title": "Eenmalig beursproject",
+          "body": "Voor een beurs ontwikkelden we de branding van de stand, met aandacht voor de achterwand, signing en productpresentatie. Een aanvullend project naast het doorlopende werk aan content en online zichtbaarheid."
         }
       ],
       "faq": [
         {
-          "question": "Wat verzorgen jullie voor Hoeksche Chips?",
-          "answer": "Voor Hoeksche Chips bestaan onze werkzaamheden uit branding voor beurzen, websitebeheer, contentcreatie en socialmediamanagement."
+          "question": "Wat doet House of Growth voor Hoeksche Chips?",
+          "answer": "We zijn marketingpartner van Hoeksche Chips, maken veel foto- en videocontent en hebben de website ontwikkeld. Ook websitebeheer en socialmediamanagement zijn onderdeel van de samenwerking."
+        },
+        {
+          "question": "Welke rol speelt contentcreatie in de samenwerking?",
+          "answer": "Contentcreatie is een belangrijk en terugkerend onderdeel van ons werk voor Hoeksche Chips. We maken beelden die het merk, de producten en de mensen erachter laten zien, voor de website en social media."
+        },
+        {
+          "question": "Hebben jullie ook de website van Hoeksche Chips gemaakt?",
+          "answer": "Ja. We hebben de website ontwikkeld en verzorgen daarnaast het beheer, zodat de online presentatie aansluit op het merk en zijn activiteiten."
         },
         {
           "question": "Wat laat het beeld van de beursstand zien?",
-          "answer": "Het voorbeeld toont hoe het merk is vertaald naar een fysieke beursomgeving, met een bedrukte achterwand, productpresentatie en proefbalie. De merkuitstraling en producten staan daarin centraal."
-        },
-        {
-          "question": "Hoe verbinden jullie de beurs met de online communicatie?",
-          "answer": "Hetzelfde merkverhaal vormt de basis voor de beursuitingen, de website en social media. Door de visuele richting en boodschap op elkaar af te stemmen, blijft het merk herkenbaar in verschillende omgevingen."
-        },
-        {
-          "question": "Gaat de samenwerking ook na de beurs door?",
-          "answer": "De werkzaamheden in deze case gaan verder dan beursbranding. Websitebeheer, contentcreatie en socialmediamanagement zijn eveneens onderdeel van de samenwerking."
+          "answer": "Het beeld toont een eenmalig beursproject waarvoor we de branding van de stand ontwikkelden. Dit was een aanvulling op de bredere samenwerking, waarin vooral contentcreatie, de website en social media centraal staan."
         }
       ],
       "image": "/assets/hoeksche-chips-beursstand-wide.png",
