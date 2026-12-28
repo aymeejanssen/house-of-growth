@@ -23,11 +23,15 @@ def load_content(path):
     return normalize(json.loads((ROOT / path).read_text()))
 
 
+def font_choice(value, default):
+    return value if value in {"serif", "sans", "script"} else default
+
+
 def render_approach(approach):
     image = approach["image"]
     details = "".join('<details' + (" open" if i == 0 else "") + '><summary>' + escape(item["title"]) + '<span aria-hidden="true"></span></summary><p>' + escape(item["body"]) + "</p></details>" for i, item in enumerate(approach["items"]))
     return f'''<section class="approach-section" id="approach" aria-labelledby="approach-title">
-      <div class="approach-visual reveal"><div class="arch"><img src="assets/{escape(image["src"],quote=True)}" loading="lazy" width="{image["width"]}" height="{image["height"]}" alt="{escape(image["alt"],quote=True)}"></div><span class="visual-script">{escape(approach["photo_text"])}</span></div>
+      <div class="approach-visual reveal"><div class="arch"><img src="assets/{escape(image["src"],quote=True)}" loading="lazy" width="{image["width"]}" height="{image["height"]}" alt="{escape(image["alt"],quote=True)}"></div><span class="visual-script" data-font="{font_choice(approach.get("photo_text_font"), "script")}">{escape(approach["photo_text"])}</span></div>
       <div class="approach-copy"><p class="eyebrow">{escape(approach["eyebrow"])}</p><h2 class="reveal" id="approach-title">{escape(approach["title"])}</h2>
         <div class="accordion">{details}</div>
       </div>
@@ -53,7 +57,7 @@ def apply_home_content(home, copy):
     replace(r'<p class="hero-script">.*?</p>', '<p class="hero-script">' + escape(copy["hero"]["subtitle"]) + "</p>")
     intro = copy["intro"]
     paragraphs = "".join("<p>" + escape(p) + "</p>" for p in intro["paragraphs"])
-    replace(r'<section class="client-introduction".*?</section>', '<section class="client-introduction" id="introduction" aria-labelledby="introduction-title"><h2 class="reveal" id="introduction-title">' + escape(intro["title"]) + '</h2><div class="client-introduction-copy reveal">' + paragraphs + "</div></section>")
+    replace(r'<section class="client-introduction".*?</section>', '<section class="client-introduction" id="introduction" aria-labelledby="introduction-title"><h2 class="reveal" id="introduction-title" data-font="' + font_choice(intro.get("title_font"), "serif") + '">' + escape(intro["title"]) + '</h2><div class="client-introduction-copy reveal">' + paragraphs + "</div></section>")
     home = re.sub(r'\s*<section class="approach-section".*?</section>\s*', '\n\n    ', home, count=1, flags=re.S)
     contact = copy["contact"]
     replace(r'<h2 class="reveal" id="connect-title">.*?</h2>', '<h2 class="reveal" id="connect-title">' + escape(contact["title"]) + "</h2>")

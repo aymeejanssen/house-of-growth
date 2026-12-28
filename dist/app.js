@@ -148,5 +148,49 @@
     address.textContent = config.contactEmail;
     contact.replaceChildren(address);
   }
+
+  document.querySelectorAll('[data-case-gallery]').forEach(gallery => {
+    const track = gallery.querySelector('.case-gallery-track');
+    const slides = [...track.querySelectorAll('.case-gallery-slide')];
+    const controls = gallery.querySelector('.case-gallery-controls');
+    const prev = gallery.querySelector('.case-gallery-prev');
+    const next = gallery.querySelector('.case-gallery-next');
+    const count = gallery.querySelector('.case-gallery-count');
+    if (!slides.length) return;
+    let active = 0;
+    let scheduled = false;
+    function updateGallery() {
+      scheduled = false;
+      const end = track.scrollWidth - track.clientWidth;
+      const atEnd = end > 1 && track.scrollLeft >= end - 2;
+      active = atEnd ? slides.length - 1 : slides.reduce((best, slide, i) =>
+        Math.abs(slide.offsetLeft - track.scrollLeft) < Math.abs(slides[best].offsetLeft - track.scrollLeft) ? i : best, 0);
+      prev.disabled = track.scrollLeft <= 2;
+      next.disabled = track.scrollLeft >= end - 2;
+      count.textContent = (active + 1) + ' / ' + slides.length;
+      controls.hidden = slides.length < 2 || end <= 1;
+      slides.forEach((slide, i) => {
+        if (i !== active) slide.querySelectorAll('video').forEach(video => video.pause());
+      });
+    }
+    function goTo(index) {
+      const target = Math.max(0, Math.min(slides.length - 1, index));
+      track.scrollTo({left: slides[target].offsetLeft, behavior: reducedMotion ? 'instant' : 'smooth'});
+    }
+    prev.addEventListener('click', () => goTo(active - 1));
+    next.addEventListener('click', () => goTo(active + 1));
+    track.addEventListener('keydown', event => {
+      if (event.target !== track) return;
+      const targets = {ArrowLeft: active - 1, ArrowRight: active + 1, Home: 0, End: slides.length - 1};
+      if (event.key in targets) {event.preventDefault(); goTo(targets[event.key]);}
+    });
+    track.addEventListener('scroll', () => {
+      if (!scheduled) {scheduled = true; requestAnimationFrame(updateGallery);}
+    }, {passive: true});
+    if ('ResizeObserver' in window) new ResizeObserver(updateGallery).observe(track);
+    else window.addEventListener('resize', updateGallery);
+    updateGallery();
+  });
+
   document.querySelector('#year').textContent = new Date().getFullYear();
 })();

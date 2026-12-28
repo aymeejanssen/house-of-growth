@@ -76,6 +76,28 @@
               "label": "Alinea’s",
               "type": "text",
               "list": true
+            },
+            {
+              "name": "title_font",
+              "label": "Lettertype van de introductietitel",
+              "type": "select",
+              "default": "serif",
+              "options": {
+                "values": [
+                  {
+                    "value": "serif",
+                    "label": "MADE Mirage, klassiek"
+                  },
+                  {
+                    "value": "sans",
+                    "label": "Outfit, strak"
+                  },
+                  {
+                    "value": "script",
+                    "label": "Sierlijk, cursief"
+                  }
+                ]
+              }
             }
           ],
           "collapsible": true
@@ -623,6 +645,55 @@
               ]
             },
             {
+              "name": "gallery",
+              "label": "Werkvoorbeelden, slider boven de FAQ’s",
+              "type": "object",
+              "description": "Voeg foto’s, advertenties of video’s toe en sleep de items in de gewenste volgorde. Zonder beelden blijft de slider verborgen.",
+              "list": {
+                "collapsible": {
+                  "collapsed": true
+                }
+              },
+              "fields": [
+                {
+                  "name": "src",
+                  "label": "Foto of video",
+                  "type": "file",
+                  "required": true,
+                  "options": {
+                    "extensions": [
+                      "jpg",
+                      "jpeg",
+                      "png",
+                      "webp",
+                      "avif",
+                      "mp4",
+                      "mov",
+                      "webm",
+                      "m4v"
+                    ]
+                  }
+                },
+                {
+                  "name": "alt",
+                  "label": "Beschrijving van het beeld",
+                  "type": "string",
+                  "required": true,
+                  "description": "Beschrijf kort wat op de foto, advertentie of video te zien is."
+                },
+                {
+                  "name": "caption",
+                  "label": "Bijschrift (optioneel)",
+                  "type": "string"
+                },
+                {
+                  "name": "poster",
+                  "label": "Laadbeeld voor video (optioneel)",
+                  "type": "image"
+                }
+              ]
+            },
+            {
               "name": "faq",
               "label": "Veelgestelde vragen",
               "type": "object",
@@ -716,6 +787,28 @@
                   "type": "text"
                 }
               ]
+            },
+            {
+              "name": "photo_text_font",
+              "label": "Lettertype van de tekst onder de foto",
+              "type": "select",
+              "default": "script",
+              "options": {
+                "values": [
+                  {
+                    "value": "serif",
+                    "label": "MADE Mirage, klassiek"
+                  },
+                  {
+                    "value": "sans",
+                    "label": "Outfit, strak"
+                  },
+                  {
+                    "value": "script",
+                    "label": "Sierlijk, cursief"
+                  }
+                ]
+              }
             }
           ],
           "collapsible": true
