@@ -204,7 +204,8 @@
         const running = !paused && !hovered && inView && !document.hidden && !gallery.contains(document.activeElement);
         count.setAttribute('aria-live', running ? 'off' : 'polite');
         if (running) timer = window.setTimeout(() => {
-          goTo((active + 1) % slides.length);
+          const atLastPage = track.scrollLeft >= track.scrollWidth - track.clientWidth - 2;
+          goTo(atLastPage ? 0 : (active + 1) % slides.length);
           schedule();
         }, 4000);
       }
