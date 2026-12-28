@@ -241,12 +241,24 @@
       ],
       "gallery": [
         {
+          "src": "/assets/hoeksche-chips-beursstand-wide.png",
+          "alt": "Beursstand en productpresentatie voor Hoeksche Chips"
+        },
+        {
           "src": "/assets/w-photography-www-willemijnbeekman-com-020.jpg",
           "alt": "Merkpresentatie van Hoeksche Chips op een beurs"
         },
         {
-          "src": "/assets/hoeksche-chips-beursstand-wide.png",
-          "alt": "Beursstand en productpresentatie voor Hoeksche Chips"
+          "src": "/assets/w-photography-www-willemijnbeekman-com00002.jpg",
+          "alt": "Foto land en trekker "
+        },
+        {
+          "src": "/assets/liefde-gaat-door-de-maag-2.jpg",
+          "alt": "social media template "
+        },
+        {
+          "src": "/assets/scherm-afbeelding-2026-12-28-om-17-36-27.png",
+          "alt": "Advent kalender social media "
         }
       ],
       "faq": [
