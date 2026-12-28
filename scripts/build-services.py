@@ -5,7 +5,7 @@ import hashlib
 import json
 import re
 from urllib.parse import quote
-from client_cases import case_card, case_detail
+from client_cases import case_card, case_detail, case_gallery
 from cms_content import load_content, apply_home_content, render_approach
 from service_visuals import sea_visual, web_projects, funnel_timeline, funnel_tree, branding_columns, web_timeline, PROJECTS, portal_screen
 
@@ -141,6 +141,11 @@ overview = f'''    <section class="services-overview services-section" aria-labe
       <h1 class="sr-only" id="services-title">Diensten</h1>
       {sentence()}
     </section>'''
+services_page = load_content("content/services-page.json")
+services_gallery = case_gallery({"client": "House of Growth", "gallery": services_page.get("gallery", [])})
+services_gallery = services_gallery.replace('class="case-gallery"', 'class="case-gallery services-gallery"', 1)
+services_gallery = services_gallery.replace('Een kijkje in ons werk</h2>', escape(services_page.get("title") or "Een kijkje in ons werk") + '</h2>', 1)
+overview += services_gallery
 (DIST / "services").mkdir(exist_ok=True)
 (DIST / "services/index.html").write_text(shell("Diensten", "Ontdek marketingstrategie, consultancy, branding, social media management, Meta advertising, SEA/SEO, AI-vindbaarheid, salesfunnels, content en webdevelopment bij House of Growth.", overview, "services-index"))
 
@@ -278,7 +283,7 @@ cases_main = f'''<section class="cases-section" aria-labelledby="cases-title"><d
 (DIST / 'klantcases/index.html').write_text(shell('Klantcases', 'Bekijk het werk van House of Growth voor Colmar International, The Core We Care, We Are Beyond en Hoeksche Chips.', cases_main, 'cases-page'))
 
 contact_intro = ''.join('<p>'+escape(paragraph)+'</p>' for paragraph in home_copy['contact']['paragraphs'])
-contact = f'''<section class="contact-page-section" aria-labelledby="contact-page-title"><div class="contact-page-heading"><p class="eyebrow">De deur staat open</p><h1 id="contact-page-title">Zullen we ons eens met jouw bedrijf bemoeien?</h1></div><div class="contact-page-copy">{contact_intro}<a class="button button-green" href="{escape(BOOKING_HREF,quote=True)}">{escape(BOOKING_LABEL)}</a><a class="contact-page-email" href="{escape(CONTACT_HREF,quote=True)}">{escape(CONTACT_EMAIL)}</a><p class="contact-page-note">Plan 30 minuten online koffie met Esmée via Teams. Vermeld bij Notities je bedrijfsnaam, website en waar je hulp bij zoekt.</p></div></section>'''
+contact = f'''<section class="contact-page-section" aria-labelledby="contact-page-title"><div class="contact-page-heading"><p class="eyebrow">De deur staat open</p><h1 id="contact-page-title">Zullen we ons eens met jouw bedrijf bemoeien?</h1></div><div class="contact-page-copy">{contact_intro}<a class="button button-green" href="{escape(BOOKING_HREF,quote=True)}">{escape(BOOKING_LABEL)}</a><a class="contact-page-email" href="{escape(CONTACT_HREF,quote=True)}">{escape(CONTACT_EMAIL)}</a><p class="contact-page-note">Plan 30 minuten online koffie met Esmée via Teams. Je kunt je bedrijfsnaam, website en hulpvraag alvast invullen. Je telefoonnummer is optioneel.</p></div></section>'''
 (DIST / "contact").mkdir(exist_ok=True)
 contact_html = shell("Contact", "Bespreek jouw marketingplannen met House of Growth. Neem contact op via esmee@houseofgrowth.amsterdam.", contact, "contact-page")
 contact_html = re.sub(r'    <section class="service-contact".*?</section>', '',contact_html,flags=re.S)

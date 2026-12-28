@@ -440,6 +440,49 @@
       ]
     },
     {
+      "name": "services-page",
+      "label": "Dienstenpagina: fotoslider",
+      "type": "file",
+      "path": "content/services-page.json",
+      "format": "json",
+      "operations": {
+        "create": false,
+        "delete": false
+      },
+      "fields": [
+        {
+          "name": "title",
+          "label": "Titel boven de slider",
+          "type": "string"
+        },
+        {
+          "name": "gallery",
+          "label": "Foto’s onderaan de dienstenpagina",
+          "description": "Deze slider staat onder de diensten op de algemene dienstenpagina. Vervang de tijdelijke beelden, voeg foto’s toe of sleep ze in de gewenste volgorde. Zonder foto’s wordt de slider verborgen.",
+          "type": "object",
+          "list": {
+            "collapsible": {
+              "collapsed": false
+            }
+          },
+          "fields": [
+            {
+              "name": "src",
+              "label": "Foto",
+              "type": "image",
+              "required": true
+            },
+            {
+              "name": "alt",
+              "label": "Beschrijving van de foto",
+              "type": "string",
+              "required": true
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "team",
       "label": "Team",
       "type": "file",

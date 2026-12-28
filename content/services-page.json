@@ -1,0 +1,21 @@
+{
+  "title": "Een kijkje in ons werk",
+  "gallery": [
+    {
+      "src": "/assets/consultancy-conversation.jpg",
+      "alt": "In gesprek over marketing en groei"
+    },
+    {
+      "src": "/assets/house-content-production.jpg",
+      "alt": "Achter de schermen bij een videoproductie"
+    },
+    {
+      "src": "/assets/1760681430381.jpeg",
+      "alt": "Persoonlijk contact tijdens een zakelijke bijeenkomst"
+    },
+    {
+      "src": "/assets/hoeksche-chips-beursstand-wide.png",
+      "alt": "Beurscommunicatie en merkpresentatie voor Hoeksche Chips"
+    }
+  ]
+}
