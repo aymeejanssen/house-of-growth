@@ -37,8 +37,17 @@
           "alt": "Websitebeeld van Colmar International"
         },
         {
-          "src": "/assets/case-colmar-transport.jpg",
-          "alt": "Transportbeeld voor de online presentatie van Colmar International"
+          "src": "/assets/dsc09722.jpg",
+          "alt": "Transportbeeld voor de online presentatie van Colmar International",
+          "poster": "/assets/scherm-afbeelding-2026-12-28-om-17-19-26.png"
+        },
+        {
+          "src": "/assets/dsc00385.jpg",
+          "alt": "foto met klant "
+        },
+        {
+          "src": "/assets/house-client-partnership.jpg",
+          "alt": "partnership "
         }
       ],
       "faq": [
