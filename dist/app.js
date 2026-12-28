@@ -190,6 +190,45 @@
     if ('ResizeObserver' in window) new ResizeObserver(updateGallery).observe(track);
     else window.addEventListener('resize', updateGallery);
     updateGallery();
+
+    if (gallery.classList.contains('services-gallery') && slides.length > 1) {
+      let timer;
+      let paused = reducedMotion;
+      let hovered = false;
+      let inView = !('IntersectionObserver' in window);
+      const pause = document.createElement('button');
+      pause.type = 'button';
+      pause.className = 'services-gallery-pause';
+      function schedule() {
+        clearTimeout(timer);
+        const running = !paused && !hovered && inView && !document.hidden && !gallery.contains(document.activeElement);
+        count.setAttribute('aria-live', running ? 'off' : 'polite');
+        if (running) timer = window.setTimeout(() => {
+          goTo((active + 1) % slides.length);
+          schedule();
+        }, 4000);
+      }
+      function updatePause() {
+        pause.textContent = paused ? '▶' : 'Ⅱ';
+        pause.setAttribute('aria-label', paused ? 'Automatisch afspelen starten' : 'Automatisch afspelen pauzeren');
+        pause.setAttribute('aria-pressed', String(paused));
+        schedule();
+      }
+      pause.addEventListener('click', () => { paused = !paused; updatePause(); });
+      controls.insertBefore(pause, prev);
+      gallery.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') { hovered = true; schedule(); } });
+      gallery.addEventListener('pointerleave', event => { if (event.pointerType === 'mouse') { hovered = false; schedule(); } });
+      gallery.addEventListener('focusin', schedule);
+      gallery.addEventListener('focusout', () => window.setTimeout(schedule, 0));
+      document.addEventListener('visibilitychange', schedule);
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(entries => {
+          inView = entries[0].isIntersecting;
+          schedule();
+        }, {threshold: .2}).observe(track);
+      }
+      updatePause();
+    }
   });
 
   document.querySelector('#year').textContent = new Date().getFullYear();

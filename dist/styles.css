@@ -408,7 +408,9 @@
 
 /* Shared photos on the overall services page, editable in Pages CMS. */
 .services-gallery{padding:64px 7vw 80px;margin:0;border:0;background:var(--cream);color:var(--wine)}
-.services-gallery .case-gallery-slide{flex-basis:calc((100% - 48px)/3)}
-.services-gallery .case-gallery-slide img{height:clamp(240px,28vw,420px);object-fit:cover;object-position:center 35%;background:var(--sand)}
-@media(max-width:1000px){.services-gallery{padding-left:6vw;padding-right:6vw}.services-gallery .case-gallery-slide{flex-basis:calc((100% - 24px)/2)}}
-@media(max-width:760px){.services-gallery{padding:40px 24px 50px}.services-gallery .case-gallery-slide{flex-basis:88%}.services-gallery .case-gallery-slide img{height:clamp(260px,86vw,410px)}}
+.services-gallery .case-gallery-track{gap:0;scrollbar-width:none;padding:0}
+.services-gallery .case-gallery-track::-webkit-scrollbar{display:none}
+.services-gallery .case-gallery-slide{flex:0 0 100%}
+.services-gallery .case-gallery-slide img{height:clamp(340px,48vw,640px);object-fit:cover;object-position:center 35%;background:var(--sand)}
+@media(max-width:1000px){.services-gallery{padding-left:6vw;padding-right:6vw}}
+@media(max-width:760px){.services-gallery{padding:40px 24px 50px}.services-gallery .case-gallery-slide img{height:clamp(260px,86vw,410px)}}
