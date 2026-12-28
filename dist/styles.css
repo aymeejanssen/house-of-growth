@@ -409,9 +409,8 @@
 /* Homepage contact heading and copy use the supplied brand beige. */
 .connect-section #connect-title,.connect-section .connect-intro,.connect-section .connect-intro p{color:#E9E7DC}
 
-/* Client case galleries show one complete work example at a time. */
-.case-detail .case-gallery-track{gap:0;scrollbar-width:none;padding:0}
+/* Portrait client work cards, one complete example at a time. */
+.case-detail .case-gallery-track{gap:0;scrollbar-width:none;padding:0;width:100%;max-width:480px;margin-inline:auto}
 .case-detail .case-gallery-track::-webkit-scrollbar{display:none}
 .case-detail .case-gallery-slide{flex:0 0 100%}
-.case-detail .case-gallery-slide img,.case-detail .case-gallery-slide video{height:clamp(360px,55vw,680px);object-fit:contain}
-@media(max-width:760px){.case-detail .case-gallery-slide img,.case-detail .case-gallery-slide video{height:clamp(340px,120vw,540px)}}
+.case-detail .case-gallery-slide img,.case-detail .case-gallery-slide video{width:100%;height:auto;aspect-ratio:4/5;object-fit:contain}
