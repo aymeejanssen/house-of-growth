@@ -414,3 +414,6 @@
 .services-gallery .case-gallery-slide img{height:clamp(340px,48vw,640px);object-fit:cover;object-position:center 35%;background:var(--sand)}
 @media(max-width:1000px){.services-gallery{padding-left:6vw;padding-right:6vw}}
 @media(max-width:760px){.services-gallery{padding:40px 24px 50px}.services-gallery .case-gallery-slide img{height:clamp(260px,86vw,410px)}}
+
+/* Homepage contact heading and copy use the supplied brand beige. */
+.connect-section #connect-title,.connect-section .connect-intro,.connect-section .connect-intro p{color:#E9E7DC}
