@@ -171,12 +171,20 @@
       ],
       "gallery": [
         {
-          "src": "/assets/preview-beyond-hero.jpg",
+          "src": "/assets/w-photography-www-willemijnbeekman-com00003.jpg",
           "alt": "Websitebeeld voor We Are Beyond"
         },
         {
           "src": "/assets/case-beyond-training-campaign.jpg",
           "alt": "Campagne-uiting voor personal training bij We Are Beyond"
+        },
+        {
+          "src": "/assets/w-photography-www-willemijnbeekman-com00015.jpg",
+          "alt": "Fotoshoot voor Beyond "
+        },
+        {
+          "src": "/assets/1-1.jpg",
+          "alt": "Ad template"
         }
       ],
       "faq": [
