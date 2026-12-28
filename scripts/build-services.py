@@ -141,11 +141,6 @@ overview = f'''    <section class="services-overview services-section" aria-labe
       <h1 class="sr-only" id="services-title">Diensten</h1>
       {sentence()}
     </section>'''
-services_page = load_content("content/services-page.json")
-services_gallery = case_gallery({"client": "House of Growth", "gallery": services_page.get("gallery", [])})
-services_gallery = services_gallery.replace('class="case-gallery"', 'class="case-gallery services-gallery"', 1)
-services_gallery = services_gallery.replace('Een kijkje in ons werk</h2>', escape(services_page.get("title") or "Een kijkje in ons werk") + '</h2>', 1)
-overview += services_gallery
 (DIST / "services").mkdir(exist_ok=True)
 (DIST / "services/index.html").write_text(shell("Diensten", "Ontdek marketingstrategie, consultancy, branding, social media management, Meta advertising, SEA/SEO, AI-vindbaarheid, salesfunnels, content en webdevelopment bij House of Growth.", overview, "services-index"))
 

@@ -31,7 +31,16 @@
           "body": "We werken aan de vindbaarheid in zoekmachines en AI-zoekomgevingen. Daarbij verbinden we de inhoud en structuur van de website met de vragen die potentiële klanten stellen."
         }
       ],
-      "gallery": [],
+      "gallery": [
+        {
+          "src": "/assets/preview-colmar-hero.webp",
+          "alt": "Websitebeeld van Colmar International"
+        },
+        {
+          "src": "/assets/case-colmar-transport.jpg",
+          "alt": "Transportbeeld voor de online presentatie van Colmar International"
+        }
+      ],
       "faq": [
         {
           "question": "Wat doet House of Growth voor Colmar International?",
@@ -77,7 +86,16 @@
           "body": "We verbinden de strategie en content met advertenties op Meta. De creatieve invalshoek en de boodschap sluiten aan op de doelgroep en het doel van de campagne."
         }
       ],
-      "gallery": [],
+      "gallery": [
+        {
+          "src": "/assets/case-core-skincare-campaign.jpg",
+          "alt": "Campagnebeeld voor The Core We Care met PDRN Peptide Face Spray"
+        },
+        {
+          "src": "/assets/case-core-product-campaign.jpg",
+          "alt": "Productadvertentie voor The Core We Care"
+        }
+      ],
       "faq": [
         {
           "question": "Welke werkzaamheden doen jullie voor The Core We Care?",
@@ -130,7 +148,16 @@
           "body": "We maken content die de persoonlijkheid en sfeer van Beyond laat zien. Die beelden en verhalen gebruiken we voor de website en de advertentiecampagnes, vanuit één herkenbare creatieve lijn."
         }
       ],
-      "gallery": [],
+      "gallery": [
+        {
+          "src": "/assets/preview-beyond-hero.jpg",
+          "alt": "Websitebeeld voor We Are Beyond"
+        },
+        {
+          "src": "/assets/case-beyond-training-campaign.jpg",
+          "alt": "Campagne-uiting voor personal training bij We Are Beyond"
+        }
+      ],
       "faq": [
         {
           "question": "Wat doet House of Growth voor We Are Beyond?",
@@ -183,7 +210,16 @@
           "body": "Voor een beurs ontwikkelden we de branding van de stand, met aandacht voor de achterwand, signing en productpresentatie. Een aanvullend project naast het doorlopende werk aan content en online zichtbaarheid."
         }
       ],
-      "gallery": [],
+      "gallery": [
+        {
+          "src": "/assets/w-photography-www-willemijnbeekman-com-020.jpg",
+          "alt": "Merkpresentatie van Hoeksche Chips op een beurs"
+        },
+        {
+          "src": "/assets/hoeksche-chips-beursstand-wide.png",
+          "alt": "Beursstand en productpresentatie voor Hoeksche Chips"
+        }
+      ],
       "faq": [
         {
           "question": "Wat doet House of Growth voor Hoeksche Chips?",

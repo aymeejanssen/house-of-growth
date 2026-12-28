@@ -406,14 +406,12 @@
 .client-case-card-link:focus-visible{outline:2px solid var(--olive);outline-offset:10px}
 .client-case-card-link:hover .case-link{color:var(--wine)}
 
-/* Shared photos on the overall services page, editable in Pages CMS. */
-.services-gallery{padding:64px 7vw 80px;margin:0;border:0;background:var(--cream);color:var(--wine)}
-.services-gallery .case-gallery-track{gap:0;scrollbar-width:none;padding:0}
-.services-gallery .case-gallery-track::-webkit-scrollbar{display:none}
-.services-gallery .case-gallery-slide{flex:0 0 100%}
-.services-gallery .case-gallery-slide img{height:clamp(340px,48vw,640px);object-fit:cover;object-position:center 35%;background:var(--sand)}
-@media(max-width:1000px){.services-gallery{padding-left:6vw;padding-right:6vw}}
-@media(max-width:760px){.services-gallery{padding:40px 24px 50px}.services-gallery .case-gallery-slide img{height:clamp(260px,86vw,410px)}}
-
 /* Homepage contact heading and copy use the supplied brand beige. */
 .connect-section #connect-title,.connect-section .connect-intro,.connect-section .connect-intro p{color:#E9E7DC}
+
+/* Client case galleries show one complete work example at a time. */
+.case-detail .case-gallery-track{gap:0;scrollbar-width:none;padding:0}
+.case-detail .case-gallery-track::-webkit-scrollbar{display:none}
+.case-detail .case-gallery-slide{flex:0 0 100%}
+.case-detail .case-gallery-slide img,.case-detail .case-gallery-slide video{height:clamp(360px,55vw,680px);object-fit:contain}
+@media(max-width:760px){.case-detail .case-gallery-slide img,.case-detail .case-gallery-slide video{height:clamp(340px,120vw,540px)}}

@@ -162,7 +162,7 @@
     function updateGallery() {
       scheduled = false;
       const end = track.scrollWidth - track.clientWidth;
-      const atEnd = !gallery.classList.contains('services-gallery') && end > 1 && track.scrollLeft >= end - 2;
+      const atEnd = end > 1 && track.scrollLeft >= end - 2;
       active = atEnd ? slides.length - 1 : slides.reduce((best, slide, i) =>
         Math.abs(slide.offsetLeft - track.scrollLeft) < Math.abs(slides[best].offsetLeft - track.scrollLeft) ? i : best, 0);
       prev.disabled = track.scrollLeft <= 2;
@@ -191,14 +191,14 @@
     else window.addEventListener('resize', updateGallery);
     updateGallery();
 
-    if (gallery.classList.contains('services-gallery') && slides.length > 1) {
+    if (gallery.dataset.autoplay && slides.length > 1) {
       let timer;
       let paused = reducedMotion;
       let hovered = false;
       let inView = !('IntersectionObserver' in window);
       const pause = document.createElement('button');
       pause.type = 'button';
-      pause.className = 'services-gallery-pause';
+      pause.className = 'case-gallery-pause';
       function schedule() {
         clearTimeout(timer);
         const running = !paused && !hovered && inView && !document.hidden && !gallery.contains(document.activeElement);
