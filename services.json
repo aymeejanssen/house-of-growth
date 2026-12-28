@@ -22,7 +22,9 @@
       "alt": "Twee vrouwen werken samen op een laptop",
       "width": 1200,
       "height": 1800,
-      "position": "center 80%"
+      "position": "center 80%",
+      "wide": false,
+      "transparent": false
     },
     "topics": [
       {
@@ -91,11 +93,13 @@
       "Een praktisch plan en gerichte vervolgstappen"
     ],
     "image": {
-      "src": "/assets/consultancy-conversation.jpg",
+      "src": "/assets/1760681430381.jpeg",
       "alt": "Drie vrouwen in gesprek tijdens een zakelijke bijeenkomst",
       "width": 1200,
       "height": 1800,
-      "position": "center 50%"
+      "position": "center 50%",
+      "wide": false,
+      "transparent": false
     }
   },
   {
@@ -117,8 +121,8 @@
       "alt": "Boerderij Chips winkelcampagne met gele hangdisplay en verpakkingen",
       "width": 1536,
       "height": 1024,
-      "wide": true,
       "position": "center 50%",
+      "wide": true,
       "transparent": false
     },
     "gallery": [
@@ -222,6 +226,7 @@
       "width": 1086,
       "height": 1448,
       "position": "center 50%",
+      "wide": false,
       "transparent": true
     }
   },
@@ -247,6 +252,7 @@
       "width": 1754,
       "height": 896,
       "position": "center",
+      "wide": false,
       "transparent": true
     }
   },
@@ -270,6 +276,7 @@
       "width": 1536,
       "height": 1024,
       "position": "center",
+      "wide": false,
       "transparent": true
     }
   },
@@ -293,6 +300,7 @@
       "width": 1756,
       "height": 895,
       "position": "center",
+      "wide": false,
       "transparent": true
     }
   },
@@ -315,7 +323,9 @@
       "alt": "Twee vrouwen luisteren tijdens een gesprek aan tafel",
       "width": 480,
       "height": 600,
-      "position": "center 45%"
+      "position": "center 45%",
+      "wide": false,
+      "transparent": false
     }
   },
   {
@@ -345,7 +355,9 @@
       "alt": "Twee mensen bekijken een cameramonitor tijdens filmopnames buiten",
       "width": 1067,
       "height": 1600,
-      "position": "center 55%"
+      "position": "center 55%",
+      "wide": false,
+      "transparent": false
     },
     "showreels": [
       {
@@ -381,7 +393,9 @@
       "alt": "Twee vrouwen werken samen op een laptop",
       "width": 1200,
       "height": 1800,
-      "position": "center 80%"
+      "position": "center 80%",
+      "wide": false,
+      "transparent": false
     },
     "timeline": [
       {
