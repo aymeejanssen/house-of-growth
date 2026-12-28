@@ -13,8 +13,12 @@ def case_visual(case):
 def case_card(case):
     key = escape(case["key"], quote=True)
     href = f'/klantcases/{escape(case["slug"],quote=True)}/'
-    return f'''<article class="client-case client-case-{key}" aria-labelledby="case-{key}">{case_visual(case)}<p class="eyebrow">{escape(case["category"])}</p><h2 id="case-{key}"><a href="{href}">{escape(case["client"])}</a></h2><p class="case-description">{escape(case["description"])}</p><a class="case-link" href="{href}">Bekijk de klantcase <span aria-hidden="true">↗</span><span class="visually-hidden"> van {escape(case["client"])}</span></a></article>'''
-
+    if case.get("preview"):
+        project = next(project for project in PROJECTS if project["key"] == case["preview"])
+        visual = f'<img class="case-image" src="/assets/{escape(project["hero"],quote=True)}" alt="Website van {escape(case["client"],quote=True)}" loading="lazy">'
+    else:
+        visual = case_visual(case)
+    return f'''<article class="client-case client-case-{key}" aria-labelledby="case-{key}"><a class="client-case-card-link" href="{href}" aria-labelledby="case-{key}">{visual}<p class="eyebrow">{escape(case["category"])}</p><h2 id="case-{key}">{escape(case["client"])}</h2><p class="case-description">{escape(case["description"])}</p><span class="case-link">Bekijk de klantcase <span aria-hidden="true">↗</span></span></a></article>'''
 
 
 def case_gallery(case):

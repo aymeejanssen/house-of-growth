@@ -384,3 +384,24 @@
 .client-introduction h2[data-font="script"],.visual-script[data-font="script"]{font-family:var(--script);font-style:italic;font-weight:400}
 .visual-script[data-font="serif"],.visual-script[data-font="sans"]{transform:none}
 @media(max-width:760px){.case-gallery{padding-top:35px;margin-bottom:55px}.case-gallery-heading{align-items:start;flex-wrap:wrap;gap:20px;margin-bottom:22px}.case-gallery-heading h2{font-size:2.6rem}.case-gallery-controls{margin-left:auto}.case-gallery-track{gap:16px}.case-gallery-slide{flex-basis:88%}.case-gallery-slide img,.case-gallery-slide video{height:clamp(260px,86vw,410px)}}
+
+/* Team portraits remain in columns on desktop and swipe on mobile. */
+.team-slider-controls{display:none}
+.team-grid:focus-visible{outline:2px solid var(--olive);outline-offset:6px}
+.service-content-creation .service-story{margin-bottom:65px}
+@media(max-width:760px){
+.team-slider-controls{display:flex;justify-content:flex-end;align-items:center;gap:12px;margin:0 0 16px}
+.team-slider-count{font-size:.875rem;min-width:42px;text-align:center;font-variant-numeric:tabular-nums}
+.team-slider-controls button{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--sand);border-radius:50%;background:transparent;font-size:1.4rem;line-height:1}
+.team-slider-controls button:hover:not(:disabled){color:var(--olive);border-color:var(--olive)}
+.team-slider-controls button:disabled{opacity:.3}
+.team-grid{position:relative;display:flex;align-items:flex-start;gap:24px;width:calc(100% + 24px);max-width:none;margin:0;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:var(--sand) transparent;padding:8px 24px 24px 0}
+.team-grid>.team-member{flex:0 0 90%;min-width:0;scroll-snap-align:start}
+.team-grid>.team-member:only-child{flex-basis:100%}
+.team-grid .team-member h2{font-size:clamp(2.4rem,9.5vw,3.4rem);overflow-wrap:break-word}
+.service-content-creation .service-story{margin-bottom:45px}
+}
+
+.client-case-card-link{display:block;height:100%;border-radius:14px}
+.client-case-card-link:focus-visible{outline:2px solid var(--olive);outline-offset:10px}
+.client-case-card-link:hover .case-link{color:var(--wine)}

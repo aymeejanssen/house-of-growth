@@ -81,11 +81,12 @@
     "slug": "marketing-consultancy",
     "title": "Marketing consultancy",
     "lead": "Een extra ondernemer aan tafel. Maar dan met een lichte obsessie voor marketing.",
-    "description": "Marketingconsultancy op ondernemersniveau: strategisch meedenken, commerciële kansen zien, je marketingteam aansturen en ownership pakken.",
+    "description": "Marketingconsultancy met de betrokkenheid van een marketingpartner: strategisch meedenken, commerciële kansen zien, je team ondersteunen en samen bouwen aan groei.",
     "paragraphs": [
-      "Als marketingconsultant schuif ik het liefst midden in jouw bedrijf aan. Ik denk mee op ondernemersniveau, bewaak de marketingstrategie, zie commerciële kansen en daag je uit om verder te denken. Van het aansturen van jouw marketingteam tot het nemen van strategische en creatieve beslissingen.",
-      "Zie mij als jouw co-founder op marketinggebied. Iemand die ownership pakt, bloedgezellig eerlijk is en minstens zo enthousiast wordt van de potentie van jouw bedrijf als jijzelf.",
-      "Want jouw bedrijf is ook een beetje mijn bedrijf."
+      "Als jouw marketingpartner schuiven we het liefst midden in je bedrijf aan. We willen begrijpen wat je drijft, waar je kansen ziet en wat er nodig is voor de volgende stap. Vanuit die betrokkenheid denken we mee op ondernemersniveau en bewaken we de marketingstrategie.",
+      "We pakken ownership, zien commerciële kansen en bouwen met net zoveel energie aan jouw plannen als jijzelf. Van het aansturen van je marketingteam tot strategische en creatieve beslissingen: we denken mee én zorgen dat plannen worden uitgevoerd.",
+      "Zie ons als jouw co-founder op marketinggebied. Persoonlijk betrokken, bloedgezellig eerlijk en enthousiast over de potentie van jouw bedrijf.",
+      "Want jouw bedrijf is ook een beetje ons bedrijf."
     ],
     "focus": [
       "Strategisch sparren en marketingadvies",
@@ -367,8 +368,8 @@
         "orientation": "landscape"
       },
       {
-        "src": "/assets/showreel-mobile-v3.mp4",
-        "poster": "/assets/concept-1-2.mov",
+        "src": "/assets/content-concept-vertical-v1.mp4",
+        "poster": "/assets/content-concept-vertical-poster-v1.jpg",
         "label": "Bekijk onze verticale showreel",
         "orientation": "portrait"
       }

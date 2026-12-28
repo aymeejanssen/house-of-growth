@@ -149,13 +149,13 @@
     contact.replaceChildren(address);
   }
 
-  document.querySelectorAll('[data-case-gallery]').forEach(gallery => {
-    const track = gallery.querySelector('.case-gallery-track');
-    const slides = [...track.querySelectorAll('.case-gallery-slide')];
-    const controls = gallery.querySelector('.case-gallery-controls');
-    const prev = gallery.querySelector('.case-gallery-prev');
-    const next = gallery.querySelector('.case-gallery-next');
-    const count = gallery.querySelector('.case-gallery-count');
+  document.querySelectorAll('[data-case-gallery], [data-team-slider]').forEach(gallery => {
+    const track = gallery.querySelector('.case-gallery-track, .team-grid');
+    const slides = [...track.querySelectorAll('.case-gallery-slide, .team-member')];
+    const controls = gallery.querySelector('.case-gallery-controls, .team-slider-controls');
+    const prev = gallery.querySelector('.case-gallery-prev, .team-slider-prev');
+    const next = gallery.querySelector('.case-gallery-next, .team-slider-next');
+    const count = gallery.querySelector('.case-gallery-count, .team-slider-count');
     if (!slides.length) return;
     let active = 0;
     let scheduled = false;

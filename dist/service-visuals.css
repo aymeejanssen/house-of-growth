@@ -55,3 +55,36 @@
 @keyframes web-dot-in{0%{transform:scale(.3)}65%{transform:scale(1.18)}100%{transform:scale(1)}}
 @media(max-width:760px){.service-web-development .web-portfolio{margin:38px 0 55px}.web-timeline{grid-template-columns:1fr;gap:32px}.web-timeline-heading h2{font-size:2.8rem}.web-timeline-heading p{max-width:none}.web-timeline>ol{margin-left:8px;padding-left:26px}.web-timeline-step{padding-left:6px;padding-bottom:34px}.web-timeline-step::before{left:-34px;top:6px}.web-timeline-step h3{font-size:1.9rem}.web-timeline-step ul li{font-size:1rem}}
 @media(prefers-reduced-motion:reduce){.web-timeline-step,.web-timeline-step::before{animation:none!important;opacity:1!important;transform:none!important}}
+
+/* A readable mobile outreach flow, with both follow-up routes selectable. */
+.funnel-lab-heading>*{min-width:0}
+@media(max-width:760px){
+.service-sales-funnel .funnel-lab{width:100%;padding:28px 20px}
+.funnel-lab-heading{gap:20px}
+.funnel-lab-heading h2{font-size:clamp(2.25rem,8.5vw,2.8rem);overflow-wrap:break-word}
+.funnel-stat{align-items:flex-start;max-width:100%}
+.funnel-stat-evidence{display:block;max-width:100%;line-height:1.6;margin-top:8px}
+.flow-scroll{margin:30px 0 0;max-width:100%;overflow:visible;padding:0}
+.flow-scroll-hint{display:none}
+.email-tree{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px;width:100%;min-width:0;height:auto}
+.email-tree .flow-lines{display:none}
+.email-tree.is-active .flow-node{animation-delay:0s;animation-duration:.4s}
+.email-tree .flow-node{position:relative;left:auto;right:auto;top:auto;translate:none;width:auto;min-height:0;max-width:100%;padding:16px}
+.email-tree .flow-root,.email-tree .flow-intro-mail,.email-tree .flow-leaf{grid-column:1/-1}
+.email-tree .flow-root{display:flex}
+.email-tree .flow-industries{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;position:relative;padding-top:12px}
+.email-tree .industry-node{text-align:center;padding:12px 5px}
+.email-tree .industry-node strong{font-size:.8125rem;overflow-wrap:anywhere}
+.email-tree .industry-node small{display:none}
+.email-tree .flow-intro-mail{margin-top:12px}
+.email-tree .flow-intro-mail p{font-size:.9375rem;line-height:1.6;margin-bottom:0}
+.email-tree .flow-interactions{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;position:relative;padding-top:12px}
+.email-tree .interaction-node{padding:14px 10px}
+.email-tree .interaction-node strong{font-size:.875rem}
+.email-tree .interaction-node small{font-size:.8125rem;line-height:1.45;margin-top:5px}
+.email-tree .flow-leaf{padding:20px}
+.email-tree .flow-leaf h3{font-size:1.6rem;line-height:1.15}
+.email-tree .flow-leaf p{font-size:.9375rem;line-height:1.6}
+.service-enhanced .email-tree .flow-leaf:not(.is-selected){display:none}
+.email-tree .flow-industries:before,.email-tree .flow-interactions:before{content:"";position:absolute;left:50%;top:-20px;width:1px;height:32px;background:var(--olive)}
+}

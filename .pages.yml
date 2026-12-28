@@ -275,15 +275,14 @@
             },
             {
               "name": "wide",
-              "label": "Wide",
+              "label": "Breed beeld",
               "type": "boolean"
             },
             {
               "name": "transparent",
-              "label": "Transparent",
+              "label": "Vrijstaand beeld (zonder achtergrond)",
               "type": "boolean",
-              "readonly": true,
-              "hidden": true
+              "description": "Zet uit bij een gewone foto. Zet aan bij een vrijstaande mock-up of uitsnede."
             }
           ],
           "collapsible": true
