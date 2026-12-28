@@ -13,7 +13,9 @@ def case_visual(case):
 def case_card(case):
     key = escape(case["key"], quote=True)
     href = f'/klantcases/{escape(case["slug"],quote=True)}/'
-    if case.get("preview"):
+    if case.get("image"):
+        visual = f'<img class="case-image" src="/assets/{escape(case["image"].removeprefix("/assets/").removeprefix("assets/"),quote=True)}" alt="{escape(case.get("alt", case["client"]),quote=True)}" loading="lazy">'
+    elif case.get("preview"):
         project = next(project for project in PROJECTS if project["key"] == case["preview"])
         visual = f'<img class="case-image" src="/assets/{escape(project["hero"],quote=True)}" alt="Website van {escape(case["client"],quote=True)}" loading="lazy">'
     else:
