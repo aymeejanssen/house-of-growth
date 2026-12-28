@@ -75,6 +75,8 @@ home = re.sub(r'src="app\.js[^\"]*"', f'src="app.js?v={js_version}"', home)
 home = re.sub(r'src="site-config\.js[^\"]*"', f'src="site-config.js?v={config_version}"', home)
 home_copy = load_content("content/homepage-copy.json")
 home = apply_home_content(home, home_copy)
+home = re.sub(r'(<a id="contact-link"[^>]*href=")[^"]*(">).*?(</a>)', lambda m: m.group(1) + escape(BOOKING_HREF, quote=True) + m.group(2) + escape(BOOKING_LABEL) + m.group(3), home, count=1)
+home = re.sub(r'(<a class="button button-outline" href=")[^"]*(">Let’s talk growth</a>)', lambda m: m.group(1) + escape(BOOKING_HREF, quote=True) + m.group(2), home, count=1)
 home = re.sub(r'(<source media="\(max-width: 760px\)" srcset=")[^"]*', lambda m: m.group(1) + "assets/" + escape(SITE["posterMobile"], quote=True), home, count=1)
 home = re.sub(r'(<img class="hero-poster" src=")[^"]*', lambda m: m.group(1) + "assets/" + escape(SITE["posterDesktop"], quote=True), home, count=1)
 home = re.sub(r'(<video id="brand-film"[^>]*poster=")[^"]*', lambda m: m.group(1) + "assets/" + escape(SITE["posterDesktop"], quote=True), home, count=1)
@@ -125,7 +127,7 @@ def shell(title, description, main, page_class):
 {main}
     <section class="service-contact" aria-labelledby="service-contact-title">
       <div><p class="eyebrow">De deur staat open</p><h2 id="service-contact-title">Samen maken<br><em>we groei mogelijk.</em></h2></div>
-      <div class="service-contact-actions"><a class="button button-green" href="/contact/">Laten we kennismaken</a><a class="service-email" href="{escape(CONTACT_HREF, quote=True)}">{escape(CONTACT_EMAIL)}</a><a href="/services/" class="service-back-link">Alle diensten</a></div>
+      <div class="service-contact-actions"><a class="button button-green" href="{escape(BOOKING_HREF, quote=True)}">{escape(BOOKING_LABEL)}</a><a class="service-email" href="{escape(CONTACT_HREF, quote=True)}">{escape(CONTACT_EMAIL)}</a><a href="/services/" class="service-back-link">Alle diensten</a></div>
     </section>
   </main>
   <footer class="service-footer"><a href="/" class="footer-brand"><img src="/assets/logo-cream.png" width="2354" height="850" alt="House of Growth, startpagina"></a><span>{escape(home_copy["footer"])}</span><a href="/">Terug naar de startpagina</a>{INSTAGRAM_LINK}<small>© <span id="year">2026</span> House of Growth</small></footer>
@@ -276,7 +278,7 @@ cases_main = f'''<section class="cases-section" aria-labelledby="cases-title"><d
 (DIST / 'klantcases/index.html').write_text(shell('Klantcases', 'Bekijk het werk van House of Growth voor Colmar International, The Core We Care, We Are Beyond en Hoeksche Chips.', cases_main, 'cases-page'))
 
 contact_intro = ''.join('<p>'+escape(paragraph)+'</p>' for paragraph in home_copy['contact']['paragraphs'])
-contact = f'''<section class="contact-page-section" aria-labelledby="contact-page-title"><div class="contact-page-heading"><p class="eyebrow">De deur staat open</p><h1 id="contact-page-title">Zullen we ons eens met jouw bedrijf bemoeien?</h1></div><div class="contact-page-copy">{contact_intro}<a class="button button-green" href="{escape(CONTACT_HREF,quote=True)}">Laten we kennismaken</a><a class="contact-page-email" href="{escape(CONTACT_HREF,quote=True)}">{escape(CONTACT_EMAIL)}</a><p class="contact-page-note">Vertel ons over je bedrijf, je plannen en waar je hulp bij kunt gebruiken.</p></div></section>'''
+contact = f'''<section class="contact-page-section" aria-labelledby="contact-page-title"><div class="contact-page-heading"><p class="eyebrow">De deur staat open</p><h1 id="contact-page-title">Zullen we ons eens met jouw bedrijf bemoeien?</h1></div><div class="contact-page-copy">{contact_intro}<a class="button button-green" href="{escape(BOOKING_HREF,quote=True)}">{escape(BOOKING_LABEL)}</a><a class="contact-page-email" href="{escape(CONTACT_HREF,quote=True)}">{escape(CONTACT_EMAIL)}</a><p class="contact-page-note">Plan 30 minuten online koffie met Esmée via Teams. Vermeld bij Notities je bedrijfsnaam, website en waar je hulp bij zoekt.</p></div></section>'''
 (DIST / "contact").mkdir(exist_ok=True)
 contact_html = shell("Contact", "Bespreek jouw marketingplannen met House of Growth. Neem contact op via esmee@houseofgrowth.amsterdam.", contact, "contact-page")
 contact_html = re.sub(r'    <section class="service-contact".*?</section>', '',contact_html,flags=re.S)
@@ -288,3 +290,4 @@ for old_slug, destination, title in (("seo", "sea", "SEA/SEO"), ("geo", "seo-geo
     (folder / "index.html").write_text(f'''<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta http-equiv="refresh" content="0;url=/services/{destination}/"><title>{escape(title)} | House of Growth</title></head><body><p><a href="/services/{destination}/">{escape(title)}</a></p><script>window.location.replace('/services/{destination}/' + window.location.hash);</script></body></html>''')
 
 print(f"Generated Dutch services overview, {len(SERVICES)} service pages, Team, Contact, Onze aanpak, Klantcases, client case detail pages and legacy redirects.")
+
