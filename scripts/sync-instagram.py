@@ -12,7 +12,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = ROOT / "content/instagram.json"
-API = "https://graph.instagram.com/v27.0/"
+API = "https://graph.facebook.com/v27.0/"
 
 
 def api_get(path, token, **params):
@@ -42,14 +42,14 @@ def sync():
         print("Instagram not connected yet. Keeping the posts from Pages CMS.")
         return
     settings = json.loads(CONFIG.read_text())
-    user = api_get("me", token, fields="user_id,username")
-    if isinstance(user.get("data"), list):
-        user = user["data"][0]
-    if user.get("username", "").lower() != settings["username"].lower():
-        raise ValueError("The connected Instagram account does not match the website")
-    user_id = str(user["user_id"])
+    user_id = os.environ.get("INSTAGRAM_ACCOUNT_ID", "").strip()
     if not user_id.isdigit():
-        raise ValueError("Unexpected Instagram account ID")
+        raise ValueError("A valid Instagram account ID is required for Unified Login")
+    # Unified Login tokens represent a system user at /me. Verify the actual
+    # Instagram account explicitly before importing any public media.
+    user = api_get(user_id, token, fields="id,username")
+    if str(user.get("id", "")) != user_id or user.get("username", "").lower() != settings["username"].lower():
+        raise ValueError("The connected Instagram account does not match the website")
     media = api_get(user_id + "/media", token, limit="9", fields="id,caption,media_type,media_url,thumbnail_url,permalink,timestamp")
     posts, files = [], []
     for post in sorted(media.get("data", []), key=lambda p: p.get("timestamp", ""), reverse=True)[:9]:
