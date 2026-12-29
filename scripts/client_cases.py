@@ -24,7 +24,7 @@ def case_card(case):
 
 
 def case_gallery(case):
-    """Render optional CMS media as a swipeable, non-autoplaying carousel."""
+    """Render CMS images and muted videos in the automatic case carousel."""
     items = [item for item in (case.get("gallery") or []) if item and item.get("src")]
     if not items:
         return ""
@@ -38,13 +38,13 @@ def case_gallery(case):
         if is_video:
             poster = item.get("poster")
             poster_attr = ' poster="/assets/' + escape(poster.removeprefix("/assets/").removeprefix("assets/"), quote=True) + '"' if poster else ""
-            media = f'<video controls playsinline preload="none" aria-label="{alt}"{poster_attr} src="{src_attr}"></video>'
+            media = f'<video controls muted playsinline preload="metadata" data-gallery-video aria-label="{alt}"{poster_attr} src="{src_attr}"></video>'
         else:
             media = f'<img src="{src_attr}" alt="{alt}" loading="lazy" decoding="async">'
         caption = f'<figcaption>{escape(item["caption"])}</figcaption>' if item.get("caption") else ""
         slides.append(f'<figure class="case-gallery-slide" role="group" aria-roledescription="dia" aria-label="{index} van {total}">{media}{caption}</figure>')
     return f'''<section class="case-gallery" data-case-gallery data-autoplay="4000" aria-labelledby="case-gallery-title" aria-roledescription="carrousel">
-    <div class="case-gallery-heading"><h2 id="case-gallery-title">Een kijkje in ons werk</h2><div class="case-gallery-controls" hidden><span class="case-gallery-count" aria-live="polite" aria-atomic="true">1 / {total}</span><button type="button" class="case-gallery-prev" aria-label="Vorig werkvoorbeeld" aria-controls="case-gallery-track" disabled><span aria-hidden="true">←</span></button><button type="button" class="case-gallery-next" aria-label="Volgend werkvoorbeeld" aria-controls="case-gallery-track"><span aria-hidden="true">→</span></button></div></div>
+    <div class="case-gallery-heading"><h2 id="case-gallery-title">Een kijkje in ons werk</h2><div class="case-gallery-controls" hidden><span class="case-gallery-count" aria-live="polite" aria-atomic="true">1 / {total}</span></div></div>
     <div class="case-gallery-track" id="case-gallery-track" tabindex="0" role="region" aria-label="Werkvoorbeelden van {escape(case["client"], quote=True)}. Scroll of gebruik de pijltjestoetsen.">{"".join(slides)}</div>
   </section>'''
 

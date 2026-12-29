@@ -156,29 +156,56 @@
     const prev = gallery.querySelector('.case-gallery-prev, .team-slider-prev');
     const next = gallery.querySelector('.case-gallery-next, .team-slider-next');
     const count = gallery.querySelector('.case-gallery-count, .team-slider-count');
+    const isCase = gallery.matches('[data-case-gallery]');
+    const videos = [...track.querySelectorAll('video')];
     if (!slides.length) return;
     let active = 0;
     let scheduled = false;
+    let refreshPlayback = () => {};
+    let cancelTransition = () => {};
     function updateGallery() {
       scheduled = false;
       const end = track.scrollWidth - track.clientWidth;
-      const atEnd = !gallery.matches('[data-case-gallery]') && end > 1 && track.scrollLeft >= end - 2;
+      const atEnd = !isCase && end > 1 && track.scrollLeft >= end - 2;
       active = atEnd ? slides.length - 1 : slides.reduce((best, slide, i) =>
         Math.abs(slide.offsetLeft - track.scrollLeft) < Math.abs(slides[best].offsetLeft - track.scrollLeft) ? i : best, 0);
-      prev.disabled = track.scrollLeft <= 2;
-      next.disabled = track.scrollLeft >= end - 2;
+      if (prev) prev.disabled = track.scrollLeft <= 2;
+      if (next) next.disabled = track.scrollLeft >= end - 2;
       count.textContent = (active + 1) + ' / ' + slides.length;
-      controls.hidden = slides.length < 2 || end <= 1;
-      slides.forEach((slide, i) => {
-        if (i !== active) slide.querySelectorAll('video').forEach(video => video.pause());
-      });
+      controls.hidden = slides.length < 2 && !videos.length || !isCase && end <= 1;
+      refreshPlayback();
     }
-    function goTo(index) {
+    function goTo(index, automatic = false) {
+      cancelTransition();
       const target = Math.max(0, Math.min(slides.length - 1, index));
-      track.scrollTo({left: slides[target].offsetLeft, behavior: reducedMotion ? 'instant' : 'smooth'});
+      const left = Math.min(slides[target].offsetLeft, track.scrollWidth - track.clientWidth);
+      if (!automatic || reducedMotion) {
+        track.scrollTo({left, behavior: reducedMotion ? 'instant' : 'smooth'});
+        return;
+      }
+      const from = track.scrollLeft;
+      const start = performance.now();
+      let frame;
+      const oldSnap = track.style.scrollSnapType;
+      track.style.scrollSnapType = 'none';
+      cancelTransition = () => {
+        cancelAnimationFrame(frame);
+        track.style.scrollSnapType = oldSnap;
+        cancelTransition = () => {};
+      };
+      function animate(now) {
+        const progress = Math.min((now - start) / 1100, 1);
+        const eased = progress * progress * (3 - 2 * progress);
+        track.scrollLeft = from + (left - from) * eased;
+        if (progress < 1) frame = requestAnimationFrame(animate);
+        else { cancelTransition(); updateGallery(); }
+      }
+      frame = requestAnimationFrame(animate);
     }
-    prev.addEventListener('click', () => goTo(active - 1));
-    next.addEventListener('click', () => goTo(active + 1));
+    prev?.addEventListener('click', () => goTo(active - 1));
+    next?.addEventListener('click', () => goTo(active + 1));
+    track.addEventListener('pointerdown', () => cancelTransition());
+    track.addEventListener('wheel', () => cancelTransition(), {passive: true});
     track.addEventListener('keydown', event => {
       if (event.target !== track) return;
       const targets = {ArrowLeft: active - 1, ArrowRight: active + 1, Home: 0, End: slides.length - 1};
@@ -189,25 +216,53 @@
     }, {passive: true});
     if ('ResizeObserver' in window) new ResizeObserver(updateGallery).observe(track);
     else window.addEventListener('resize', updateGallery);
-    updateGallery();
 
-    if (gallery.dataset.autoplay && slides.length > 1) {
+    if (gallery.dataset.autoplay) {
       let timer;
       let paused = reducedMotion;
       let hovered = false;
       let inView = !('IntersectionObserver' in window);
+      let visible = new Set();
+      const blocked = new WeakSet();
       const pause = document.createElement('button');
       pause.type = 'button';
       pause.className = 'case-gallery-pause';
-      function schedule() {
+      function visibleVideos() {
+        const bounds = track.getBoundingClientRect();
+        return new Set(videos.filter(video => {
+          const rect = video.getBoundingClientRect();
+          return Math.max(0, Math.min(rect.right, bounds.right) - Math.max(rect.left, bounds.left)) > rect.width * .6;
+        }));
+      }
+      function syncVideos() {
+        const current = visibleVideos();
+        videos.forEach(video => {
+          const canPlay = current.has(video) && inView && !document.hidden && !paused;
+          if (!canPlay) {
+            video.pause();
+            if (!current.has(video) && visible.has(video)) {
+              if (video.readyState) video.currentTime = 0;
+              blocked.delete(video);
+            }
+          } else if (video.paused && !video.ended && !blocked.has(video)) {
+            video.play().catch(() => { blocked.add(video); schedule(); });
+          }
+        });
+        visible = current;
+      }
+      function schedule(delay = Number(gallery.dataset.autoplay) || 4000) {
         clearTimeout(timer);
+        syncVideos();
         const running = !paused && !hovered && inView && !document.hidden && !gallery.contains(document.activeElement);
         count.setAttribute('aria-live', running ? 'off' : 'polite');
-        if (running) timer = window.setTimeout(() => {
+        if (!running || track.scrollWidth <= track.clientWidth + 2) return;
+        timer = window.setTimeout(() => {
+          const waiting = [...visibleVideos()].some(video => !video.ended && !video.error && !blocked.has(video));
+          if (waiting) { schedule(500); return; }
           const atLastPage = track.scrollLeft >= track.scrollWidth - track.clientWidth - 2;
-          goTo(atLastPage ? 0 : (active + 1) % slides.length);
-          schedule();
-        }, 4000);
+          goTo(atLastPage ? 0 : (active + 1) % slides.length, true);
+          schedule(5100);
+        }, delay);
       }
       function updatePause() {
         pause.textContent = paused ? '▶' : 'Ⅱ';
@@ -217,11 +272,20 @@
       }
       pause.addEventListener('click', () => { paused = !paused; updatePause(); });
       controls.insertBefore(pause, prev);
+      videos.forEach(video => {
+        video.muted = true;
+        video.defaultMuted = true;
+        video.playsInline = true;
+        video.addEventListener('loadeddata', syncVideos);
+        video.addEventListener('ended', () => schedule(0));
+        video.addEventListener('error', () => { blocked.add(video); schedule(0); });
+      });
+      refreshPlayback = syncVideos;
       gallery.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') { hovered = true; schedule(); } });
       gallery.addEventListener('pointerleave', event => { if (event.pointerType === 'mouse') { hovered = false; schedule(); } });
-      gallery.addEventListener('focusin', schedule);
+      gallery.addEventListener('focusin', () => schedule());
       gallery.addEventListener('focusout', () => window.setTimeout(schedule, 0));
-      document.addEventListener('visibilitychange', schedule);
+      document.addEventListener('visibilitychange', () => schedule());
       if ('IntersectionObserver' in window) {
         new IntersectionObserver(entries => {
           inView = entries[0].isIntersecting;
@@ -230,6 +294,7 @@
       }
       updatePause();
     }
+    updateGallery();
   });
 
   document.querySelector('#year').textContent = new Date().getFullYear();

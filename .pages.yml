@@ -647,7 +647,7 @@
               "name": "gallery",
               "label": "Werkvoorbeelden: automatische slider",
               "type": "object",
-              "description": "Deze slider staat op de eigen klantcasepagina, boven de FAQ’s. Eén beeld tegelijk, automatisch iedere 4 seconden. Voeg foto’s, advertenties of video’s toe en sleep ze in de gewenste volgorde.",
+              "description": "Voeg foto’s, advertenties of video’s toe en sleep ze in de gewenste volgorde. De staande kaarten schuiven automatisch door. Zichtbare video’s spelen zonder geluid af; daarna schuift de slider verder. MP4 werkt het best voor video.",
               "list": {
                 "collapsible": {
                   "collapsed": true
