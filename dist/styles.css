@@ -418,14 +418,14 @@
 @media(max-width:1000px){.case-detail .case-gallery-slide,.case-detail .case-gallery-slide:only-child{flex-basis:calc((100% - 36px)/3)}}
 @media(max-width:760px){.case-detail .case-gallery-track{gap:12px}.case-detail .case-gallery-slide,.case-detail .case-gallery-slide:only-child{flex-basis:calc((100% - 12px)/2)}}
 
-/* Homepage Instagram feed: nine posts in one desktop row, three mobile columns. */
+/* Homepage Instagram feed: larger cards in one desktop row, three mobile columns. */
 .instagram-section{padding:60px 4vw 70px;background:var(--paper);color:var(--wine)}
 .instagram-heading{display:flex;align-items:baseline;justify-content:space-between;gap:20px;margin-bottom:22px}
 .instagram-heading h2{font-family:var(--sans);font-size:clamp(18px,1.4vw,24px);font-weight:400;margin:0}
 .instagram-heading>a{font-size:clamp(13px,1vw,17px);color:var(--olive)}
-.instagram-grid{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px}
-.instagram-post{display:block;position:relative;overflow:hidden;border-radius:4px;aspect-ratio:4/5;background:var(--cream)}
+.instagram-grid{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(170px,16vw,240px);gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:var(--sand) transparent;padding-bottom:12px}
+.instagram-post{display:block;position:relative;overflow:hidden;border-radius:4px;aspect-ratio:4/5;background:var(--cream);scroll-snap-align:start}
 .instagram-post img{width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
 @media(hover:hover){.instagram-post:hover img{transform:scale(1.035)}}
-@media(max-width:760px){.instagram-section{padding:38px 5vw 44px}.instagram-heading{gap:12px;margin-bottom:16px}.instagram-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.instagram-post{border-radius:3px}}
+@media(max-width:760px){.instagram-section{padding:38px 5vw 44px}.instagram-heading{gap:12px;margin-bottom:16px}.instagram-grid{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;overflow-x:visible;padding-bottom:0}.instagram-post{border-radius:3px}}
 @media(prefers-reduced-motion:reduce){.instagram-post img{transition:none}}
