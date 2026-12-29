@@ -7,6 +7,7 @@ import re
 from urllib.parse import quote
 from client_cases import case_card, case_detail, case_gallery
 from cms_content import load_content, apply_home_content, render_approach
+from instagram_feed import instagram_feed
 from service_visuals import sea_visual, web_projects, funnel_timeline, funnel_tree, branding_columns, web_timeline, PROJECTS, portal_screen
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -86,6 +87,9 @@ home = re.sub(r'\s*<!-- home-services -->.*?<!-- /home-services -->\s*', '\n\n',
 home = home.replace('<section class="client-introduction"', home_services + '\n\n    <section class="client-introduction"', 1)
 home = re.sub(r'<!-- footer-instagram -->.*?<!-- /footer-instagram -->', '', home, flags=re.S)
 home = home.replace('<small>©', INSTAGRAM_LINK + '<small>©', 1)
+home = re.sub(r'\s*<!-- home-instagram -->.*?<!-- /home-instagram -->\s*', '\n\n', home, flags=re.S)
+instagram = instagram_feed(load_content("content/instagram.json"))
+home = home.replace('<section class="connect-section"', '<!-- home-instagram -->' + instagram + '<!-- /home-instagram -->\n\n    <section class="connect-section"', 1)
 home_path.write_text(home)
 
 header = re.search(r'  <header.*?</header>\s*<div class="mobile-menu".*?</nav>\s*<img[^>]*>\s*</div>', home, re.S).group(0)

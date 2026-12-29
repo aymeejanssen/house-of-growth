@@ -187,6 +187,61 @@
       ]
     },
     {
+      "name": "instagram",
+      "label": "Instagram-feed homepage",
+      "type": "file",
+      "path": "content/instagram.json",
+      "format": "json",
+      "operations": {
+        "create": false,
+        "delete": false
+      },
+      "fields": [
+        {
+          "name": "enabled",
+          "label": "Feed tonen op de homepage",
+          "type": "boolean"
+        },
+        {
+          "name": "username",
+          "label": "Instagram-account",
+          "type": "string",
+          "readonly": true
+        },
+        {
+          "name": "posts",
+          "label": "Instagram-posts (maximaal 9)",
+          "type": "object",
+          "description": "Voeg de afbeelding en de link naar de echte Instagram-post toe. Op mobiel staan drie posts naast elkaar, op desktop negen. Zodra Instagram rechtstreeks is gekoppeld, worden de laatste negen posts automatisch opgehaald.",
+          "list": {
+            "collapsible": {
+              "collapsed": true
+            }
+          },
+          "fields": [
+            {
+              "name": "src",
+              "label": "Afbeelding of omslag van de post",
+              "type": "image",
+              "required": true
+            },
+            {
+              "name": "url",
+              "label": "Link naar de Instagram-post",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "alt",
+              "label": "Beschrijving van het beeld",
+              "type": "text",
+              "required": true
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "diensten",
       "label": "Diensten",
       "type": "file",
