@@ -25,6 +25,6 @@ def instagram_feed(settings):
     if not cards:
         return ""
     return f'''<section class="instagram-section" id="instagram" aria-labelledby="instagram-title">
-      <div class="instagram-heading"><h2 id="instagram-title">Instagram</h2><a href="https://www.instagram.com/{escape(username, quote=True)}/" target="_blank" rel="noopener noreferrer">@{escape(username)}</a></div>
+      <div class="instagram-heading"><h2 id="instagram-title">{escape(settings.get("title", "Volg ons en kijk mee"))}</h2><a href="https://www.instagram.com/{escape(username, quote=True)}/" target="_blank" rel="noopener noreferrer">@{escape(username)}</a></div>
       <div class="instagram-grid">{"".join(cards)}</div>
     </section>'''

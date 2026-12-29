@@ -203,6 +203,11 @@
           "type": "boolean"
         },
         {
+          "name": "title",
+          "label": "Titel boven de Instagram-feed",
+          "type": "string"
+        },
+        {
           "name": "username",
           "label": "Instagram-account",
           "type": "string",
