@@ -395,8 +395,9 @@
 .team-slider-controls button{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--sand);border-radius:50%;background:transparent;font-size:1.4rem;line-height:1}
 .team-slider-controls button:hover:not(:disabled){color:var(--olive);border-color:var(--olive)}
 .team-slider-controls button:disabled{opacity:.3}
-.team-grid{position:relative;display:flex;align-items:flex-start;gap:24px;width:calc(100% + 24px);max-width:none;margin:0;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:var(--sand) transparent;padding:8px 24px 24px 0}
-.team-grid>.team-member{flex:0 0 90%;min-width:0;scroll-snap-align:start}
+.team-grid{position:relative;display:flex;align-items:flex-start;gap:24px;width:100%;max-width:100%;margin:0;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:var(--sand) transparent;padding:8px 0 24px}
+.team-grid>.team-member{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always}
+.team-grid .team-bio{max-width:none}
 .team-grid>.team-member:only-child{flex-basis:100%}
 .team-grid .team-member h2{font-size:clamp(2.4rem,9.5vw,3.4rem);overflow-wrap:break-word}
 .service-content-creation .service-story{margin-bottom:45px}
