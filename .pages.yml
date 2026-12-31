@@ -807,7 +807,7 @@
         },
         {
           "name": "hero",
-          "label": "Bovenkant pagina",
+          "label": "Bovenkant pagina: fototekst en lettertype",
           "type": "object",
           "fields": [
             {
@@ -824,6 +824,29 @@
               "name": "photo_text",
               "label": "Tekst onder de foto",
               "type": "string"
+            },
+            {
+              "name": "photo_text_font",
+              "label": "Lettertype: Goed werk begint met goede energie",
+              "type": "select",
+              "default": "serif",
+              "options": {
+                "values": [
+                  {
+                    "value": "serif",
+                    "label": "MADE Mirage, klassiek"
+                  },
+                  {
+                    "value": "sans",
+                    "label": "Outfit, strak"
+                  },
+                  {
+                    "value": "script",
+                    "label": "Sierlijk, cursief"
+                  }
+                ]
+              },
+              "description": "Kies het lettertype voor de beige tekst onder de boogfoto. Sla de wijziging op om deze op de website te publiceren."
             },
             {
               "name": "items",
@@ -846,31 +869,9 @@
                   "type": "text"
                 }
               ]
-            },
-            {
-              "name": "photo_text_font",
-              "label": "Lettertype van de tekst onder de foto",
-              "type": "select",
-              "default": "script",
-              "options": {
-                "values": [
-                  {
-                    "value": "serif",
-                    "label": "MADE Mirage, klassiek"
-                  },
-                  {
-                    "value": "sans",
-                    "label": "Outfit, strak"
-                  },
-                  {
-                    "value": "script",
-                    "label": "Sierlijk, cursief"
-                  }
-                ]
-              }
             }
           ],
-          "collapsible": true
+          "collapsible": false
         },
         {
           "name": "intro_title",
