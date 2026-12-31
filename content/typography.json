@@ -6,5 +6,10 @@
     "captions": "outfit",
     "navigation": "outfit"
   },
-  "pages": []
+  "pages": [
+    {
+      "page": "approach-page",
+      "captions": "mirage"
+    }
+  ]
 }
