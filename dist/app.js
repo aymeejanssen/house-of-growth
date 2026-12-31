@@ -221,9 +221,6 @@
     if (!isCase && slides.length > 1) {
       const mobileTeam = window.matchMedia('(max-width: 760px)');
       const teamMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-      const pause = document.createElement('button');
-      pause.type = 'button';
-      pause.className = 'team-slider-pause';
       let paused = teamMotion.matches;
       let inView = !('IntersectionObserver' in window);
       let timer;
@@ -236,31 +233,17 @@
           scheduleTeam();
         }, 8000);
       }
-      function updateTeamPause() {
-        pause.textContent = paused ? '▶' : 'Ⅱ';
-        pause.setAttribute('aria-label', paused ? 'Teamleden automatisch doorschuiven starten' : 'Teamleden automatisch doorschuiven pauzeren');
-        pause.setAttribute('aria-pressed', String(paused));
-        scheduleTeam();
-      }
       function pauseTeam() {
         paused = true;
         cancelTransition();
-        updateTeamPause();
+        scheduleTeam();
       }
-      pause.addEventListener('click', () => {
-        paused = !paused;
-        if (paused) cancelTransition();
-        updateTeamPause();
-      });
-      controls.insertBefore(pause, prev);
       track.addEventListener('pointerdown', pauseTeam, {passive: true});
       track.addEventListener('wheel', pauseTeam, {passive: true});
       track.addEventListener('focusin', pauseTeam);
-      controls.addEventListener('click', event => {
-        if (!pause.contains(event.target)) {
-          paused = true;
-          updateTeamPause();
-        }
+      controls.addEventListener('click', () => {
+        paused = true;
+        scheduleTeam();
       });
       document.addEventListener('visibilitychange', scheduleTeam);
       mobileTeam.addEventListener('change', () => { cancelTransition(); scheduleTeam(); });
@@ -275,7 +258,7 @@
           scheduleTeam();
         }, {threshold: .15}).observe(track);
       }
-      updateTeamPause();
+      scheduleTeam();
     }
 
     if (gallery.dataset.autoplay) {
