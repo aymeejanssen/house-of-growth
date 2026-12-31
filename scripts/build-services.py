@@ -8,6 +8,7 @@ from urllib.parse import quote
 from client_cases import case_card, case_detail, case_gallery
 from cms_content import load_content, apply_home_content, render_approach
 from instagram_feed import instagram_feed
+from typography import typography_styles, apply_typography
 from service_visuals import sea_visual, web_projects, funnel_timeline, funnel_tree, branding_columns, web_timeline, PROJECTS, portal_screen
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -15,6 +16,7 @@ DIST = ROOT / "dist"
 SERVICES = load_content("services.json")
 BOOKING = load_content("content/booking.json")
 SITE = load_content("content/site.json")
+TYPOGRAPHY = typography_styles(load_content("content/typography.json"))
 CONFIG = {key + "Url": "assets/" + SITE[key] for key in ["videoDesktop", "videoMobile", "posterDesktop", "posterMobile"]}
 CONFIG.update(contactEmail=BOOKING["email"], introDuration=SITE["introDuration"])
 (DIST / "site-config.js").write_text("window.HOUSE_OF_GROWTH = " + json.dumps(CONFIG, ensure_ascii=False, indent=2) + ";\n")
@@ -90,7 +92,7 @@ home = home.replace('<small>©', INSTAGRAM_LINK + '<small>©', 1)
 home = re.sub(r'\s*<!-- home-instagram -->.*?<!-- /home-instagram -->\s*', '\n\n', home, flags=re.S)
 instagram = instagram_feed(load_content("content/instagram.json"))
 home = home.replace('<section class="connect-section"', '<!-- home-instagram -->' + instagram + '<!-- /home-instagram -->\n\n    <section class="connect-section"', 1)
-home_path.write_text(home)
+home_path.write_text(apply_typography(home, TYPOGRAPHY, "home"))
 
 header = re.search(r'  <header.*?</header>\s*<div class="mobile-menu".*?</nav>\s*<img[^>]*>\s*</div>', home, re.S).group(0)
 header = header.replace('href="#', 'href="/#').replace('src="assets/', 'src="/assets/')
@@ -107,7 +109,7 @@ def shell(title, description, main, page_class):
         active_path = "/klantcases/"
     page_header = header.replace(f'href="{active_path}"', f'href="{active_path}" aria-current="location"')
     enhanced_assets = f'<link rel="stylesheet" href="/service-visuals.css?v={visuals_css_version}">\n  <script src="/service-interactions.js?v={visuals_js_version}" defer></script>' if page_class in {"service-page service-sea", "service-page service-web-development", "service-page service-sales-funnel", "cases-page"} or page_class.startswith("case-detail-page") else ""
-    return f'''<!doctype html>
+    document = f'''<!doctype html>
 <html lang="nl">
 <head>
   <meta charset="utf-8">
@@ -139,6 +141,7 @@ def shell(title, description, main, page_class):
 </body>
 </html>
 '''
+    return apply_typography(document, TYPOGRAPHY, page_class.split()[-1])
 
 
 overview = f'''    <section class="services-overview services-section" aria-labelledby="services-title">
@@ -246,7 +249,7 @@ for member in team_copy['members']:
     team_members.append(f'''<article class="team-member" aria-labelledby="{member['key']}-name"><img class="team-portrait" src="/assets/{member['portrait']}" width="1024" height="1536" alt="{escape(member['alt'],quote=True)}" loading="lazy"><h2 id="{member['key']}-name">{escape(member['name'])}</h2><p class="team-role">{escape(member['role'])}</p><div class="team-bio"><p class="team-bio-lead">{escape(member['lead'])}</p>{bio}</div></article>''')
 team_intro = ''.join('<p>'+escape(paragraph)+'</p>' for paragraph in team_copy['paragraphs'])
 team_booking = f'''<p class="team-booking">Benieuwd wat we voor jouw bedrijf kunnen betekenen? <a href="{escape(BOOKING_HREF,quote=True)}">{escape(BOOKING_LABEL)} <span aria-hidden="true">↗</span></a></p>'''
-team = f'''<section class="team-section" data-team-slider aria-labelledby="team-title"><div class="team-title-block"><p class="eyebrow">{escape(team_copy['eyebrow'])}</p><h1 id="team-title">{escape(team_copy['title'])}</h1></div><div class="team-shared-intro"><h2><em class="brand-italic">{escape(team_copy['intro_title'])}</em></h2><div>{team_intro}</div></div>{team_booking}<div class="team-slider-controls" hidden><span class="team-slider-count" aria-live="polite" aria-atomic="true">1 / {len(team_members)}</span><button type="button" class="team-slider-prev" aria-label="Vorig teamlid" aria-controls="team-slider-track" disabled><span aria-hidden="true">←</span></button><button type="button" class="team-slider-next" aria-label="Volgend teamlid" aria-controls="team-slider-track"><span aria-hidden="true">→</span></button></div><div class="team-grid" id="team-slider-track" tabindex="0" role="region" aria-label="Teamleden. Veeg of gebruik de pijltjestoetsen om een collega te bekijken.">{''.join(team_members)}</div></section>'''
+team = f'''<section class="team-section" data-team-slider aria-labelledby="team-title"><div class="team-title-block"><p class="eyebrow">{escape(team_copy['eyebrow'])}</p><h1 id="team-title">{escape(team_copy['title'])}</h1></div><div class="team-shared-intro"><h2><em class="brand-italic">{escape(team_copy['intro_title'])}</em></h2><div>{team_intro}</div></div>{team_booking}<div class="team-slider-controls" hidden><span class="team-slider-count" aria-live="polite" aria-atomic="true">1 / {len(team_members)}</span><button type="button" class="team-slider-prev" aria-label="Vorig teamlid" aria-controls="team-slider-track" disabled><span aria-hidden="true">←</span></button><button type="button" class="team-slider-next team-slider-browse" aria-label="Zie alle teamleden, volgend teamlid" aria-controls="team-slider-track"><span>Zie alle teamleden</span><span aria-hidden="true">→</span></button></div><div class="team-grid" id="team-slider-track" tabindex="0" role="region" aria-label="Teamleden. Veeg of gebruik de pijltjestoetsen om een collega te bekijken.">{''.join(team_members)}</div></section>'''
 (DIST / "team").mkdir(exist_ok=True)
 (DIST / "team/index.html").write_text(shell("Team", "Maak kennis met het team van House of Growth: Esmée Makker, Founder & Creative Growth Partner; Aymee Janssen en Semita de Lang.", team, "team-page"))
 

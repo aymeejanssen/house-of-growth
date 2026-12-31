@@ -76,28 +76,6 @@
               "label": "Alinea’s",
               "type": "text",
               "list": true
-            },
-            {
-              "name": "title_font",
-              "label": "Lettertype van de introductietitel",
-              "type": "select",
-              "default": "serif",
-              "options": {
-                "values": [
-                  {
-                    "value": "serif",
-                    "label": "MADE Mirage, klassiek"
-                  },
-                  {
-                    "value": "sans",
-                    "label": "Outfit, strak"
-                  },
-                  {
-                    "value": "script",
-                    "label": "Sierlijk, cursief"
-                  }
-                ]
-              }
             }
           ],
           "collapsible": true
@@ -183,6 +161,371 @@
             }
           ],
           "collapsible": true
+        }
+      ]
+    },
+    {
+      "name": "typography",
+      "label": "Lettertypen",
+      "type": "file",
+      "path": "content/typography.json",
+      "format": "json",
+      "operations": {
+        "create": false,
+        "delete": false
+      },
+      "fields": [
+        {
+          "name": "defaults",
+          "label": "Algemeen voor de hele website",
+          "type": "object",
+          "collapsible": false,
+          "description": "Kies per soort tekst een lettertype. Dit geldt op alle pagina’s, tenzij je hieronder voor een pagina iets anders kiest. Foto’s en logo’s worden niet aangepast.",
+          "fields": [
+            {
+              "name": "headings",
+              "label": "Titels en koppen",
+              "type": "select",
+              "default": "mirage",
+              "options": {
+                "values": [
+                  {
+                    "value": "mirage",
+                    "label": "MADE Mirage, klassiek"
+                  },
+                  {
+                    "value": "outfit",
+                    "label": "Outfit, strak"
+                  },
+                  {
+                    "value": "script",
+                    "label": "Sierlijk, cursief"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "body",
+              "label": "Lopende teksten",
+              "type": "select",
+              "default": "outfit",
+              "options": {
+                "values": [
+                  {
+                    "value": "mirage",
+                    "label": "MADE Mirage, klassiek"
+                  },
+                  {
+                    "value": "outfit",
+                    "label": "Outfit, strak"
+                  },
+                  {
+                    "value": "script",
+                    "label": "Sierlijk, cursief"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "accents",
+              "label": "Sierlijke accenten",
+              "type": "select",
+              "default": "script",
+              "options": {
+                "values": [
+                  {
+                    "value": "mirage",
+                    "label": "MADE Mirage, klassiek"
+                  },
+                  {
+                    "value": "outfit",
+                    "label": "Outfit, strak"
+                  },
+                  {
+                    "value": "script",
+                    "label": "Sierlijk, cursief"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "captions",
+              "label": "Teksten onder foto’s",
+              "type": "select",
+              "default": "outfit",
+              "options": {
+                "values": [
+                  {
+                    "value": "mirage",
+                    "label": "MADE Mirage, klassiek"
+                  },
+                  {
+                    "value": "outfit",
+                    "label": "Outfit, strak"
+                  },
+                  {
+                    "value": "script",
+                    "label": "Sierlijk, cursief"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "navigation",
+              "label": "Menu en knoppen",
+              "type": "select",
+              "default": "outfit",
+              "options": {
+                "values": [
+                  {
+                    "value": "mirage",
+                    "label": "MADE Mirage, klassiek"
+                  },
+                  {
+                    "value": "outfit",
+                    "label": "Outfit, strak"
+                  },
+                  {
+                    "value": "script",
+                    "label": "Sierlijk, cursief"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "pages",
+          "label": "Per pagina afwijken (optioneel)",
+          "type": "object",
+          "description": "Voeg een pagina toe en kies alleen de lettertypen die daar anders moeten zijn. Laat de rest op de algemene instelling staan. Voeg elke pagina maximaal één keer toe.",
+          "list": {
+            "collapsible": {
+              "collapsed": true
+            }
+          },
+          "fields": [
+            {
+              "name": "page",
+              "label": "Pagina",
+              "type": "select",
+              "required": true,
+              "options": {
+                "values": [
+                  {
+                    "value": "home",
+                    "label": "Homepage"
+                  },
+                  {
+                    "value": "services-index",
+                    "label": "Dienstenoverzicht"
+                  },
+                  {
+                    "value": "service-marketing-strategy-and-consulting",
+                    "label": "Marketing strategie"
+                  },
+                  {
+                    "value": "service-marketing-consultancy",
+                    "label": "Marketing consultancy"
+                  },
+                  {
+                    "value": "service-branding",
+                    "label": "Branding"
+                  },
+                  {
+                    "value": "service-social-media-management",
+                    "label": "Social media management"
+                  },
+                  {
+                    "value": "service-social-media-advertising",
+                    "label": "Meta advertising"
+                  },
+                  {
+                    "value": "service-sea",
+                    "label": "SEA/SEO"
+                  },
+                  {
+                    "value": "service-seo-geo",
+                    "label": "AI vindbaarheid"
+                  },
+                  {
+                    "value": "service-sales-funnel",
+                    "label": "Salesfunnel"
+                  },
+                  {
+                    "value": "service-content-creation",
+                    "label": "Content creatie"
+                  },
+                  {
+                    "value": "service-web-development",
+                    "label": "Webdevelopment"
+                  },
+                  {
+                    "value": "team-page",
+                    "label": "Team"
+                  },
+                  {
+                    "value": "approach-page",
+                    "label": "Onze aanpak"
+                  },
+                  {
+                    "value": "cases-page",
+                    "label": "Klantcasesoverzicht"
+                  },
+                  {
+                    "value": "case-detail-the-core",
+                    "label": "Klantcase: The Core We Care"
+                  },
+                  {
+                    "value": "case-detail-colmar",
+                    "label": "Klantcase: Colmar International"
+                  },
+                  {
+                    "value": "case-detail-beyond",
+                    "label": "Klantcase: We Are Beyond"
+                  },
+                  {
+                    "value": "case-detail-hoeksche-chips",
+                    "label": "Klantcase: Hoeksche Chips"
+                  },
+                  {
+                    "value": "contact-page",
+                    "label": "Contact"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "headings",
+              "label": "Titels en koppen",
+              "type": "select",
+              "default": "inherit",
+              "options": {
+                "values": [
+                  {
+                    "value": "inherit",
+                    "label": "Gebruik de algemene instelling"
+                  },
+                  {
+                    "value": "mirage",
+                    "label": "MADE Mirage, klassiek"
+                  },
+                  {
+                    "value": "outfit",
+                    "label": "Outfit, strak"
+                  },
+                  {
+                    "value": "script",
+                    "label": "Sierlijk, cursief"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "body",
+              "label": "Lopende teksten",
+              "type": "select",
+              "default": "inherit",
+              "options": {
+                "values": [
+                  {
+                    "value": "inherit",
+                    "label": "Gebruik de algemene instelling"
+                  },
+                  {
+                    "value": "mirage",
+                    "label": "MADE Mirage, klassiek"
+                  },
+                  {
+                    "value": "outfit",
+                    "label": "Outfit, strak"
+                  },
+                  {
+                    "value": "script",
+                    "label": "Sierlijk, cursief"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "accents",
+              "label": "Sierlijke accenten",
+              "type": "select",
+              "default": "inherit",
+              "options": {
+                "values": [
+                  {
+                    "value": "inherit",
+                    "label": "Gebruik de algemene instelling"
+                  },
+                  {
+                    "value": "mirage",
+                    "label": "MADE Mirage, klassiek"
+                  },
+                  {
+                    "value": "outfit",
+                    "label": "Outfit, strak"
+                  },
+                  {
+                    "value": "script",
+                    "label": "Sierlijk, cursief"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "captions",
+              "label": "Teksten onder foto’s",
+              "type": "select",
+              "default": "inherit",
+              "options": {
+                "values": [
+                  {
+                    "value": "inherit",
+                    "label": "Gebruik de algemene instelling"
+                  },
+                  {
+                    "value": "mirage",
+                    "label": "MADE Mirage, klassiek"
+                  },
+                  {
+                    "value": "outfit",
+                    "label": "Outfit, strak"
+                  },
+                  {
+                    "value": "script",
+                    "label": "Sierlijk, cursief"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "navigation",
+              "label": "Menu en knoppen",
+              "type": "select",
+              "default": "inherit",
+              "options": {
+                "values": [
+                  {
+                    "value": "inherit",
+                    "label": "Gebruik de algemene instelling"
+                  },
+                  {
+                    "value": "mirage",
+                    "label": "MADE Mirage, klassiek"
+                  },
+                  {
+                    "value": "outfit",
+                    "label": "Outfit, strak"
+                  },
+                  {
+                    "value": "script",
+                    "label": "Sierlijk, cursief"
+                  }
+                ]
+              }
+            }
+          ]
         }
       ]
     },
@@ -807,7 +1150,7 @@
         },
         {
           "name": "hero",
-          "label": "Bovenkant pagina: fototekst en lettertype",
+          "label": "Bovenkant pagina",
           "type": "object",
           "fields": [
             {
@@ -824,29 +1167,6 @@
               "name": "photo_text",
               "label": "Tekst onder de foto",
               "type": "string"
-            },
-            {
-              "name": "photo_text_font",
-              "label": "Lettertype: Goed werk begint met goede energie",
-              "type": "select",
-              "default": "serif",
-              "options": {
-                "values": [
-                  {
-                    "value": "serif",
-                    "label": "MADE Mirage, klassiek"
-                  },
-                  {
-                    "value": "sans",
-                    "label": "Outfit, strak"
-                  },
-                  {
-                    "value": "script",
-                    "label": "Sierlijk, cursief"
-                  }
-                ]
-              },
-              "description": "Kies het lettertype voor de beige tekst onder de boogfoto. Sla de wijziging op om deze op de website te publiceren."
             },
             {
               "name": "items",
@@ -871,7 +1191,7 @@
               ]
             }
           ],
-          "collapsible": false
+          "collapsible": true
         },
         {
           "name": "intro_title",

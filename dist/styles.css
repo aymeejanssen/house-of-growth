@@ -390,9 +390,13 @@
 .team-grid:focus-visible{outline:2px solid var(--olive);outline-offset:6px}
 .service-content-creation .service-story{margin-bottom:65px}
 @media(max-width:760px){
-.team-slider-controls{display:flex;justify-content:flex-end;align-items:center;gap:12px;margin:0 0 16px}
-.team-slider-count{font-size:.875rem;min-width:42px;text-align:center;font-variant-numeric:tabular-nums}
-.team-slider-controls button{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--sand);border-radius:50%;background:transparent;font-size:1.4rem;line-height:1}
+.team-slider-controls{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin:0 0 16px}
+.team-slider-count{font-size:.75rem;min-width:32px;text-align:center;font-variant-numeric:tabular-nums}
+.team-slider-controls button{display:grid;place-items:center;flex-shrink:0;width:32px;height:36px;border:0;background:transparent;color:var(--wine);font-size:1.1rem;line-height:1}
+.team-slider-controls .team-slider-browse{display:inline-flex;align-items:center;justify-content:flex-end;gap:9px;width:auto;font-size:.8125rem;line-height:1.4}
+.team-slider-browse>span:last-child{font-size:1.25rem}
+.team-slider-controls button:focus-visible{outline:2px solid var(--olive);outline-offset:3px}
+.team-slider-controls button[hidden]{display:none}
 .team-slider-controls button:hover:not(:disabled){color:var(--olive);border-color:var(--olive)}
 .team-slider-controls button:disabled{opacity:.3}
 .team-grid{position:relative;display:flex;align-items:flex-start;gap:24px;width:100%;max-width:100%;margin:0;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:var(--sand) transparent;padding:8px 0 24px}

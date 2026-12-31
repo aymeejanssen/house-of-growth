@@ -170,7 +170,7 @@
       active = atEnd ? slides.length - 1 : slides.reduce((best, slide, i) =>
         Math.abs(slide.offsetLeft - track.scrollLeft) < Math.abs(slides[best].offsetLeft - track.scrollLeft) ? i : best, 0);
       if (prev) prev.disabled = track.scrollLeft <= 2;
-      if (next) next.disabled = track.scrollLeft >= end - 2;
+      if (next) next.disabled = isCase ? track.scrollLeft >= end - 2 : end <= 1 || slides.length < 2;
       count.textContent = (active + 1) + ' / ' + slides.length;
       controls.hidden = slides.length < 2 && !videos.length || !isCase && end <= 1;
       refreshPlayback();
@@ -203,7 +203,7 @@
       frame = requestAnimationFrame(animate);
     }
     prev?.addEventListener('click', () => goTo(active - 1));
-    next?.addEventListener('click', () => goTo(active + 1));
+    next?.addEventListener('click', () => goTo(isCase ? active + 1 : (active + 1) % slides.length));
     track.addEventListener('pointerdown', () => cancelTransition());
     track.addEventListener('wheel', () => cancelTransition(), {passive: true});
     track.addEventListener('keydown', event => {
@@ -216,6 +216,67 @@
     }, {passive: true});
     if ('ResizeObserver' in window) new ResizeObserver(updateGallery).observe(track);
     else window.addEventListener('resize', updateGallery);
+
+    // Mobile team cards advance while visible and stop when someone starts reading.
+    if (!isCase && slides.length > 1) {
+      const mobileTeam = window.matchMedia('(max-width: 760px)');
+      const teamMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const pause = document.createElement('button');
+      pause.type = 'button';
+      pause.className = 'team-slider-pause';
+      let paused = teamMotion.matches;
+      let inView = !('IntersectionObserver' in window);
+      let timer;
+      function scheduleTeam() {
+        clearTimeout(timer);
+        const running = mobileTeam.matches && !teamMotion.matches && !paused && inView && !document.hidden;
+        count.setAttribute('aria-live', running ? 'off' : 'polite');
+        if (running) timer = window.setTimeout(() => {
+          goTo((active + 1) % slides.length, true);
+          scheduleTeam();
+        }, 8000);
+      }
+      function updateTeamPause() {
+        pause.textContent = paused ? '▶' : 'Ⅱ';
+        pause.setAttribute('aria-label', paused ? 'Teamleden automatisch doorschuiven starten' : 'Teamleden automatisch doorschuiven pauzeren');
+        pause.setAttribute('aria-pressed', String(paused));
+        scheduleTeam();
+      }
+      function pauseTeam() {
+        paused = true;
+        cancelTransition();
+        updateTeamPause();
+      }
+      pause.addEventListener('click', () => {
+        paused = !paused;
+        if (paused) cancelTransition();
+        updateTeamPause();
+      });
+      controls.insertBefore(pause, prev);
+      track.addEventListener('pointerdown', pauseTeam, {passive: true});
+      track.addEventListener('wheel', pauseTeam, {passive: true});
+      track.addEventListener('focusin', pauseTeam);
+      controls.addEventListener('click', event => {
+        if (!pause.contains(event.target)) {
+          paused = true;
+          updateTeamPause();
+        }
+      });
+      document.addEventListener('visibilitychange', scheduleTeam);
+      mobileTeam.addEventListener('change', () => { cancelTransition(); scheduleTeam(); });
+      teamMotion.addEventListener('change', () => {
+        if (teamMotion.matches) pauseTeam();
+        else scheduleTeam();
+      });
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(entries => {
+          inView = entries[0].isIntersecting;
+          if (!inView) cancelTransition();
+          scheduleTeam();
+        }, {threshold: .15}).observe(track);
+      }
+      updateTeamPause();
+    }
 
     if (gallery.dataset.autoplay) {
       let timer;

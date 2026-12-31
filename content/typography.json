@@ -1,0 +1,10 @@
+{
+  "defaults": {
+    "headings": "mirage",
+    "body": "outfit",
+    "accents": "script",
+    "captions": "outfit",
+    "navigation": "outfit"
+  },
+  "pages": []
+}
