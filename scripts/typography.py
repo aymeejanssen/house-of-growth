@@ -6,13 +6,12 @@ FONTS = {
     "outfit": "Outfit,Arial,sans-serif",
     "script": "'Snell Roundhand','Baskerville',serif",
 }
-DEFAULTS = {"headings":"mirage","body":"outfit","accents":"script","captions":"outfit","navigation":"outfit"}
+DEFAULTS = {"headings":"mirage","body":"outfit","accents":"script","captions":"outfit","navigation":"original"}
 VARIABLES = {
     "headings": "--serif",
     "body": "--sans",
     "accents": "--script",
     "captions": "--type-caption-font",
-    "navigation": "--type-navigation-font",
 }
 PAGE_KEYS = ["home","services-index","service-marketing-strategy-and-consulting","service-marketing-consultancy","service-branding","service-social-media-management","service-social-media-advertising","service-sea","service-seo-geo","service-sales-funnel","service-content-creation","service-web-development","team-page","approach-page","cases-page","case-detail-the-core","case-detail-colmar","case-detail-beyond","case-detail-hoeksche-chips","contact-page"]
 
@@ -45,9 +44,20 @@ body{font-family:var(--sans);font-style:var(--type-body-style)}
 h1,h2,h3,h4,h5,h6,.services-sentence{font-style:var(--type-headings-style)}
 figcaption,.visual-script{font-family:var(--type-caption-font);font-style:var(--type-captions-style)}
 .visual-script{transform:none}
-.header,.header a,.header button,.mobile-menu,.mobile-menu a,.mobile-menu button,.button,button,input,textarea,select{font-family:var(--type-navigation-font)}
-.hero-script,.small-script{font-family:var(--script);font-style:var(--type-accents-style)}
+.small-script{font-family:var(--script);font-style:var(--type-accents-style)}
 """.strip())
+    # Keep the original mix of thin serif mobile links and sans-serif controls
+    # until someone explicitly chooses a uniform navigation font in the CMS.
+    nav_selectors = ".header,.header a,.header button,.mobile-menu,.mobile-menu a,.mobile-menu button,.button,button,input,textarea,select"
+    navigation = [(":root", defaults["navigation"])]
+    for key, values in pages.items():
+        font = values.get("navigation", "inherit")
+        if font == "inherit" or font not in FONTS:
+            font = defaults["navigation"]
+        navigation.append(('body[data-typography-page="' + key + '"]', font))
+    for scope, font in navigation:
+        if font in FONTS:
+            rules.append(scope + " :is(" + nav_selectors + "){font-family:" + FONTS[font] + "}")
     return '<style id="site-typography">\n' + "\n".join(rules) + '\n</style>'
 
 

@@ -274,9 +274,13 @@
               "name": "navigation",
               "label": "Menu en knoppen",
               "type": "select",
-              "default": "outfit",
+              "default": "original",
               "options": {
                 "values": [
+                  {
+                    "value": "original",
+                    "label": "Oorspronkelijke vormgeving behouden"
+                  },
                   {
                     "value": "mirage",
                     "label": "MADE Mirage, klassiek"
